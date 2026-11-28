@@ -12,12 +12,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#13233b">
   <title>De Casa Pro Mundo | Bio</title>
-  <meta name="description" content="Inglês de entrevista, avaliação para a consultoria RADAR, comunidade e YouTube da De Casa Pro Mundo.">
+  <meta name="description" content="Aplicação da consultoria RADAR, Kit da Primeira Aplicação, materiais gratuitos e comunidade para quem quer trabalhar em navio de cruzeiro.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="De Casa Pro Mundo">
   <meta property="og:title" content="De Casa Pro Mundo | Bio">
-  <meta property="og:description" content="Inglês de entrevista, avaliação para consultoria, comunidade e YouTube.">
+  <meta property="og:description" content="Consultoria RADAR, Kit da Primeira Aplicação, materiais gratuitos e comunidade para quem quer trabalhar em navio de cruzeiro.">
   <meta property="og:image" content="https://decasapromundo.com/assets/share/og-dcpm.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +69,7 @@
     .links { position: relative; z-index: 5; margin-top: -148px; padding: 0 16px 40px; display: flex; flex-direction: column; gap: 16px; }
     .abre { padding: 0 4px 6px; }
     .abre h1 { font-weight: 800; font-size: clamp(1.75rem, 7.6vw, 2.3rem); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
-    .abre p { margin-top: 8px; color: var(--texto-2); font-size: 0.98rem; max-width: 34ch; }
+    .abre p { margin-top: 8px; color: var(--texto-2); font-size: 0.98rem; max-width: 38ch; }
 
     .sobe { opacity: 0; transform: translateY(20px); animation: sobe 0.85s var(--suave) forwards; }
     .sobe:nth-child(2) { animation-delay: 0.12s; }
@@ -77,6 +77,7 @@
     .sobe:nth-child(4) { animation-delay: 0.36s; }
     .sobe:nth-child(5) { animation-delay: 0.46s; }
     .sobe:nth-child(6) { animation-delay: 0.56s; }
+    .sobe:nth-child(n+7) { animation-delay: 0.64s; }
     @keyframes sobe { to { opacity: 1; transform: none; } }
 
     /* Cartão de oferta */
@@ -120,6 +121,15 @@
     .botao-oferta svg { width: 18px; height: 18px; }
     @media (hover: hover) { .destaque:hover .botao-oferta { transform: scale(1.03); } }
     .arte-acel img { object-position: center 30%; }
+    .arte-kit { aspect-ratio: 16 / 10; }
+    .arte-kit img { object-position: center 62%; }
+    h2.secao { margin-top: 12px; padding: 0 4px; font-weight: 800; font-size: clamp(1.4rem, 6vw, 1.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .provas { list-style: none; display: grid; gap: 8px; font-size: 0.95rem; color: var(--texto-2); line-height: 1.4; }
+    .provas li { padding-left: 18px; position: relative; }
+    .provas li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--ouro); }
+    .provas strong { color: var(--texto); font-weight: 700; }
+    .convite .provas + .linha { margin-top: 14px; }
+    .fim .site { display: inline-block; margin-bottom: 18px; font-size: 0.9rem; font-weight: 700; color: var(--ouro); }
     @media (hover: hover) {
       .cartao:hover .arte-foto img { transform: scale(1.05); }
       .cartao:hover .arte-capa img { transform: translateX(15%) scale(1.1); }
@@ -200,10 +210,10 @@
 
       <div class="abre sobe">
         <h1>Seu próximo embarque <em>começa aqui.</em></h1>
-        <p>Método prático de quem trabalhou dez anos a bordo. Escolha por onde começar.</p>
+        <p>Método prático de quem trabalhou dez anos a bordo, na Costa, na Celebrity e na Disney Cruise Line. Escolha por onde começar.</p>
       </div>
 
-      <a class="cartao destaque sobe" data-destino="Acelerando seu Embarque" href="acelerando-presente.html?utm_source=instagram&utm_medium=bio&utm_campaign=presente50">
+      <a class="cartao destaque sobe" id="cartaoBF" data-destino="Acelerando seu Embarque" href="acelerando-presente.html?utm_source=instagram&utm_medium=bio&utm_campaign=presente50">
         <div class="alerta"><i></i>Black Friday · Oferta acabando</div>
         <div class="arte-foto sem-titulo arte-acel">
           <div class="selo50" aria-hidden="true"><strong>50%</strong><span>OFF</span></div>
@@ -237,6 +247,21 @@
           <span class="seta cheia" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </span>
+        </div>
+      </a>
+
+      <a class="convite sobe" data-destino="Resultados dos alunos" href="radar.html?utm_source=instagram&utm_medium=bio&utm_campaign=resultados#provas">
+        <span class="chip"><i></i> Resultados de alunos</span>
+        <ul class="provas">
+          <li><strong>Luiz</strong> recebeu a data de embarque na Costa</li>
+          <li><strong>Yasmin</strong> recebeu a oferta da MSC como Photographer</li>
+          <li><strong>Deivid</strong> passou na pré-checagem para a Disney</li>
+        </ul>
+        <div class="linha">
+          <div class="sub">Veja os prints, do jeito que chegaram no meu WhatsApp.</div>
+          <span class="seta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </span>
         </div>
       </a>
 
@@ -277,6 +302,24 @@
         </a>
       </section>
 
+      <h2 class="secao sobe">Para dar o primeiro passo</h2>
+
+      <a class="cartao sobe" data-destino="Kit da Primeira Aplicação" href="kit-primeira-aplicacao.html?utm_source=instagram&utm_medium=bio&utm_campaign=kit">
+        <div class="arte-foto arte-kit">
+          <img src="assets/kit/mar-celular.jpg" width="1080" height="1920" loading="lazy" alt="Mar aberto visto de um navio ao pôr do sol">
+          <div class="titulo">Kit da Primeira<br><em>Aplicação</em></div>
+        </div>
+        <div class="pe">
+          <div>
+            <div class="rotulo">Checklist prático · R$ 37</div>
+            <div class="sub">Em 1 a 2 horas: cargo escolhido, currículo em inglês pronto e a sua aplicação enviada.</div>
+          </div>
+          <span class="seta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+
       <a class="cartao sobe" data-destino="Inglês de entrevista" href="ingles-de-entrevista.html?utm_source=instagram&utm_medium=bio&utm_campaign=ingles">
         <div class="arte-capa">
           <div class="titulo">Inglês de<br><em>entrevista</em></div>
@@ -285,7 +328,7 @@
         <div class="pe">
           <div>
             <div class="rotulo">Guia prático · R$ 37</div>
-            <div class="sub">O inglês básico que você precisa para responder numa entrevista de navio.</div>
+            <div class="sub">Para quando a entrevista for marcada: as perguntas que sempre caem e frases prontas para responder.</div>
           </div>
           <span class="seta" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -304,11 +347,18 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
         </a>
       </div>
+      <a class="site" data-destino="Site" href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=site">Conheça a De Casa Pro Mundo</a><br>
       <small>© De Casa Pro Mundo</small>
     </footer>
   </div>
 
   <script>
+    // Cartão da Black Friday some sozinho quando o prazo real da oferta acaba (o mesmo de acelerando-presente.html)
+    (function () {
+      var c = document.getElementById('cartaoBF');
+      if (c && Date.now() > new Date('2026-11-30T23:59:00-03:00').getTime()) c.remove();
+    })();
+
     // Vídeo do topo: só carrega se o arquivo existir e se a pessoa não pediu menos movimento
     (function () {
       var v = document.getElementById('videoTopo');

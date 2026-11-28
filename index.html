@@ -1,363 +1,344 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-    <!-- Google Tag Manager -->
+  <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TW9FCFGS');</script>
 <!-- End Google Tag Manager -->
-<meta charset="utf-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>De Casa Pro Mundo | Navegue rumo ao seu melhor</title>
-  <meta name="description" content="Consultoria e guia prático para brasileiros que querem trabalhar a bordo de navios, com clareza, sabedoria e impacto em cada etapa.">
+  <title>De Casa Pro Mundo | Trabalhe em navio de cruzeiro com método</title>
+  <meta name="description" content="Você não precisa ser ultraqualificado nem ter inglês fluente para trabalhar em navio de cruzeiro. Currículo, entrevista e candidatura com quem ficou dez anos a bordo.">
+  <link rel="canonical" href="https://decasapromundo.com/">
   <link rel="stylesheet" href="styles.css">
-  <!-- Ícone e prévia de link (WhatsApp, Instagram, Facebook) -->
+  <link rel="stylesheet" href="radar.css?v=20261118">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/share/icone-512.png">
+  <link rel="preload" as="image" href="foto-augusto-hero.jpg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="De Casa Pro Mundo">
-  <meta property="og:title" content="De Casa Pro Mundo | Navegue rumo ao seu melhor">
-  <meta property="og:description" content="Consultoria e guia prático para brasileiros que querem trabalhar a bordo de navios, com clareza, sabedoria e impacto em cada etapa.">
+  <meta property="og:title" content="De Casa Pro Mundo | Trabalhe em navio de cruzeiro com método">
+  <meta property="og:description" content="Você não precisa ser ultraqualificado nem ter inglês fluente para trabalhar em navio. Veja por onde começar.">
   <meta property="og:url" content="https://decasapromundo.com/">
   <meta property="og:image" content="https://decasapromundo.com/assets/share/og-dcpm.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="De Casa Pro Mundo | Navegue rumo ao seu melhor">
-  <meta name="twitter:description" content="Consultoria e guia prático para brasileiros que querem trabalhar a bordo de navios, com clareza, sabedoria e impacto em cada etapa.">
+  <meta name="twitter:title" content="De Casa Pro Mundo | Trabalhe em navio de cruzeiro com método">
+  <meta name="twitter:description" content="Você não precisa ser ultraqualificado nem ter inglês fluente para trabalhar em navio. Veja por onde começar.">
   <meta name="twitter:image" content="https://decasapromundo.com/assets/share/og-dcpm.png">
-</head>
-<body>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "De Casa Pro Mundo",
+    "url": "https://decasapromundo.com/",
+    "logo": "https://decasapromundo.com/assets/share/icone-512.png",
+    "sameAs": ["https://www.instagram.com/decasa.promundo/", "https://www.youtube.com/@decasapromundo"]
+  }
+  </script>
+  <style>
+    /* Página inicial. Usa styles.css e radar.css; aqui fica só o que é dela. */
+    .hm-menu { display: none; gap: 22px; list-style: none; margin-left: auto; margin-right: 8px; }
+    .hm-menu a { text-decoration: none; font-size: .95rem; font-weight: 600; color: var(--cor-texto-suave); }
+    .hm-menu a:hover { color: var(--dourado); }
+    @media (min-width: 860px) { .hm-menu { display: flex; } }
+    .hm-acoes { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    @media (min-width: 520px) { .hm-acoes { flex-direction: row; flex-wrap: wrap; } }
+    .hm-acoes a { text-decoration: none; }
 
-    <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TW9FCFGS"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    .hm-fatos { list-style: none; display: grid; gap: 12px; margin-top: 36px; }
+    @media (min-width: 700px) { .hm-fatos { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    .hm-fatos li { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--cor-borda); background: var(--cor-card); }
+    .hm-fatos strong { display: block; font-size: 1.35rem; font-weight: 900; color: var(--amarelo); line-height: 1.15; }
+    .hm-fatos span { display: block; margin-top: 4px; font-size: .92rem; color: var(--cor-texto-suave); line-height: 1.4; }
+
+    /* Por onde começar */
+    .hm-rotas { display: grid; gap: 16px; margin-top: 32px; }
+    @media (min-width: 760px) { .hm-rotas { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+    .hm-rota {
+      display: flex; flex-direction: column; padding: 24px 22px; border-radius: var(--raio);
+      background: var(--cor-card); border: 1px solid var(--cor-borda); text-decoration: none;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .hm-rota:hover { border-color: var(--dourado); transform: translateY(-3px); }
+    .hm-rota.hm-principal { border: 2px solid var(--dourado); background: rgba(232, 171, 0, .08); }
+    .hm-momento { font-size: 1.12rem; font-weight: 800; line-height: 1.3; }
+    .hm-momento::before { content: "\201C"; color: var(--dourado); }
+    .hm-momento::after { content: "\201D"; color: var(--dourado); }
+    .hm-rota p { margin-top: 10px; color: var(--cor-texto-suave); font-size: .98rem; }
+    .hm-rota p strong { color: var(--cor-texto); }
+    .hm-ir { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; color: var(--dourado); }
+    .hm-ir small { font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(232, 171, 0, .45); color: var(--amarelo); white-space: nowrap; }
+    .hm-nota { margin-top: 20px; font-size: .95rem; color: var(--cor-texto-suave); max-width: 720px; }
+
+    /* História */
+    .hm-fala { margin: 22px 0 0; padding: 18px 20px; border-left: 3px solid var(--dourado); border-radius: 10px; background: rgba(232, 171, 0, .1); font-size: 1.15rem; font-weight: 700; line-height: 1.4; max-width: 640px; }
+    .hm-fala small { display: block; margin-top: 6px; font-size: .9rem; font-weight: 500; color: var(--cor-texto-suave); }
+
+    /* Materiais gratuitos e parceiros */
+    .hm-gratis { display: grid; gap: 14px; margin-top: 32px; }
+    @media (min-width: 700px) { .hm-gratis { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+    .hm-gratis a { display: block; padding: 20px; border-radius: 16px; border: 1px solid var(--cor-borda); background: rgba(19, 35, 59, .55); text-decoration: none; transition: border-color .25s ease; }
+    .hm-gratis a:hover { border-color: var(--dourado); }
+    .hm-gratis h3 { margin-bottom: 6px; }
+    .hm-gratis p { color: var(--cor-texto-suave); font-size: .96rem; }
+    .hm-gratis span { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--dourado); }
+    .hm-parceiros { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--cor-borda); }
+    .hm-parceiros h3 { font-size: 1.1rem; }
+    .hm-parceiros p { color: var(--cor-texto-suave); font-size: .96rem; max-width: 720px; margin-top: 6px; }
+    .hm-parceiros strong { color: var(--cor-texto); }
+    .hm-fim { text-align: center; }
+    .hm-fim h2, .hm-fim .lead { margin-left: auto; margin-right: auto; }
+    .rd-barra a { text-decoration: none; }
+    /* Em tela larga o botão do topo já está sempre visível */
+    @media (min-width: 640px) { .rd-barra { display: none; } body.rd { padding-bottom: 0; } }
+  </style>
+</head>
+<body class="rd">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TW9FCFGS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 <header class="topo">
+  <div class="container">
+    <a class="marca" href="#inicio" aria-label="De Casa Pro Mundo"><img src="assets/logo.png" alt="De Casa Pro Mundo"></a>
+    <ul class="hm-menu">
+      <li><a href="#comecar">Por onde começar</a></li>
+      <li><a href="#consultoria">Consultoria RADAR</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#perguntas">Perguntas</a></li>
+    </ul>
+    <a class="rd-btn rd-btn-mini" data-destino="Aplicação (topo)" href="radar.html?utm_source=site&utm_medium=home&utm_campaign=aplicacao">Faça a sua aplicação</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Abertura: a causa e para onde ir -->
+  <section class="rd-hero" id="inicio">
+    <div class="container rd-hero-grade">
+      <div>
+        <p class="rd-sobre">Para brasileiros que querem trabalhar em navio de cruzeiro</p>
+        <h1>Você não precisa ser ultraqualificado nem ter <span class="destaque-texto">inglês fluente</span> para trabalhar em navio.</h1>
+        <p class="lead">Precisa de um currículo bem posicionado, de uma entrevista treinada com as suas próprias histórias e de saber onde aplicar. Eu fiquei dez anos a bordo e mostro esse caminho sem os erros bobos que eu cometi.</p>
+        <div class="hm-acoes">
+          <a class="rd-btn rd-btn-grande" data-destino="Aplicação (abertura)" href="radar.html?utm_source=site&utm_medium=home&utm_campaign=aplicacao">Faça a sua aplicação</a>
+          <a class="rd-btn-contorno" data-destino="Por onde começar" href="#comecar">Ver por onde começar</a>
+        </div>
+        <p class="rd-micro">A aplicação leva 2 minutos. Eu leio as suas respostas e te chamo no WhatsApp.</p>
+      </div>
+      <figure class="rd-hero-foto">
+        <img src="foto-augusto-hero.jpg" alt="Augusto de terno no convés de um navio de cruzeiro" width="786" height="998">
+      </figure>
+    </div>
     <div class="container">
-      <a class="marca" href="#inicio" aria-label="De Casa Pro Mundo">
-        <img src="assets/logo.png" alt="De Casa Pro Mundo">
-      </a>
-      <ul class="menu">
-        <li><a href="#historia">História</a></li>
-        <li><a href="#ebook">Ebook</a></li>
-        <li><a href="#depoimentos">Depoimentos</a></li>
-        <li><a href="#perguntas">Perguntas</a></li>
+      <ul class="hm-fatos">
+        <li><strong>10 anos a bordo</strong><span>Do posto mais baixo do restaurante à supervisão da recepção.</span></li>
+        <li><strong>3 companhias</strong><span>Costa, Celebrity e Disney Cruise Line.</span></li>
+        <li><strong>Desde 2016</strong><span>Mostrando o caminho para quem quer embarcar.</span></li>
       </ul>
     </div>
-  </header>
+  </section>
 
-  <main>
-
-    <!-- 1. PROMESSA -->
-    <section class="hero" id="inicio">
-      <div class="container">
-        <div class="hero-texto">
-          <span class="eyebrow">De Casa Pro Mundo</span>
-          <h1>Navegue rumo ao <span class="destaque-texto">seu melhor.</span></h1>
-          <p class="lead">Consultoria e material prático para brasileiros que querem trabalhar a bordo de navios, do primeiro contato com a vaga até o embarque.</p>
-          <div class="hero-acoes">
-            <a class="btn" href="#consultoria">Quero aplicar</a>
-            <a class="btn btn-secundario" href="https://chat.whatsapp.com/Bi3MbKGpIfNGZDUbN3tDYm" target="_blank" rel="noopener">Entrar na comunidade</a>
-          </div>
-        </div>
-
-        <!-- Carrossel de fotos -->
-        <div class="carrossel" data-carrossel>
-          <div class="carrossel-trilho" data-trilho>
-            <figure><img src="assets/foto-augusto-hero.jpg" alt="Augusto a bordo de um navio de cruzeiro"></figure>
-            <figure><img src="assets/foto-augusto-1.jpg" alt="Augusto a bordo, em uniforme branco"></figure>
-            <figure><img src="assets/foto-augusto-2.jpg" alt="Augusto segurando o crachá de embarque"></figure>
-            <figure><img src="assets/foto-augusto-3.jpg" alt="Augusto ao lado de um personagem da Disney a bordo"></figure>
-          </div>
-          <button class="carrossel-seta anterior" type="button" aria-label="Foto anterior" data-anterior>&#8249;</button>
-          <button class="carrossel-seta proxima" type="button" aria-label="Próxima foto" data-proxima>&#8250;</button>
-          <div class="carrossel-pontos" data-pontos></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. DOR -->
-    <section class="dor">
-      <div class="container">
-        <h2 class="revelar">Você sabe que consegue. O que trava é a entrevista em inglês.</h2>
-        <div class="grade">
-          <article class="card revelar">
-            <h3>“Meu inglês não é bom o suficiente.”</h3>
-            <p>Você não precisa de fluência. Precisa se comunicar, entender instruções e manter a calma na frente do hóspede.</p>
-          </article>
-          <article class="card revelar">
-            <h3>“Vou travar na hora.”</h3>
-            <p>O travamento quase sempre vem da falta de respostas ensaiadas, não do vocabulário. Ensaiar muda isso.</p>
-          </article>
-          <article class="card revelar">
-            <h3>“Não sei por onde começar.”</h3>
-            <p>Um roteiro organizado, do “hello” ao dia do embarque, faz diferença. É isso que você encontra abaixo.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. HISTÓRIA -->
-    <section id="historia">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">A história por trás da marca</span>
-          <h2>Eu era só mais um garçom.</h2>
-        </div>
-        <div class="manifesto revelar" style="margin-top: 28px;">
-          <p>Ganhando pouco, sem falar inglês e sem nenhuma perspectiva. Quando ouvi pela primeira vez sobre trabalho em navio, achei que não era pra mim. Mas embarquei. Literalmente.</p>
-          <p>A primeira vez foi difícil. Me senti perdido, sem apoio, com medo. Mas foi ali que minha vida virou. Passei a ganhar em dólar, viajei o mundo, cresci como pessoa e como profissional. E percebi que tudo muda quando alguém te mostra o caminho.</p>
-          <p>Foi por isso que nasceu a De Casa Pro Mundo: para ser o apoio que eu não tive.</p>
-        </div>
-
-        <figure class="foto-historia revelar">
-          <img src="assets/foto-augusto-garcom.jpg" alt="Augusto como garçom, de uniforme">
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. PRINCÍPIOS (CSI) -->
-    <section id="principios">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Como eu trabalho com você</span>
-          <h2>Clareza, sabedoria e impacto</h2>
-          <p class="lead">Três princípios que guiam cada consultoria, do primeiro contato até a vaga.</p>
-        </div>
-        <div class="pilares">
-          <article class="pilar revelar">
-            <span class="letra">C</span>
-            <h3>Clareza</h3>
-            <p>Você sabe exatamente o que fazer em cada etapa do processo seletivo, sem achismo nem informação solta na internet.</p>
-          </article>
-          <article class="pilar revelar">
-            <span class="letra">S</span>
-            <h3>Sabedoria</h3>
-            <p>Experiência de quem já passou por esse processo e sabe o que pesa de verdade para a empresa, da entrevista ao embarque.</p>
-          </article>
-          <article class="pilar revelar">
-            <span class="letra">I</span>
-            <h3>Impacto</h3>
-            <p>Resultado prático: um currículo que passa, uma entrevista bem feita e uma vaga real, não só conselhos bonitos.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CONSULTORIA (APLICAÇÃO SEM CUSTO) -->
-    <section id="consultoria" class="consultoria">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Consultoria</span>
-          <h2>Quer um caminho feito para o seu perfil?</h2>
-          <p class="lead">Aplicar não custa nada. Você conta sobre a sua história, eu conheço o seu perfil e a gente conversa para entender qual caminho faz mais sentido para você.</p>
-        </div>
-
-        <ol class="passos consultoria-passos">
-          <li class="revelar">
-            <span class="numero">1</span>
-            <h3>Você se inscreve</h3>
-            <p>Preenche a aplicação com o seu momento atual e o que você quer conquistar a bordo.</p>
-          </li>
-          <li class="revelar">
-            <span class="numero">2</span>
-            <h3>A gente conversa</h3>
-            <p>Um bate-papo entre eu e você, sem custo, para entender o seu perfil e a vaga que faz sentido.</p>
-          </li>
-          <li class="revelar">
-            <span class="numero">3</span>
-            <h3>Você recebe o próximo passo</h3>
-            <p>Eu mostro como posso ajudar e qual formato de acompanhamento faz mais sentido para você.</p>
-          </li>
-        </ol>
-
-        <div class="revelar" style="margin-top: 40px;">
-          <!-- Trocar pelo link da aplicação -->
-          <a class="btn btn-grande" href="https://form.respondi.app/gRWzRYY9?utm_source=instagram&utm_medium=botao&utm_id=paginadevendas" target="_blank" rel="noopener">Quero aplicar para a consultoria</a>
-          <p class="garantia">Sem custo para aplicar.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. EBOOK (OFERTA) -->
-    <section id="ebook" class="oferta">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Material</span>
-          <h2>Inglês de Entrevista</h2>
-          <p class="lead">O guia prático para ser aprovado em navios de cruzeiro, mesmo sem ser fluente.</p>
-        </div>
-
-        <div class="oferta-corpo">
-          <div class="oferta-capa revelar">
-            <img src="assets/capa-ingles-entrevista.webp" alt="Capa do ebook Inglês de Entrevista, Guia Prático">
-          </div>
-
-          <div class="oferta-texto revelar">
-            <ul class="numeros">
-              <li><strong>10</strong> capítulos, do primeiro “hello” ao dia do embarque</li>
-              <li><strong>+40</strong> frases prontas para a entrevista e para a bordo</li>
-              <li><strong>1</strong> simulado completo, do início ao fim</li>
-            </ul>
-
-            <h3>Dentro do guia</h3>
-            <ul class="checklist">
-              <li>Como funciona a entrevista de embarque, etapa por etapa</li>
-              <li>Como se apresentar em inglês com uma resposta natural</li>
-              <li>As perguntas que sempre caem e como responder</li>
-              <li>Perguntas armadilha: como não travar sob pressão</li>
-              <li>Frases de sobrevivência para os primeiros dias a bordo</li>
-              <li>Os erros que reprovam candidatos com inglês razoável</li>
-            </ul>
-
-            <div class="preco-bloco">
-              <p class="preco">R$ 37</p>
-              <p class="preco-texto">pagamento único, acesso ao guia completo</p>
-              <a class="btn btn-grande" href="https://chk.eduzz.com/obpm2es2?utm_source=instagram&utm_medium=botao&utm_id=paginadevendas" target="_blank" rel="noopener">Quero estudar agora por R$ 37</a>
-              <p class="garantia">Compra segura pela plataforma de pagamento.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. MÉTODO -->
-    <section id="metodo">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Como estudar</span>
-          <h2>Três passos para a resposta sair natural</h2>
-        </div>
-        <ol class="passos">
-          <li class="revelar">
-            <span class="numero">1</span>
-            <h3>Leia em voz alta</h3>
-            <p>Não é decorar. É ouvir a frase com a sua própria voz até ela soar natural.</p>
-          </li>
-          <li class="revelar">
-            <span class="numero">2</span>
-            <h3>Grave a sua resposta</h3>
-            <p>Mesmo com vergonha. Ouvir de volta mostra exatamente onde você trava.</p>
-          </li>
-          <li class="revelar">
-            <span class="numero">3</span>
-            <h3>Repita até sair sem pensar</h3>
-            <p>A resposta sai direto em inglês, sem passar pelo português. Esse é o ponto da entrevista.</p>
-          </li>
-        </ol>
-        <div class="revelar" style="margin-top: 40px;">
-          <a class="btn" href="#consultoria">Quero aplicar para a consultoria</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. DEPOIMENTOS -->
-    <section id="depoimentos">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Quem já passou por aqui</span>
-          <h2>O que dizem os alunos</h2>
-        </div>
-        <div class="depo-trilho revelar">
-          <figure class="card depoimento">
-            <p>“Atendimento e atenção de primeira. Acredito que agora as dicas e os ajustes vão dar tudo certo.”</p>
-            <cite>Fabrício</cite>
-          </figure>
-          <figure class="card depoimento">
-            <p>“Só coisas boas a dizer do seu trabalho. Acredito que fez total diferença para eu embarcar mais preparada e segura.”</p>
-            <cite>Rayssa</cite>
-          </figure>
-          <figure class="card depoimento">
-            <p>“Na hora eu fui bem, nem travei nem fiquei procurando palavra. Me senti bem mesmo após a entrevista.”</p>
-            <cite>Walbete</cite>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. PERGUNTAS -->
-    <section id="perguntas">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Perguntas frequentes</span>
-          <h2>Antes de decidir</h2>
-        </div>
-        <div class="faq revelar">
-          <details>
-            <summary>Preciso ser fluente em inglês para usar o ebook?</summary>
-            <p>Não. O guia foi feito para quem não é fluente. O objetivo é que você se comunique bem, entenda as perguntas e responda com segurança.</p>
-          </details>
-          <details>
-            <summary>Preciso ter experiência a bordo?</summary>
-            <p>Não necessariamente. O guia ensina como falar da sua experiência, mesmo que ela não seja da área de hospitalidade.</p>
-          </details>
-          <details>
-            <summary>Como recebo o ebook?</summary>
-            <p>Após a confirmação do pagamento, o acesso é enviado pela própria plataforma de compra.</p>
-          </details>
-          <details>
-            <summary>Preciso ter experiência a bordo para começar na consultoria?</summary>
-            <p>Não necessariamente. Depende do cargo que você busca. A consultoria começa pelo seu perfil e mostra por onde entrar.</p>
-          </details>
-          <details>
-            <summary>Vocês garantem uma vaga?</summary>
-            <p>Não. O guia e a consultoria preparam você para o processo seletivo, mas a contratação depende da empresa.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. COMUNIDADE, PARCEIROS E REDES -->
-    <section id="contato">
-      <div class="container">
-        <div class="revelar">
-          <span class="eyebrow">Comunidade</span>
-          <h2>Entre na conversa</h2>
-          <p class="lead">Um grupo aberto para quem está começando a pensar em trabalhar a bordo ou já está no caminho.</p>
-          <div class="hero-acoes">
-            <a class="btn" href="https://chat.whatsapp.com/Bi3MbKGpIfNGZDUbN3tDYm" target="_blank" rel="noopener">Entrar na Comunidade Oficial</a>
-          </div>
-        </div>
-
-        <div class="revelar" style="margin-top: 64px;">
-          <span class="eyebrow">Parceiros</span>
-          <h2>Descontos e apoio para quem está embarcando</h2>
-        </div>
-        <div class="parceiros">
-          <article class="card parceiro revelar">
-            <h3>Seaman Náutica</h3>
-            <p>Descontos exclusivos para alunos e membros da comunidade.</p>
-          </article>
-          <article class="card parceiro revelar">
-            <h3>BeConfident</h3>
-            <p>Parceria em inglês para quem precisa melhorar a fluência para a entrevista e o dia a dia a bordo.</p>
-          </article>
-        </div>
-
-        <div class="revelar" style="margin-top: 64px;">
-          <span class="eyebrow">Onde me encontrar</span>
-          <h2>Acompanhe a jornada</h2>
-          <div class="redes">
-            <a class="btn btn-secundario" href="https://www.instagram.com/decasa.promundo/" target="_blank" rel="noopener">Instagram</a>
-            <a class="btn btn-secundario" href="https://youtube.com.br/decasapromundo" target="_blank" rel="noopener">YouTube</a>
-            <a class="btn btn-secundario" href="https://chat.whatsapp.com/Bi3MbKGpIfNGZDUbN3tDYm" target="_blank" rel="noopener">WhatsApp da comunidade</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="rodape">
+  <!-- 2. Por onde começar: cada momento leva a um lugar -->
+  <section class="rd-alt" id="comecar">
     <div class="container">
-      <img src="assets/icone.png" alt="" style="height:40px; width:auto;">
-      <span>© 2026 De Casa Pro Mundo</span>
-    </div>
-  </footer>
+      <span class="eyebrow">Por onde começar</span>
+      <h2>Qual destas frases é a sua hoje?</h2>
+      <p class="lead">Cada momento pede um passo diferente. Escolha o seu e vá direto ao que resolve.</p>
 
-  <script src="script.js"></script>
+      <div class="hm-rotas">
+        <a class="hm-rota" data-destino="Quiz de posições" href="quiz.html?utm_source=site&utm_medium=home&utm_campaign=a-a-z">
+          <span class="hm-momento">Ainda não sei qual cargo combina comigo.</span>
+          <p>Responda o <strong>quiz de posições</strong> e receba no seu e-mail o e-book Trabalho a Bordo de A a Z, com os cargos de um navio de cruzeiro.</p>
+          <span class="hm-ir">Fazer o quiz <small>Grátis</small></span>
+        </a>
+        <a class="hm-rota" data-destino="Kit da Primeira Aplicação" href="kit-primeira-aplicacao.html?utm_source=site&utm_medium=home&utm_campaign=kit">
+          <span class="hm-momento">Quero mandar a minha primeira aplicação.</span>
+          <p>O <strong>Kit da Primeira Aplicação</strong> te leva, em 1 a 2 horas, da escolha do cargo ao currículo em inglês pronto e à aplicação enviada.</p>
+          <span class="hm-ir">Conhecer o kit <small>R$ 37</small></span>
+        </a>
+        <a class="hm-rota" data-destino="Inglês de entrevista" href="ingles-de-entrevista.html?utm_source=site&utm_medium=home&utm_campaign=ingles">
+          <span class="hm-momento">Minha entrevista está chegando e eu tenho medo de travar.</span>
+          <p>O guia <strong>Inglês de Entrevista</strong> traz as perguntas que sempre caem, mais de 40 frases prontas e um simulado completo.</p>
+          <span class="hm-ir">Conhecer o guia <small>R$ 37</small></span>
+        </a>
+        <a class="hm-rota hm-principal" data-destino="Aplicação (rotas)" href="radar.html?utm_source=site&utm_medium=home&utm_campaign=aplicacao">
+          <span class="hm-momento">Quero embarcar nos próximos meses, com alguém do meu lado.</span>
+          <p>Na <strong>consultoria RADAR</strong> a gente monta o seu currículo, treina a sua entrevista e acompanha cada etapa até o embarque.</p>
+          <span class="hm-ir">Fazer a aplicação <small>Sem custo</small></span>
+        </a>
+      </div>
+      <p class="hm-nota">Quem compra o kit ou o guia e fecha a consultoria RADAR em até 7 dias tem o valor abatido.</p>
+    </div>
+  </section>
+
+  <!-- 3. A consultoria: o caminho em 4 fases -->
+  <section id="consultoria">
+    <div class="container">
+      <span class="eyebrow">Consultoria RADAR</span>
+      <h2>Um caminho com começo, meio e fim.</h2>
+      <p class="lead">Não é aula de inglês e não é mais um curso para assistir. Em cada fase você sai com uma coisa pronta na mão.</p>
+      <ol class="rd-fases">
+        <li class="rd-fase"><span class="rd-num">1</span><div><h3>Rota</h3><p>A gente define o seu ponto de partida, o cargo de entrada que faz sentido e para quais companhias aplicar, em que ordem.</p></div></li>
+        <li class="rd-fase"><span class="rd-num">2</span><div><h3>Currículo e candidatura</h3><p>A experiência que você já tem, posicionada do jeito que o recrutador lê. Sem inventar nada.</p></div></li>
+        <li class="rd-fase"><span class="rd-num">3</span><div><h3>Entrevista</h3><p>Você organiza as suas histórias de trabalho e treina com perguntas reais, em inglês. Entrevista não se decora.</p></div></li>
+        <li class="rd-fase"><span class="rd-num">4</span><div><h3>Embarque</h3><p>Teste de inglês, documentos e as próximas etapas da companhia. Você sabe o que vem antes de chegar.</p></div></li>
+      </ol>
+      <div class="rd-centro">
+        <a class="rd-btn rd-btn-grande" data-destino="Aplicação (consultoria)" href="radar.html?utm_source=site&utm_medium=home&utm_campaign=aplicacao" style="text-decoration:none">Ver a consultoria e aplicar</a>
+        <p class="rd-micro">Você aplica, eu leio e te digo qual nível de acompanhamento faz sentido para o seu perfil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. A história -->
+  <section class="rd-alt" id="historia">
+    <div class="container rd-causa-grade">
+      <div>
+        <span class="eyebrow">Quem está por trás</span>
+        <h2>Eu comecei onde você vai começar.</h2>
+        <p class="rd-texto">Eu sou o Augusto. Antes de embarcar, eu trabalhava em três empregos: garçom em dois restaurantes na mesma semana e bico de DJ num buffet. Estudei inglês por dois anos e, mesmo assim, travei em várias perguntas da minha primeira entrevista.</p>
+        <p class="rd-texto">Em 2016 eu embarquei no posto mais baixo do restaurante de um navio da Costa, ganhando 600 dólares por mês. No primeiro contrato, ouvi do meu supervisor:</p>
+        <p class="hm-fala">“Augusto, why are you running like a chicken?”<small>No começo não me faltava vontade. Faltava método.</small></p>
+        <p class="rd-texto">Fiquei dez anos a bordo, passei pela Celebrity e cheguei à supervisão da recepção na Disney Cruise Line. A De Casa Pro Mundo existe desde 2016, e em 2023 eu decidi investir de verdade nela, para encurtar esse caminho para quem embarca.</p>
+        <p class="rd-texto">Eu falo do trabalho a bordo com honestidade: é pesado e você fica longe de casa. Mas é ele que te coloca em lugares que hoje parecem distantes.</p>
+      </div>
+      <figure class="rd-causa-foto">
+        <img src="foto-augusto-garcom.jpg" alt="Augusto de uniforme de garçom, antes do primeiro embarque" loading="lazy">
+        <figcaption>Eu, garçom, antes do primeiro embarque.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Resultados -->
+  <section id="resultados">
+    <div class="container">
+      <span class="eyebrow">Resultados</span>
+      <h2>O que os meus alunos me mandam.</h2>
+      <p class="lead">Prints reais, do jeito que chegaram no meu WhatsApp. Dados pessoais estão borrados.</p>
+      <div class="rd-prints is-aberto">
+        <figure><img src="assets/radar/depo-luiz-embarque.jpg" alt="Print: Luiz recebe a data de embarque na Costa" loading="lazy"><figcaption>Luiz, data de embarque confirmada na Costa</figcaption></figure>
+        <figure><img src="assets/radar/depo-yasmin-msc.jpg" alt="Print: Yasmin recebe a oferta da MSC" loading="lazy"><figcaption>Yasmin, oferta da MSC como Photographer</figcaption></figure>
+        <figure><img src="assets/radar/depo-thiago.jpg" alt="Print: depoimento do Thiago, aprovado depois de quase desistir" loading="lazy"><figcaption>Thiago, aprovado depois de quase desistir</figcaption></figure>
+        <figure><img src="assets/radar/depo-deivid-disney.jpg" alt="Print: Deivid aprovado na pré-checagem para a Disney" loading="lazy"><figcaption>Deivid, aprovado na pré-checagem para a Disney</figcaption></figure>
+        <figure><img src="assets/radar/depo-edu.jpg" alt="Print: Edu conta que recebeu o teste 7 dias depois de enviar o currículo" loading="lazy"><figcaption>Edu, chamado para o teste 7 dias depois do currículo</figcaption></figure>
+        <figure><img src="assets/radar/depo-maykon-embarque.jpg" alt="Print: Maykon recebe a data de embarque na Costa" loading="lazy"><figcaption>Maykon, data de embarque na Costa</figcaption></figure>
+      </div>
+      <p class="rd-aviso">Cada aluno chegou por um ponto diferente. Estes casos mostram o que aconteceu com eles, e não uma promessa de resultado para você. <a href="radar.html?utm_source=site&utm_medium=home&utm_campaign=resultados#provas" data-destino="Mais resultados" style="color:var(--dourado);font-weight:700">Ver mais resultados</a></p>
+    </div>
+  </section>
+
+  <!-- 6. Materiais gratuitos -->
+  <section class="rd-alt" id="gratis">
+    <div class="container">
+      <span class="eyebrow">De graça, para ir entrando</span>
+      <h2>Comece sem gastar nada.</h2>
+      <div class="hm-gratis">
+        <a data-destino="Quiz de posições (grátis)" href="quiz.html?utm_source=site&utm_medium=home&utm_campaign=a-a-z">
+          <h3>Quiz de posições e e-book de A a Z</h3>
+          <p>Descubra qual posição de entrada combina com você e receba o e-book com os cargos de um navio.</p>
+          <span>Fazer o quiz</span>
+        </a>
+        <a data-destino="Modelo de currículo" href="CVdecruzeiro.html?utm_source=site&utm_medium=home&utm_campaign=cv">
+          <h3>Modelo de currículo de cruzeiro</h3>
+          <p>O modelo no Canva, pronto para você preencher com a sua história.</p>
+          <span>Receber o modelo</span>
+        </a>
+        <a data-destino="Planner de inglês" href="planner-ingles.html?utm_source=site&utm_medium=home&utm_campaign=planner">
+          <h3>Planner de inglês para embarcar</h3>
+          <p>Uma rotina diária de 16 semanas por nível, de A1 a C1, com o inglês de entrevista e de bordo.</p>
+          <span>Receber o planner</span>
+        </a>
+        <a data-destino="Comunidade no WhatsApp" href="https://chat.whatsapp.com/Bi3MbKGpIfNGZDUbN3tDYm" target="_blank" rel="noopener">
+          <h3>Comunidade no WhatsApp</h3>
+          <p>Dúvidas, vagas e bastidores do processo seletivo, com gente que está no mesmo caminho.</p>
+          <span>Entrar no grupo</span>
+        </a>
+      </div>
+
+      <div class="hm-parceiros">
+        <h3>Parceiros de quem está embarcando</h3>
+        <p><strong>Seaman Náutica:</strong> escola do curso STCW, com desconto para alunos e membros da comunidade.</p>
+        <p><strong>BeConfident:</strong> parceria de inglês para quem precisa de mais conversação para a entrevista e o dia a dia a bordo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Perguntas -->
+  <section id="perguntas">
+    <div class="container">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Antes de decidir</h2>
+      <div class="faq">
+        <details>
+          <summary>Preciso ter inglês fluente para trabalhar em navio?</summary>
+          <p>Não. A entrevista não testa o seu inglês perfeito. Ela testa como você resolve um problema com um cliente. Você precisa entender a pergunta, responder com frases simples e manter a calma, e isso se treina.</p>
+        </details>
+        <details>
+          <summary>Preciso já ter trabalhado em navio ou em hotel?</summary>
+          <p>Não. Para as posições de entrada, o que conta é a experiência que você já tem com atendimento, restaurante, cozinha, limpeza ou loja, escrita do jeito que o recrutador lê.</p>
+        </details>
+        <details>
+          <summary>Nunca apliquei. Por onde eu começo?</summary>
+          <p>Se você ainda não sabe o cargo, comece pelo quiz de posições, que é grátis. Se já sabe e quer enviar o currículo, o Kit da Primeira Aplicação resolve em 1 a 2 horas. Se quer embarcar nos próximos meses com acompanhamento, faça a aplicação da consultoria RADAR.</p>
+        </details>
+        <details>
+          <summary>Quanto custa a consultoria RADAR?</summary>
+          <p>A consultoria tem três níveis de acompanhamento, de 30 dias a 12 meses. Você faz a aplicação, eu leio as suas respostas e te chamo no WhatsApp para explicar o nível que faz sentido para o seu perfil e o valor dele. Aplicar não custa nada.</p>
+        </details>
+        <details>
+          <summary>Vocês garantem a vaga?</summary>
+          <p>Não. Quem contrata é a agência ou a companhia. O meu trabalho é fazer você chegar preparado: com o currículo posicionado, a entrevista treinada e cada etapa do processo clara.</p>
+        </details>
+        <details>
+          <summary>Você me indica para a agência?</summary>
+          <p>Não. A candidatura é sua, pelos canais oficiais das agências e das companhias. Eu te mostro quais são, em que ordem aplicar e como se apresentar em cada um.</p>
+        </details>
+        <details>
+          <summary>Como recebo o kit e o guia?</summary>
+          <p>Logo depois da confirmação do pagamento, o acesso é enviado pela plataforma de compra. Os dois têm 7 dias de garantia.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Fecho -->
+  <section class="rd-alt hm-fim">
+    <div class="container">
+      <h2>Você não é peão. É a peça-chave que o navio ainda não viu.</h2>
+      <p class="lead">Conte o seu momento na aplicação. Eu leio e te digo qual é o seu próximo passo.</p>
+      <div class="rd-centro">
+        <a class="rd-btn rd-btn-grande" data-destino="Aplicação (fecho)" href="radar.html?utm_source=site&utm_medium=home&utm_campaign=aplicacao" style="text-decoration:none">Faça a sua aplicação</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <img src="assets/icone.png" alt="" style="height:40px; width:auto;">
+    <span>© 2026 De Casa Pro Mundo</span>
+    <span><a href="https://www.instagram.com/decasa.promundo/" target="_blank" rel="noopener">Instagram</a> · <a href="https://youtube.com.br/decasapromundo" target="_blank" rel="noopener">YouTube</a> · <a href="privacidade.html">Privacidade</a></span>
+  </div>
+</footer>
+
+<!-- Botão fixo no rodapé -->
+<div class="rd-barra">
+  <a class="rd-btn" data-destino="Aplicação (barra)" href="radar.html?utm_source=site&utm_medium=home&utm_campaign=aplicacao">Faça a sua aplicação</a>
+</div>
+
+<script>
+  // Clique em cada destino vai para o GTM
+  window.dataLayer = window.dataLayer || [];
+  document.querySelectorAll('[data-destino]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      dataLayer.push({ event: 'clique_home', destino: el.dataset.destino });
+    });
+  });
+</script>
 </body>
 </html>
