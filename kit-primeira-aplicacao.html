@@ -370,6 +370,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container"><p>De Casa Pro Mundo</p></div>
 </footer>
 
+<script>
+(function () {
+  // Rastreamento da venda do kit: repassa UTM e fbclid ao checkout e dispara os eventos padrão do pixel
+  var PRODUTO = { content_name: "Kit da Primeira Aplicação", content_ids: ["kit-primeira-aplicacao"], content_type: "product", value: 37, currency: "BRL" };
+  var UTM_PADRAO = "utm_source=site&utm_medium=pagina&utm_campaign=kit_primeira_aplicacao";
+  var entrada = new URLSearchParams(location.search), recebidos = new URLSearchParams();
+  entrada.forEach(function (v, k) { if (k.indexOf("utm_") === 0) recebidos.set(k, v); });
+  var utm = recebidos.has("utm_source") ? recebidos.toString() : UTM_PADRAO;
+  // Repassa o fbclid do anúncio ao checkout, para a compra voltar atribuída ao anúncio no pixel
+  var fbclid = entrada.get("fbclid");
+  if (fbclid) utm += "&fbclid=" + encodeURIComponent(fbclid);
+
+  var links = document.querySelectorAll("[data-checkout]");
+  links.forEach(function (a) {
+    a.href = a.href + (a.href.indexOf("?") === -1 ? "?" : "&") + utm;
+    a.addEventListener("click", function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "clique_checkout_kit" });
+      try { if (window.fbq) { fbq("track", "AddToCart", PRODUTO); fbq("track", "InitiateCheckout", PRODUTO); } } catch (e) {}
+    });
+  });
+
+  // O pixel é carregado pelo GTM, depois deste script: espera ele existir (até 15 segundos) antes de disparar
+  (function esperarPixel(tentativas) {
+    try { if (window.fbq) { fbq("track", "ViewContent", PRODUTO); return; } } catch (e) { return; }
+    if (tentativas > 0) setTimeout(function () { esperarPixel(tentativas - 1); }, 500);
+  })(30);
+})();
+</script>
 <script src="script.js"></script>
 <script src="assets/kit/d3-array.min.js" defer></script>
 <script src="assets/kit/d3-geo.min.js" defer></script>
