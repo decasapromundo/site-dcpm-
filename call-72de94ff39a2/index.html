@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
+<title>Apresentação da consultoria RADAR</title>
+<style>
+@font-face{font-family:Raleway;font-weight:400;src:url(assets/fonts/Raleway-Regular.ttf)}
+@font-face{font-family:Raleway;font-weight:500;src:url(assets/fonts/Raleway-Medium.ttf)}
+@font-face{font-family:Raleway;font-weight:600;src:url(assets/fonts/Raleway-SemiBold.ttf)}
+@font-face{font-family:Raleway;font-weight:700;src:url(assets/fonts/Raleway-Bold.ttf)}
+@font-face{font-family:Raleway;font-weight:800;src:url(assets/fonts/Raleway-ExtraBold.ttf)}
+@font-face{font-family:Raleway;font-weight:900;src:url(assets/fonts/Raleway-Black.ttf)}
+@font-face{font-family:Raleway;font-weight:400;font-style:italic;src:url(assets/fonts/Raleway-Italic.ttf)}
+@font-face{font-family:Raleway;font-weight:700;font-style:italic;src:url(assets/fonts/Raleway-BoldItalic.ttf)}
+
+:root{
+  --navy:#1D3557; --gold:#E8AB00; --hi:#FFDE59; --gray:#F3F3F3; --cream:#FAF6EE;
+  --t2:#4A5A6E; --t3:#7A8696; --line:#E4E1D8; --white:#fff;
+  --shadow:0 18px 50px rgba(29,53,87,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f1d30;overflow:hidden;font-family:Raleway,system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;padding:150px 120px 96px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;isolation:isolate}
+.slide.on{opacity:1;visibility:visible}
+.slide.navy{background:var(--navy);color:#fff}
+.slide.light{background:var(--gray);color:var(--navy)}
+.slide.cream{background:var(--cream);color:var(--navy)}
+.deco{position:absolute;z-index:-1;pointer-events:none}
+.navy .deco.rose{right:-170px;bottom:-190px;width:780px;height:780px;color:#fff;opacity:.07}
+.navy .deco.dots{inset:0;width:100%;height:100%;opacity:.06;color:#fff}
+.light .deco.waves,.cream .deco.waves{left:0;bottom:0;width:100%;height:240px;color:var(--navy);opacity:.06}
+
+.brand{position:absolute;left:120px;top:44px;height:66px}
+.brand img{height:100%;display:block}
+.pg{position:absolute;right:120px;bottom:34px;font-weight:700;font-size:20px;letter-spacing:.14em;opacity:.45}
+
+h1{font-weight:900;font-size:92px;line-height:1.04;letter-spacing:-.015em}
+h2{font-weight:800;font-size:68px;line-height:1.08;letter-spacing:-.01em}
+h3{font-weight:800;font-size:38px;line-height:1.15}
+p,li{font-size:34px;line-height:1.5;font-weight:500}
+.small{font-size:26px;line-height:1.5}
+.muted{color:var(--t2)} .navy .muted{color:#b9c6d8}
+mark{background:var(--hi);color:var(--navy);padding:0 .14em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
+.tag{display:inline-flex;align-items:center;gap:14px;font-weight:800;font-size:24px;letter-spacing:.16em;text-transform:uppercase;padding:12px 24px;border-radius:999px;background:var(--hi);color:var(--navy)}
+.navy .tag.ghost{background:rgba(255,255,255,.12);color:#fff}
+
+.step{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.step.in{opacity:1;transform:none;pointer-events:auto}
+
+.card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:36px 40px}
+.row{display:flex;gap:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:var(--navy);font-weight:800;font-size:28px;padding:18px 34px;border-radius:10px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.chip{display:inline-block;font-weight:700;font-size:26px;padding:14px 26px;border-radius:999px;border:2px solid var(--line);background:#fff;transition:all .15s}
+.navy .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
+.chip.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.navy .chip.sel{background:var(--hi);color:var(--navy);border-color:var(--hi)}
+.round{display:grid;place-items:center;border-radius:50%;background:var(--navy);color:var(--hi);flex:none;aspect-ratio:1;min-width:0;overflow:hidden}
+.round .ic{width:56%;height:56%}
+.navy .round{background:var(--hi);color:var(--navy)}
+
+/* capa */
+.capa{padding:0}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.veil{position:absolute;inset:0;background:rgba(29,53,87,.74);z-index:-2}
+.veil.dark{background:rgba(29,53,87,.88)}
+.capa .brand{height:84px;top:52px}
+.capa .left{position:absolute;left:120px;top:176px;width:1040px}
+.lockup{display:flex;align-items:center;gap:28px}
+.lockup .emb{width:108px;height:108px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:64px;box-shadow:0 0 0 9px rgba(232,171,0,.16)}
+.lockup .rule{width:3px;height:96px;background:rgba(255,255,255,.35)}
+.lockup small{display:block;font-size:24px;font-weight:700;letter-spacing:.5em;color:#dbe5f1}
+.lockup b{display:block;font-size:88px;font-weight:900;letter-spacing:.22em;color:var(--hi);line-height:1;margin-top:8px}
+.capa h1{font-size:116px;line-height:1.02;margin-top:40px}
+.nome{outline:none;border-bottom:5px dashed rgba(255,222,89,.55);padding:0 .06em;min-width:2.2em;display:inline-block}
+.nome:empty::before{content:"nome";opacity:.35}
+.capa .sub{margin-top:30px;font-size:34px;max-width:980px;color:#dbe5f1;line-height:1.4}
+.capa .facts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.capa .facts span{display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:700;padding:14px 24px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.capa .facts .ic{font-size:34px;color:var(--hi)}
+.capa .ph{position:absolute;right:130px;top:130px;width:560px;height:790px}
+.capa .ph .frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;border:6px solid var(--gold);box-shadow:30px 30px 0 rgba(232,171,0,.22)}
+.capa .ph .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.capa .ph .disc{position:absolute;left:-90px;bottom:70px;width:230px;height:230px;border-radius:50%;overflow:hidden;border:8px solid var(--navy);box-shadow:0 0 0 5px var(--hi)}
+.capa .ph .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.capa .ph .badge{position:absolute;right:-66px;bottom:46px;background:var(--hi);color:var(--navy);border-radius:16px;padding:18px 26px;font-weight:900;font-size:34px;line-height:1.1;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow)}
+.capa .ph .badge small{display:block;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.capa .ph .badge .ic{font-size:50px}
+.capa .pg{display:none}
+
+/* combinado */
+.combinado .l{width:1060px}
+.combinado ol{list-style:none;margin-top:46px;display:grid;gap:28px}
+.combinado li{display:flex;gap:34px;align-items:center;padding:34px 40px;background:#fff;border-radius:18px;box-shadow:var(--shadow);font-size:40px;font-weight:700;line-height:1.3}
+.combinado li .round{width:100px;height:100px;font-size:52px}
+.combinado .ph{position:absolute;right:120px;top:140px;width:560px;height:800px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.combinado .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.combinado .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 32px;background:rgba(29,53,87,.88);color:#fff;font-weight:800;font-size:30px;line-height:1.3}
+.combinado .ph .cap small{display:block;font-weight:500;font-size:22px;opacity:.8}
+
+/* espelho */
+.espelho .left{width:900px}
+.espelho .right{width:700px;display:grid;gap:24px;align-content:start}
+.quote{position:relative;font-size:36px;font-weight:600;line-height:1.38;font-style:italic;padding:34px 40px 30px 120px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.quote .ic{position:absolute;left:34px;top:34px;font-size:56px;color:var(--gold);stroke-width:1.6}
+.quote small{display:block;margin-top:12px;font-size:22px;font-style:normal;color:var(--t3);font-weight:700;letter-spacing:.06em}
+.income{display:flex;align-items:center;gap:20px;margin-top:50px;background:var(--navy);color:#fff;border-radius:18px;padding:34px 40px}
+.income label{font-size:30px;font-weight:600;line-height:1.35;flex:1}
+.income .val{display:flex;align-items:baseline;gap:10px;font-weight:900;font-size:60px;color:var(--hi)}
+.income input{width:260px;background:transparent;border:0;border-bottom:4px solid var(--hi);color:var(--hi);font-weight:900;font-size:60px;outline:none}
+
+/* custo */
+.custo .list{display:grid;gap:24px;margin-top:56px;width:1000px}
+.custo .item{display:flex;gap:30px;align-items:center;font-size:40px;font-weight:700;padding:30px 36px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.custo .item .round{width:78px;height:78px;font-size:42px}
+.custo .big{position:absolute;right:120px;top:270px;width:640px;padding:48px 48px 44px;border:3px solid var(--gold);border-radius:22px;background:rgba(255,222,89,.07)}
+.custo .big .round{width:90px;height:90px;font-size:50px;margin-bottom:22px}
+.custo .big .n{font-size:112px;font-weight:900;color:var(--hi);line-height:1;white-space:nowrap}
+.custo .big p{margin-top:20px;font-size:32px;color:#dbe5f1}
+
+/* eu era voce */
+.eu .photos{display:flex;gap:34px;margin-top:44px}
+.eu figure{width:520px}
+.eu figure .im{height:470px;border-radius:18px;overflow:hidden;background:#ddd;box-shadow:var(--shadow)}
+.eu figure img{width:100%;height:100%;object-fit:cover}
+.eu figcaption{margin-top:18px;font-size:30px;font-weight:800;line-height:1.35}
+.eu figcaption small{display:block;font-weight:500;color:var(--t2);font-size:25px}
+.eu .arrow{align-self:center;font-size:70px;color:var(--gold);font-weight:900;margin-top:-90px}
+
+/* imagina */
+.imag .gal{display:flex;gap:26px;margin-top:44px}
+.imag .gal figure{flex:1;position:relative;height:580px;border-radius:18px;overflow:hidden}
+.imag .gal img{width:100%;height:100%;object-fit:cover}
+.imag .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 26px;font-weight:800;font-size:32px;background:rgba(15,29,48,.78);display:flex;align-items:center;gap:12px}
+.imag .gal figcaption .ic{color:var(--hi);font-size:32px}
+.imag .line{margin-top:34px;font-size:38px;font-weight:600;max-width:1560px;line-height:1.4}
+
+/* caminho */
+.cam .tabs{display:flex;gap:22px;margin-top:44px}
+.cam .tab{flex:1;padding:26px 30px;border-radius:16px;background:#fff;border:3px solid transparent;text-align:left;box-shadow:var(--shadow);transition:all .25s;display:flex;gap:20px;align-items:center}
+.cam .tab .ic{font-size:50px;color:var(--gold)}
+.cam .tab b{display:block;font-size:22px;color:var(--t3);font-weight:800;letter-spacing:.12em}
+.cam .tab span{font-size:38px;font-weight:900}
+.cam .tab.on{background:var(--navy);color:#fff} .cam .tab.on b{color:var(--hi)} .cam .tab.on .ic{color:var(--hi)}
+.cam .panel{margin-top:30px;display:flex;gap:36px;min-height:430px}
+.cam .panel>div{flex:1;border-radius:18px;padding:44px 48px;position:relative;overflow:hidden}
+.cam .panel .big-ic{position:absolute;right:-30px;bottom:-40px;font-size:300px;opacity:.07;stroke-width:1.2}
+.cam .a{background:#fff;box-shadow:var(--shadow)}
+.cam .b{background:var(--hi)}
+.cam .panel h3{font-size:26px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;opacity:.7;display:flex;gap:12px;align-items:center}
+.cam .panel p{font-size:40px;font-weight:600;line-height:1.38}
+
+/* o que voce leva */
+.leva h2{font-size:62px}
+.leva .grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(9,auto);gap:8px 28px;margin-top:22px}
+.leva .r{display:flex;align-items:center;gap:18px;background:#fff;border-radius:14px;padding:7px 22px 7px 14px;box-shadow:var(--shadow);min-height:62px;transition:opacity .3s}
+.leva .r .round{width:46px;height:46px;font-size:26px}
+.leva .r .t{flex:1;font-size:23.5px;font-weight:800;line-height:1.15}
+.leva .r .t small{display:block;font-size:17.5px;font-weight:500;color:var(--t2);margin-top:2px}
+.leva .r .pr{font-weight:900;font-size:23px;background:var(--hi);padding:3px 14px;border-radius:8px;white-space:nowrap}
+.leva .r.off{opacity:.25}
+.leva .r.off .pr{text-decoration:line-through;background:transparent}
+.leva .bar{position:absolute;left:120px;right:120px;bottom:44px;height:118px;background:var(--navy);color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:0 44px}
+.leva .bar .k{font-size:22px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#b9c6d8}
+.leva .bar .n{font-size:84px;font-weight:900;color:var(--hi);line-height:1;font-variant-numeric:tabular-nums}
+.leva .bar .chips{display:flex;gap:10px}
+.leva .bar .chip{font-size:22px;padding:10px 22px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}.leva .bar .chip.sel{background:var(--hi);color:var(--navy);border-color:var(--hi)}.leva .pg{display:none}
+.leva .bar .note{max-width:520px;font-size:23px;line-height:1.35;color:#dbe5f1;font-weight:600}
+
+/* provas */
+.provas .wall{display:flex;gap:26px;margin-top:34px;height:690px}
+.provas .wall button{flex:1;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.provas .wall .im{flex:1;min-height:0;background:var(--gray);border-radius:10px;overflow:hidden}
+.provas .wall img{width:100%;height:100%;object-fit:cover;object-position:top}
+.provas .wall span{font-size:26px;font-weight:800;line-height:1.25;padding:0 6px 6px;text-align:left}
+#lightbox{position:fixed;inset:0;background:rgba(10,20,35,.92);display:none;place-items:center;z-index:50;cursor:zoom-out}
+#lightbox.on{display:grid}
+#lightbox img{max-height:94vh;max-width:90vw;border-radius:10px}
+
+/* conta */
+.conta .layout{display:flex;gap:70px;margin-top:44px}
+.conta .ctl{width:640px}
+.conta .ctl .big{font-weight:900;font-size:104px;color:var(--hi);line-height:1;margin:22px 0 10px}
+.conta input[type=range]{width:100%;accent-color:var(--gold);height:10px}
+.conta .scale{display:flex;justify-content:space-between;font-size:22px;color:#b9c6d8;margin-top:6px}
+.conta .res{flex:1}
+.conta .pct{font-weight:900;font-size:150px;line-height:.95;color:var(--hi);letter-spacing:-.03em}
+.conta .res p.l{font-size:40px;font-weight:700;margin-top:14px;max-width:900px;line-height:1.3}
+.conta .months{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:44px}
+.conta .months div{height:90px;border-radius:12px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.conta .months div i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .5s}
+.conta .months small{display:flex;justify-content:space-between;grid-column:1/-1;font-size:22px;color:#b9c6d8;margin-top:6px}
+.conta .fin{margin-top:36px;font-size:48px;font-weight:800}
+
+/* planos */
+.planos h2{font-size:54px}
+.planos .cols{display:flex;gap:30px;margin-top:22px}
+.plan{flex:1;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:26px 34px 24px;display:flex;flex-direction:column;border:4px solid transparent;transition:border-color .2s,transform .2s;min-height:778px}
+.plan.vip{background:var(--navy);color:#fff}
+.plan.pick{border-color:var(--gold)}
+.plan .nm{font-weight:900;font-size:42px;display:flex;align-items:center;gap:14px}
+.plan .nm .ic{font-size:44px;color:var(--gold)}
+.plan .du{font-size:25px;font-weight:600;opacity:.7;margin-top:2px}
+.plan ul{list-style:none;margin:14px 0 8px;display:grid;gap:12px;flex:1;align-content:start}
+.plan li{font-size:25px;line-height:1.3;font-weight:600;padding-left:38px;position:relative}
+.plan li .ic{position:absolute;left:0;top:.1em;font-size:26px;color:var(--gold);stroke-width:2.4}
+.plan .vg{font-size:21px;font-weight:800;padding:10px 16px;border-radius:8px;background:var(--hi);color:var(--navy);text-align:center}
+.plan .pbox{margin:0 0 14px;min-height:84px;display:flex;align-items:baseline;gap:16px}
+.plan .pbox .lbl{font-size:19px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;white-space:nowrap}
+.plan .pr{font-weight:900;font-size:72px;line-height:1;letter-spacing:-.02em}
+.plan .pr small{font-size:34px;font-weight:800;margin-right:8px;letter-spacing:0}
+.plan .btn{margin-top:12px;width:100%;font-size:25px;padding:12px}
+.plan.vip .btn{background:var(--hi)}
+
+/* timer pill */
+#timer{position:absolute;right:120px;top:40px;height:64px;padding:0 10px 0 28px;border-radius:999px;background:var(--gold);color:var(--navy);display:flex;align-items:center;gap:20px;font-weight:800;font-size:26px;transform:translateY(-260%);transition:transform .5s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#timer.on{transform:none}
+#timer .t{font-variant-numeric:tabular-nums;font-weight:900;font-size:34px;background:var(--navy);color:var(--hi);padding:4px 22px;border-radius:999px;letter-spacing:.04em}
+
+/* condicao */
+.cond .layout{display:flex;gap:56px;margin-top:34px}
+.cond .timer{width:660px}
+.cond .timer .clock{font-weight:900;font-size:136px;line-height:1;color:var(--hi);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:26px 0 18px}
+.cond .timer p{font-size:30px;color:#dbe5f1;line-height:1.45}
+.cond .pickrow{display:flex;gap:14px;margin-top:30px}
+.cond .list{flex:1;display:grid;gap:22px;align-content:start}
+.cond .it{border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:30px 38px}
+.cond .it.price{background:var(--hi);color:var(--navy);border:0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cond .it.price .de{font-size:36px;font-weight:700;text-decoration:line-through;opacity:.65}
+.cond .it.price .por{font-size:130px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.cond .it.price .por small{font-size:50px;margin-right:8px;letter-spacing:0}
+.cond .it.price .eco{font-size:28px;font-weight:800;text-align:right;line-height:1.3}
+.cond .it.price .eco b{display:block;font-size:44px}
+.cond .it.bonus{display:flex;gap:28px;align-items:flex-start}
+.cond .it.bonus .round{width:90px;height:90px;font-size:50px}
+.cond .it.bonus h3{font-size:36px;margin-bottom:8px}
+.cond .it.bonus .v{display:inline-block;font-size:24px;font-weight:800;background:var(--hi);color:var(--navy);padding:4px 14px;border-radius:8px;margin-left:10px;vertical-align:middle}
+.cond .it.bonus p{font-size:28px;color:#dbe5f1;line-height:1.4}
+.cond .it.ent{display:flex;gap:24px;align-items:center;font-size:30px;font-weight:700;line-height:1.3}
+.cond .it.ent .round{width:70px;height:70px;font-size:38px}
+.cond .it.ent small{display:block;font-size:24px;color:#b9c6d8;font-weight:500;margin-top:4px}
+
+/* garantia */
+.gar .cards{display:flex;gap:34px;margin-top:34px}
+.gar .card{flex:1;padding:30px 40px 28px}
+.gar .card .round{width:84px;height:84px;font-size:46px;margin-bottom:18px}
+.gar .card h3{margin-bottom:10px;font-size:38px}
+.gar .card p{font-size:28px;line-height:1.4;color:var(--t2)}
+.gar .not{margin-top:28px;display:flex;gap:34px;height:300px}
+.gar .not .pic{flex:none;width:380px;border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.gar .not .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.gar .not .pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 18px;background:rgba(29,53,87,.85);color:#fff;font-weight:700;font-size:20px}
+.gar .not>div{flex:1;font-size:29px;line-height:1.45;padding:30px 36px;border-radius:16px;background:var(--hi)}
+.gar .not>div+div{background:#fff;box-shadow:var(--shadow)}
+
+/* duvidas */
+.duv .layout{display:flex;gap:46px;margin-top:40px}
+.duv .qs{width:760px;display:grid;gap:12px;align-content:start}
+.duv .q{padding:20px 28px;border-radius:14px;text-align:left;font-size:30px;font-weight:700;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);transition:all .15s;color:#fff}
+.duv .q.on{background:var(--hi);color:var(--navy);border-color:var(--hi)}
+.duv .ans{flex:1;border-radius:18px;background:#fff;color:var(--navy);padding:50px 54px;display:flex;flex-direction:column;justify-content:center}
+.duv .who{display:flex;align-items:center;gap:18px;margin-bottom:28px;font-weight:800;font-size:28px}.duv .who img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:4px solid var(--hi)}
+.duv .ans h3{font-size:30px;color:var(--t3);margin-bottom:20px;letter-spacing:.06em}
+.duv .ans p{font-size:40px;font-weight:600;line-height:1.45}
+
+/* fecha */
+.fecha .layout{display:flex;gap:56px;margin-top:40px}
+.fecha .l{flex:1}
+.fecha .sum{width:740px;background:#fff;color:var(--navy);border-radius:20px;padding:44px 48px}
+.fecha .sum .k{font-size:22px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--t3)}
+.fecha .sum .nm{font-size:54px;font-weight:900;margin:8px 0}
+.fecha .sum .de{font-size:30px;font-weight:700;text-decoration:line-through;color:var(--t3);margin-top:14px}
+.fecha .sum .pr{font-size:104px;font-weight:900;line-height:1;margin:2px 0 10px}
+.fecha .sum .pr small{font-size:38px;margin-right:8px}
+.fecha .sum .ln{font-size:27px;font-weight:600;line-height:1.4;padding:12px 0;border-top:2px solid var(--line)}
+.fecha .steps{display:grid;gap:18px;margin-top:34px}
+.fecha .steps div{display:flex;gap:22px;align-items:center;font-size:34px;font-weight:700}
+.fecha .steps .round{width:56px;height:56px;font-size:30px;font-weight:900}
+.fecha .qrow{display:flex;align-items:center;gap:26px;margin-top:36px}.fecha .qrow img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid var(--hi);flex:none}
+.fecha .quote2{margin:0;font-size:38px;font-weight:700;font-style:italic;color:var(--hi);max-width:900px;line-height:1.3}
+
+/* nav */
+#nav{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:40;opacity:.28;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--navy);font-weight:900;font-size:18px}
+#help{position:fixed;left:18px;bottom:16px;z-index:40;font-size:12px;color:#fff;opacity:.3;font-family:system-ui}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v14H7a2 2 0 0 0-2 2z"/><path d="M5 4v17"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3z"/><path d="M5 17v-6h14v6M9 11V7h6v4M12 3v4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a5 5 0 0 0-3-4.6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M6 13a6 6 0 0 0 12 0M3 13h3M18 13h3M9 11h6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2"/><circle cx="18" cy="7" r="2"/><path d="M8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></symbol>
+<symbol id="i-passport" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></symbol>
+<symbol id="i-hour" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 2-2.5.8-2.5 2 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></symbol>
+<symbol id="i-fileno" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M10 12l4 4M14 12l-4 4"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 17c0-4 1-7 4-9M13 17c0-4 1-7 4-9M4 17h5v-4H4zM12 17h5v-4h-5z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="rose" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="60"/><path d="M200 10L228 172 390 200 228 228 200 390 172 228 10 200 172 172z"/><path d="M65 65l100 100M335 65L235 165M65 335l100-100M335 335L235 235"/></symbol>
+<symbol id="waves" viewBox="0 0 1200 240" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 60q75-40 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0"/><path d="M0 110q75-40 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0"/><path d="M0 160q75-40 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0"/><path d="M0 210q75-40 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0"/></symbol>
+<symbol id="dots" viewBox="0 0 1920 1080"><pattern id="dp" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="currentColor"/></pattern><rect width="1920" height="1080" fill="url(#dp)"/></symbol>
+</defs></svg>
+
+<div id="stage">
+
+<!-- 0 CAPA -->
+<section class="slide navy capa" data-title="Capa">
+  <img class="bgimg" src="assets/fotos/navio-pordosol.jpg" alt="">
+  <div class="veil"></div>
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt="De Casa Pro Mundo"></div>
+  <div class="left">
+    <div class="lockup"><span class="emb"><svg class="ic"><use href="#i-compass"/></svg></span><span class="rule"></span><div><small>CONSULTORIA</small><b>RADAR</b></div></div>
+    <h1><span class="nome" contenteditable="true" spellcheck="false" data-nome-src></span>,<br><mark>a sua rota</mark><br>até o navio.</h1>
+    <p class="sub">Você já viu como funciona. Agora a gente olha o seu caso, tudo o que você leva e o investimento, e eu tiro toda dúvida.</p>
+    <div class="facts">
+      <span><svg class="ic"><use href="#i-anchor"/></svg>10 anos a bordo</span>
+      <span><svg class="ic"><use href="#i-ship"/></svg>Costa, Celebrity e Disney</span>
+      <span><svg class="ic"><use href="#i-route"/></svg>Começo, meio e fim</span>
+    </div>
+  </div>
+  <div class="ph">
+    <div class="frame"><img src="assets/fotos/foto-augusto-hero.jpg" alt="Augusto a bordo"></div>
+    <div class="disc"><img src="assets/fotos/foto-augusto-2.jpg" alt=""></div>
+    <div class="badge"><svg class="ic"><use href="#i-award"/></svg><div>Seu mentor<br>nesta rota<small>Augusto, De Casa Pro Mundo</small></div></div>
+  </div>
+</section>
+
+<!-- 1 COMBINADO -->
+<section class="slide light combinado" data-title="O combinado">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <div class="l">
+    <h2 style="font-size:78px">O combinado desta <mark>call</mark></h2>
+    <ol>
+      <li class="step" data-s="1"><span class="round"><svg class="ic"><use href="#i-map"/></svg></span><span>Eu te mostro onde você está hoje e para onde dá para ir.</span></li>
+      <li class="step" data-s="2"><span class="round"><svg class="ic"><use href="#i-route"/></svg></span><span>Você vê o caminho inteiro e o que sai pronto na sua mão em cada fase.</span></li>
+      <li class="step" data-s="3"><span class="round"><svg class="ic"><use href="#i-check"/></svg></span><span>A gente olha o investimento, eu tiro toda dúvida e você decide com tudo na mesa.</span></li>
+    </ol>
+  </div>
+  <div class="ph"><img src="assets/fotos/augusto-terno.jpg" alt=""><div class="cap">Augusto<small>10 anos a bordo, da cozinha à supervisão da recepção</small></div></div>
+</section>
+
+<!-- 2 ESPELHO -->
+<section class="slide cream espelho" data-title="Onde você está" data-steps="4">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <div class="row">
+    <div class="left">
+      <h1 style="font-size:90px">Você não precisa se matar em <mark>três empregos</mark> e ainda se sentir mal pago.</h1>
+      <div class="income step" data-s="4">
+        <label>Para a gente fazer a conta junto: quanto entra por mês hoje, somando tudo?</label>
+        <div class="val">R$ <input id="inc" type="text" inputmode="numeric" value="2.000" aria-label="Renda mensal"></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="quote step" data-s="1"><svg class="ic"><use href="#i-quote"/></svg>“Eu quero muito entrar nesse mundo dos cruzeiros, já devia ter feito isso há tempo.”<small>ALUNO, ANTES DE APLICAR</small></div>
+      <div class="quote step" data-s="2"><svg class="ic"><use href="#i-quote"/></svg>“Não ser chamada nem para entrevista, não ser vista.”<small>ALUNA, ANTES DE APLICAR</small></div>
+      <div class="quote step" data-s="3"><svg class="ic"><use href="#i-quote"/></svg>“Não saber falar o inglês de forma convincente.”<small>ALUNO DA CONSULTORIA</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CUSTO -->
+<section class="slide navy custo" data-title="O custo do improviso">
+  <img class="bgimg" src="assets/fotos/navio-pordosol-2.jpg" alt=""><div class="veil dark"></div>
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:78px">Fazer sozinho também <em>custa</em>.</h2>
+  <div class="list">
+    <div class="item step" data-s="1"><span class="round"><svg class="ic"><use href="#i-play"/></svg></span>Quinze vídeos que se contradizem</div>
+    <div class="item step" data-s="2"><span class="round"><svg class="ic"><use href="#i-fileno"/></svg></span>Um currículo de modelo e nenhuma resposta</div>
+    <div class="item step" data-s="3"><span class="round"><svg class="ic"><use href="#i-clock"/></svg></span>Uma reprovação nas agências: seis meses de espera para tentar de novo</div>
+  </div>
+  <div class="big step" data-s="4">
+    <span class="round"><svg class="ic"><use href="#i-hour"/></svg></span>
+    <div class="n" id="custo6">R$ 12.000</div>
+    <p>É o que entra em seis meses no ritmo de hoje, no mesmo lugar, só pagando as contas.</p>
+    <p style="margin-top:22px;font-weight:800;color:#fff">O que sai mais caro não é o dinheiro. É o tempo.</p>
+  </div>
+</section>
+
+<!-- 4 EU ERA VOCE -->
+<section class="slide light eu" data-title="Eu era você">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2 style="font-size:78px">Eu era <mark>você</mark>.</h2>
+  <p class="muted" style="margin-top:22px;max-width:1600px;font-size:33px">Garçom em dois restaurantes e DJ num buffet, somando uns R$ 1.800 a R$ 2.000 por mês. No começo não me faltava vontade. Faltava método.</p>
+  <div class="photos">
+    <figure class="step" data-s="1"><div class="im"><img src="assets/fotos/foto-augusto-garcom.jpg" alt=""></div><figcaption>2016, Costa<small>Posto mais baixo do restaurante, US$ 600 por mês. Chorei a primeira semana inteira.</small></figcaption></figure>
+    <div class="arrow step" data-s="2"><svg class="ic" style="font-size:70px"><use href="#i-arrow"/></svg></div>
+    <figure class="step" data-s="2"><div class="im"><img src="assets/fotos/foto-augusto-hero.jpg" alt="" style="object-position:50% 25%"></div><figcaption>Celebrity<small>Dez anos a bordo.</small></figcaption></figure>
+    <div class="arrow step" data-s="3"><svg class="ic" style="font-size:70px"><use href="#i-arrow"/></svg></div>
+    <figure class="step" data-s="3"><div class="im"><img src="assets/fotos/foto-augusto-1.jpg" alt="" style="object-position:50% 70%"></div><figcaption>Disney Cruise Line<small>Supervisão da recepção.</small></figcaption></figure>
+  </div>
+</section>
+
+<!-- 5 IMAGINA -->
+<section class="slide navy imag" data-title="Se imagina lá">
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:78px">Agora, se imagina <mark>lá</mark>.</h2>
+  <div class="gal">
+    <figure class="step" data-s="1"><img src="assets/fotos/viagem-barcelona.jpg" alt=""><figcaption><svg class="ic"><use href="#i-globe"/></svg>Barcelona</figcaption></figure>
+    <figure class="step" data-s="2"><img src="assets/fotos/viagem-pisa.jpg" alt=""><figcaption><svg class="ic"><use href="#i-globe"/></svg>Pisa</figcaption></figure>
+    <figure class="step" data-s="3"><img src="assets/fotos/viagem-roma.jpg" alt=""><figcaption><svg class="ic"><use href="#i-globe"/></svg>Roma</figcaption></figure>
+    <figure class="step" data-s="4"><img src="assets/fotos/viagem-santorini.jpg" alt=""><figcaption><svg class="ic"><use href="#i-globe"/></svg>Santorini</figcaption></figure>
+  </div>
+  <p class="line step" data-s="5">Dia de folga em porto. Você desce do navio e sua família vê a foto. O trabalho é pesado, todo dia, e eu não escondo isso. <mark>Mas é ele que te coloca nesses lugares.</mark></p>
+</section>
+
+<!-- 6 CAMINHO -->
+<section class="slide light cam" data-title="O caminho RADAR" data-steps="4">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2 style="font-size:64px">O caminho RADAR: em cada fase, <mark>uma coisa pronta</mark> na sua mão.</h2>
+  <div class="tabs">
+    <button class="tab on" data-ph="1"><svg class="ic"><use href="#i-route"/></svg><div><b>FASE 1</b><span>Rota</span></div></button>
+    <button class="tab" data-ph="2"><svg class="ic"><use href="#i-file"/></svg><div><b>FASE 2</b><span>Currículo</span></div></button>
+    <button class="tab" data-ph="3"><svg class="ic"><use href="#i-mic"/></svg><div><b>FASE 3</b><span>Entrevista</span></div></button>
+    <button class="tab" data-ph="4"><svg class="ic"><use href="#i-ship"/></svg><div><b>FASE 4</b><span>Embarque</span></div></button>
+  </div>
+  <div class="panel step" data-s="1">
+    <div class="a"><h3><svg class="ic"><use href="#i-users"/></svg>A gente faz</h3><p id="ph-a"></p><svg class="ic big-ic"><use id="ph-i1" href="#i-route"/></svg></div>
+    <div class="b"><h3><svg class="ic"><use href="#i-check"/></svg>Você sai com</h3><p id="ph-b"></p><svg class="ic big-ic"><use id="ph-i2" href="#i-route"/></svg></div>
+  </div>
+</section>
+
+<!-- 7 O QUE VOCE LEVA -->
+<section class="slide cream leva" data-title="O que você leva" data-steps="4">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2>Tudo o que você leva. <mark>Valor, não preço.</mark></h2>
+  <div class="grid" id="levaGrid"></div>
+  <div class="bar step" data-s="1">
+    <div><div class="k">Valor de tudo o que você leva</div><div class="n" id="somaLeva">R$ 0</div></div>
+    <div class="note step" data-s="4">Isso é o valor do que existe aqui dentro. O investimento a gente vê já, já.</div>
+    <div class="chips" id="levaChips"></div>
+  </div>
+</section>
+
+<!-- 8 PROVAS -->
+<section class="slide light provas" data-title="Quem já passou">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2 style="font-size:66px">Quem já passou por aqui. <mark>Prints reais.</mark></h2>
+  <div class="wall step" data-s="1">
+    <button data-i="0"><div class="im"><img src="assets/provas/depo-luiz-embarque.jpg" alt=""></div><span>Luiz, data de embarque confirmada na Costa</span></button>
+    <button data-i="1"><div class="im"><img src="assets/provas/depo-yasmin-msc.jpg" alt=""></div><span>Yasmin, oferta da MSC como Photographer</span></button>
+    <button data-i="2"><div class="im"><img src="assets/provas/depo-deivid-disney.jpg" alt=""></div><span>Deivid, aprovado na pré-checagem da Disney</span></button>
+    <button data-i="3"><div class="im"><img src="assets/provas/depo-thiago.jpg" alt=""></div><span>Thiago, aprovado depois de quase desistir</span></button>
+  </div>
+  <p class="small muted step" data-s="2" style="margin-top:20px">Cada aluno chegou por um ponto diferente. Estes casos mostram o que aconteceu com eles, não uma promessa de resultado para você. Dados pessoais borrados.</p>
+</section>
+
+<!-- 9 A CONTA -->
+<section class="slide navy conta" data-title="A conta" data-steps="3">
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:76px">A conta que quase <em>ninguém</em> faz.</h2>
+  <div class="layout">
+    <div class="ctl">
+      <p style="font-size:30px;color:#dbe5f1">Ganho mensal hoje (mexe na barra):</p>
+      <div class="big" id="cInc">R$ 2.000</div>
+      <input id="cRange" type="range" min="1000" max="6000" step="100" value="2000" aria-label="Ganho mensal">
+      <div class="scale"><span>R$ 1.000</span><span>R$ 6.000</span></div>
+      <p style="margin-top:40px;font-size:30px;color:#dbe5f1">Em 12 meses, no ritmo de hoje:</p>
+      <div style="font-weight:900;font-size:68px;color:#fff;line-height:1.1" id="cYear">R$ 24.000</div>
+    </div>
+    <div class="res step" data-s="1">
+      <div class="pct" id="cPct">8%</div>
+      <p class="l">É o máximo que o acompanhamento mais completo pesa no que você ganha em um ano.</p>
+      <div class="months step" data-s="2" id="months"></div>
+    </div>
+  </div>
+  <p class="fin step" data-s="3">Você vai trabalhar esses 12 meses de qualquer jeito. <mark>A pergunta é onde.</mark></p>
+</section>
+
+<!-- 10 PLANOS -->
+<section class="slide light planos" data-title="Os planos" data-steps="4" data-ribbon="1">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2>Um caminho só, em <mark>três níveis</mark> de acompanhamento.</h2>
+  <div class="cols">
+    <div class="plan vip step" data-s="1" data-p="vip"></div>
+    <div class="plan prem step" data-s="2" data-p="premium"></div>
+    <div class="plan spr step" data-s="3" data-p="sprint"></div>
+  </div>
+</section>
+
+<!-- 11 CONDICAO -->
+<section class="slide navy cond" data-title="Condição de hoje" data-steps="3" data-ribbon="1">
+  <img class="bgimg" src="assets/fotos/navio-pordosol-2.jpg" alt=""><div class="veil dark"></div>
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:66px">O valor de hoje, <mark>para quem fecha na call</mark>.</h2>
+  <div class="layout">
+    <div class="timer">
+      <span class="tag ghost"><svg class="ic"><use href="#i-clock"/></svg>Vale até <span id="prazoTxt"></span></span>
+      <div class="clock" id="clock">00:00:00</div>
+      <p>Depois disso, o valor volta para o de lista e o bônus sai da mesa.</p>
+      <div class="pickrow" id="condPick"></div>
+      <div class="it ent step" style="margin-top:30px" data-s="3">
+        <span class="round"><svg class="ic"><use href="#i-check"/></svg></span>
+        <div>Você entra hoje. Sem turma e sem data de início.<small id="vagaTxt"></small></div>
+      </div>
+    </div>
+    <div class="list">
+      <div class="it price step" data-s="1">
+        <div><div class="de" id="cDe"></div><div class="por" id="cPor"></div></div>
+        <div class="eco" id="cEco"></div>
+      </div>
+      <div class="it bonus step" data-s="2">
+        <span class="round"><svg class="ic"><use href="#i-gift"/></svg></span>
+        <div><h3 id="bNome"></h3><p id="bDesc"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 GARANTIA -->
+<section class="slide cream gar" data-title="Segurança" data-ribbon="1" data-steps="2">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2 style="font-size:76px">Você decide <mark>sem risco</mark> escondido.</h2>
+  <div class="cards">
+    <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Garantia de 7 dias</h3><p>Se não for para você, eu devolvo o valor.</p></div>
+    <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-file"/></svg></div><h3>Contrato digital</h3><p>Assinado antes de começar, com tudo que o seu plano inclui.</p></div>
+    <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-passport"/></svg></div><h3>Sem turma, sem data</h3><p>Você entra quando fechar. No Sprint, os 30 dias contam da compra.</p></div>
+  </div>
+  <div class="not step" data-s="2">
+    <figure class="pic"><img src="assets/fotos/augusto-certificado.jpg" alt=""><figcaption>Com a equipe, a bordo</figcaption></figure>
+    <div><b>O que eu não faço:</b> não garanto vaga, não prometo salário e não prometo prazo de embarque. Quem contrata é a companhia.</div>
+    <div><b>Para quem eu não sou:</b> se a ideia é esperar a oportunidade cair no colo. A RADAR funciona com quem se expõe.</div>
+  </div>
+</section>
+
+<!-- 13 DUVIDAS -->
+<section class="slide navy duv" data-title="Dúvidas" data-ribbon="1">
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:70px">Qual é a sua <em>dúvida</em>? Toca nela.</h2>
+  <div class="layout">
+    <div class="qs" id="qs"></div>
+    <div class="ans"><div class="who"><img src="assets/fotos/avatar-rosto.jpg" alt=""><span>Augusto responde</span></div><h3 id="aq">Escolhe uma pergunta ao lado.</h3><p id="aa">Eu respondo aqui e, se faltar algo, a gente conversa.</p></div>
+  </div>
+</section>
+
+<!-- 14 FECHAMENTO -->
+<section class="slide navy fecha" data-title="Decisão" data-ribbon="1">
+  <img class="bgimg" src="assets/fotos/navio-pordosol.jpg" alt=""><div class="veil dark"></div>
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h1 style="font-size:84px">Qual caminho <mark>fica com você</mark>?</h1>
+  <div class="layout">
+    <div class="l">
+      <div class="row" style="gap:14px" id="fPick"></div>
+      <div class="steps">
+        <div><span class="round"><svg class="ic"><use href="#i-file"/></svg></span>Contrato digital, com tudo que o seu plano inclui</div>
+        <div><span class="round"><svg class="ic"><use href="#i-money"/></svg></span>Pagamento</div>
+        <div><span class="round"><svg class="ic"><use href="#i-book"/></svg></span>Acesso às aulas e ao painel Meu Embarque</div>
+        <div><span class="round"><svg class="ic"><use href="#i-route"/></svg></span>Formulário do Plano de Embarque e a gente começa</div>
+      </div>
+      <div class="qrow"><img src="assets/fotos/avatar-rosto.jpg" alt=""><p class="quote2">A única forma de não dar certo é você desistir de você mesmo.</p></div>
+    </div>
+    <div class="sum" id="fSum"></div>
+  </div>
+</section>
+
+<div id="timer"><span>Valor de hoje termina em</span><span class="t" id="rTime">00:00:00</span></div>
+</div>
+
+<div id="lightbox"><img alt=""></div>
+<div id="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Próximo">›</button></div>
+<div id="help">← → navegar · N notas (janela à parte) · T relógio · F tela cheia · G índice</div>
+
+<script>
+/* ============ CONFIGURAÇÃO (edite aqui) ============ */
+const CONFIG = {
+  // Valor de lista (o que vale depois de hoje) e valor de hoje (mínimo que você aceita).
+  // IMPORTANTE: o "lista" só pode aparecer se for o que você realmente cobra depois da call.
+  lista: { sprint: 597, premium: 1197, vip: 1997 },
+  hoje:  { sprint: 497, premium: 997,  vip: 1797 },
+  // Parcelas do valor de hoje. Deixe '' para não mostrar. Ex.: '12x de R$ 169'
+  parcelas: { sprint: '', premium: '', vip: '' },
+  // Prazo do valor de hoje. null = hoje às 23:59. Ou: '2026-11-27T23:59:00-03:00'
+  prazo: null,
+  // Bônus de fechamento (produto novo: precisa existir/gravar antes de vender).
+  bonus: {
+    nome: 'Plano de Carreira a Bordo',
+    valor: 397,
+    desc: 'O seu plano de carreira dentro do navio, montado a partir da vaga que você quer: por onde entrar, as promoções possíveis e o que fazer em cada contrato. Vídeo gravado, só para quem fecha hoje.'
+  },
+  vagas: {
+    vip:     'Vagas do VIP: 5 para os próximos 12 meses',
+    premium: 'Premium é um a um, então o número de vagas é limitado',
+    sprint:  'Sprint: até 20 pessoas por mês'
+  },
+  vagasRestantesVip: null   // ex.: 3 (só use se for verdade)
+};
+/* ===================================================== */
+
+const PLANOS = {
+  vip:     { nome:'RADAR VIP',     dur:'12 meses ou até o embarque', icon:'anchor',
+    itens:['Tudo do Premium','Simulados de entrevista sem limite','2 calls por mês só do VIP, mais as 2 do grupo','WhatsApp como o Premium; depois, resposta garantida às quintas','Todas as aulas, com o Tripulante Milionário'] },
+  premium: { nome:'RADAR Premium', dur:'3 meses, individual', icon:'compass',
+    itens:['Call de estratégia comigo','Currículo e roteiro de entrevista feitos um a um','2 simulados de entrevista','WhatsApp de segunda a sexta, resposta garantida às terças e quintas','Aulas do Sprint e Dia a dia do Tripulante'] },
+  sprint:  { nome:'RADAR Sprint',  dur:'30 dias, em grupo', icon:'route',
+    itens:['1 call a cada 15 dias: currículo e entrevista com simulação','Eu corrijo o seu currículo e a sua entrevista nas calls','Os 5 cursos da base e o Mapa do Embarque','Dúvidas entram nas calls (sem WhatsApp direto)'] }
+};
+
+/* Valores de referência do que existe na plataforma (valor, não preço). p = planos que incluem. */
+const LEVA = [
+  {n:'Rota e Plano de Embarque',            d:'cargo-alvo, companhias e ordem de aplicação', v:297, p:'spv', i:'route',     s:1},
+  {n:'Currículo Vencedor em inglês',        d:'uma página, escrito para a sua vaga',         v:197, p:'spv', i:'file',      s:1},
+  {n:'Treino de entrevista',                d:'simulação e correção',                        v:297, p:'spv', i:'mic',       s:1},
+  {n:'Inglês de entrevista',                d:'o que responder sem travar',                  v:37,  p:'spv', i:'chat',      s:1},
+  {n:'Mapa do Embarque',                    d:'10 aulas e o planner de inglês',              v:297, p:'spv', i:'map',       s:1},
+  {n:'Painel Meu Embarque',             d:'seu painel pessoal: metas, candidaturas, carimbos', v:197, p:'spv', i:'passport', s:1},
+  {n:'Cruise Ship Interview',               d:'16 aulas e eBooks de perguntas',              v:397, p:'spv', i:'play',      s:2},
+  {n:'Essential Ship English',              d:'gramática, vocabulário de bordo, 15 dicionários', v:597, p:'spv', i:'book',  s:2},
+  {n:'Inglês de Navio em 30 dias',      d:'trilha diária para falar o inglês de bordo',  v:297, p:'spv', i:'clock',     s:2},
+  {n:'Nivelamento',                         d:'teste de inglês e a posição ideal',           v:97,  p:'spv', i:'compass',   s:2},
+  {n:'Apostila da consultoria RADAR',       d:'o método inteiro por escrito',                v:147, p:'spv', i:'passport',  s:2},
+  {n:'Dia a dia do Tripulante',             d:'a rotina de cada departamento',               v:297, p:'pv',  i:'users',     s:3},
+  {n:'Call de estratégia e roteiro 1 a 1',  d:'feitos comigo, para o seu caso',              v:497, p:'pv',  i:'star',      s:3},
+  {n:'Simulados individuais de entrevista', d:'2 no Premium, sem limite no VIP',             v:497, p:'pv',  i:'mic',       s:3},
+  {n:'WhatsApp direto comigo',              d:'resposta garantida, de segunda a sexta',      v:497, p:'pv',  i:'phone',     s:3},
+  {n:'Tripulante Milionário',               d:'finanças, imposto de renda, inteligência emocional', v:997, p:'v', i:'trend', s:3},
+  {n:'Acompanhamento até o embarque',       d:'2 calls por mês só do VIP',                   v:997, p:'v',   i:'anchor',    s:3}
+];
+
+const FASES = {
+  1:{i:'route', a:'Define o seu ponto de partida, o cargo de entrada que faz sentido e para quais companhias aplicar, em que ordem.', b:'O seu cargo-alvo, a lista de companhias e a ordem de aplicação, por escrito.'},
+  2:{i:'file',  a:'Posiciona a experiência que você já tem do jeito que o recrutador lê. Sem inventar nada.', b:'O Currículo Vencedor pronto, em inglês, e as primeiras candidaturas enviadas.'},
+  3:{i:'mic',   a:'Você organiza as suas histórias de trabalho e treina com perguntas reais, em inglês. Entrevista não se decora.', b:'O roteiro com as suas histórias e um simulado feito, com a correção aplicada.'},
+  4:{i:'ship',  a:'Teste de inglês, documentos e as próximas etapas da companhia. Você sabe o que vem antes de chegar.', b:'Os documentos em dia e cada etapa da companhia cumprida, até o dia de embarcar.'}
+};
+const DUVIDAS = [
+  ['Já passei dos 30. Dá tempo?','O que eu vejo derrubar candidato é preparo, não a idade. A gente monta o seu currículo para mostrar tudo o que você já fez e treina a entrevista com as suas histórias.'],
+  ['Meu inglês não é bom','Você não precisa de inglês fluente. A entrevista pede comunicação, não perfeição, e é um inglês treinável, diferente do da sala de aula. A gente treina com perguntas reais.'],
+  ['Não tenho experiência','Você tem mais do que imagina. A experiência que já existe é posicionada do jeito que o recrutador lê, sem inventar nada. E existem cargos de entrada feitos para isso.'],
+  ['E se eu fizer tudo e não for chamado?','Eu não garanto vaga, e ninguém sério garante: quem contrata é a companhia. O que eu garanto é método, material e eu do seu lado. No VIP, eu acompanho até você embarcar.'],
+  ['Está puxado para mim agora','Vamos olhar a conta juntos. O Sprint é o menor passo e, se você quiser subir de plano depois, paga só a diferença.'],
+  ['Posso fazer sozinho?','Pode. Foi assim que eu comecei, e errei coisa boba que ninguém me avisou. O que eu entrego é o caminho já sem esses erros, para você não perder meses.'],
+  ['Quanto tempo até embarcar?','Eu não prometo prazo, porque ele depende da companhia, do cargo e do seu processo. O que eu controlo é você chegar preparado para cada etapa.'],
+  ['Preciso pensar','Sem problema. Me diz o que ainda ficou aberto: o valor, o plano ou se vai funcionar para você? Eu respondo agora, enquanto a gente está aqui.']
+];
+const FOTOS_PROVA = [...document.querySelectorAll('.provas .wall img')].map(i=>i.src);
+const QS = new URLSearchParams(location.search);
+const ABAT = Math.max(0, parseInt(QS.get('abat')||'0')||0);   // abatimento silencioso: ?abat=197
+
+/* NOTAS DA CALL (só você vê, na janela de notas) */
+const NOTAS = [
+ {o:'Abrir a call com calor e dar o rumo.', f:['Oi, [nome]! Valeu por separar esse tempo.','Você já viu como funciona. Aqui é para olhar o SEU caso e tirar toda dúvida.'], p:'Pergunta: "O que você mais quer tirar da nossa conversa de hoje?" Anote, ela volta no fechamento.'},
+ {o:'Combinar o formato e plantar a decisão no fim.', f:['No fim eu vou te perguntar com sinceridade se faz sentido. Pode ser sim ou não. Combinado?'], p:'Peça o "combinado" em voz alta.'},
+ {o:'Espelho: ela se reconhece e te dá o número da renda.', f:['Alguma dessas frases é a sua?','Me conta: hoje, somando tudo, quanto entra por mês? (digite no campo)'], p:'O número alimenta os slides "custo" e "a conta". Não comente o valor, só anote.'},
+ {o:'Mostrar que o improviso tem custo, sem dramatizar.', f:['Quinze vídeos, currículo de modelo e nenhuma resposta. Eu fiz isso.','Uma reprovação nas agências são seis meses de espera.','Seis meses no ritmo de hoje: esse número aparece na tela. O mais caro é o tempo.'], p:'Pergunta: "Você já mandou currículo e ficou sem resposta?" Deixe ela falar.'},
+ {o:'Identificação: eu estive aí.', f:['Eu era garçom em dois restaurantes e DJ de buffet, R$ 1.800 a 2.000 por mês.','2016, posto mais baixo da Costa, US$ 600. Chorei a primeira semana.','Dez anos depois, supervisão da recepção na Disney. Faltava método.'], p:'Não se venda como herói: "se eu saí daí, o caminho existe e eu conheço os erros bobos".'},
+ {o:'Visualização: ela se vê lá. Aqui nasce o desejo.', f:['Dia de folga em porto. Barcelona, Pisa, Roma, Santorini. Sua família vê a foto.','O trabalho é pesado, eu não escondo. Mas é ele que te coloca aí.'], p:'Pergunta: "Qual desses lugares você mais quer conhecer?" Use depois: "quando você estiver em [lugar]...". Não prometa prazo.'},
+ {o:'Mostrar que não é curso solto: começo, meio, fim e entrega em cada fase.', f:['Rota, currículo, entrevista e embarque. Em cada fase você sai com uma coisa pronta.'], p:'Pergunta: "Em qual dessas quatro fases você mais trava hoje?" Essa fase vira o argumento para o plano que você indicar.'},
+ {o:'ANCORAGEM DE VALOR: mostrar tudo o que existe antes de falar de preço.', f:['Vou te mostrar tudo o que tem aqui dentro, com o valor de cada peça.','Os números aparecem conforme eu avanço. Veja o total subindo.','Clica em Premium e Sprint para ela ver o que cada um leva. O VIP é o total maior.'], p:'É VALOR, não preço. Fale "isso é o valor do que existe", nunca "isso é o que você paga". Deixe o total no ar 2 segundos. Atenção: os valores de referência são sugestões, ajuste no código (LEVA) ao que você aceita defender.'},
+ {o:'Prova social: gente parecida com ela.', f:['Cada um chegou por um ponto diferente. Clica no print que mais parece com você.','Isso mostra o que aconteceu com eles. Não é promessa para você.'], p:'Escolha o print mais parecido com o perfil dela e toque para ampliar.'},
+ {o:'REENQUADRAR O PREÇO sem mostrar preço.', f:['Você me disse que ganha R$ [X] por mês. Em 12 meses são R$ [Y].','O acompanhamento mais completo pesa isso aqui do seu ano (a barra de meses).','Você vai trabalhar esses 12 meses de qualquer jeito. A pergunta é onde.'], p:'Nenhum preço na tela. Ela precisa achar pequeno ANTES de ver o número.'},
+ {o:'ESCOLHA PELO CONTEÚDO, sem preço na tela. Depois, o valor só do plano escolhido.', f:['Olha o que cada nível leva e me diz qual faz mais sentido para você.','VIP: eu fico até você embarcar. Premium: um a um por 3 meses. Sprint: o menor passo, em grupo.','Pelo que você me contou, eu indico o [plano], porque [fase em que ela trava].','Clique em "É este" no plano que ela escolher. Aí avance (seta) para mostrar o valor dele.'], p:'O valor aparece só no plano escolhido (se ninguém for escolhido, avançar mostra os três). Depois do valor, SILÊNCIO. Quem fala primeiro perde. Não toque em desconto ainda: o próximo slide é a virada.'},
+ {o:'A VIRADA: o valor de hoje + o bônus + prazo. Fechar na call.', f:['Esse é o valor de lista. Mas para quem fecha aqui, hoje, eu faço este valor.','E tem um bônus que só entra para quem fecha hoje: o Plano de Carreira a Bordo.','Depois de hoje o valor volta para o de lista e o bônus sai. Faz sentido para você?'], p:'ATENÇÃO: só funcione se for honrar. O relógio vai até o prazo da CONFIG (padrão: 23h59 de hoje). Se não for cumprir, mude o prazo ou aperte T. O Plano de Carreira precisa existir (vídeo gravado) antes da primeira venda. Se ela já comprou um degrau, diga em voz alta que abate e use o link com ?abat=valor.'},
+ {o:'Derrubar o medo de risco e de golpe.', f:['Garantia de 7 dias: se não for para você, eu devolvo.','Contrato digital antes de começar, com tudo que o plano inclui.','E eu não garanto vaga nem salário. Quem contrata é a companhia.'], p:'A honestidade sobre o que você NÃO garante é o que mais gera confiança. Fale devagar.'},
+ {o:'Tirar a última objeção e isolar a verdadeira.', f:['Qual é a sua dúvida? Clica nela.'], p:'"PRECISO PENSAR": pergunte "pensar sobre o quê: valor, plano ou se funciona pra você?". "ESTÁ PUXADO": volte à conta, ofereça o Sprint, e subir paga só a diferença. Para quem já comprou um degrau: abata em voz alta.'},
+ {o:'PEDIR A DECISÃO.', f:['Pelo que você me contou, o [plano] faz sentido. Faz sentido para você também?','Se sim, eu te mando o contrato agora, ainda na call.','A única forma de não dar certo é você desistir de você mesmo.'], p:'Clique no plano escolhido: o resumo aparece com o valor de hoje e o bônus. Pergunta de fechamento: "Posso te mandar o contrato agora?"'}
+];
+
+/* ============ MOTOR ============ */
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const timerEl = document.getElementById('timer');
+let cur = 0, ready = false, steps = slides.map(()=>0);
+const state = { inc: 2000, plano: null, levaPlan: 'v', clock: true };
+const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+const total = i => +(slides[i].dataset.steps || Math.max(0,...[...slides[i].querySelectorAll('.step')].map(e=>+e.dataset.s||0)));
+const precoHoje = k => Math.max(0, CONFIG.hoje[k] - ABAT);
+
+function fit(){ const s=Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform=`translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize',fit); fit();
+
+slides.forEach((s,i)=>{
+  const pg=document.createElement('div'); pg.className='pg'; pg.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0'); s.appendChild(pg);
+  const ns='http://www.w3.org/2000/svg';
+  const mk=(cls,id)=>{ const v=document.createElementNS(ns,'svg'); v.setAttribute('class','deco '+cls); v.setAttribute('viewBox', id==='rose'?'0 0 400 400':id==='waves'?'0 0 1200 240':'0 0 1920 1080'); if(id==='waves'||id==='dots') v.setAttribute('preserveAspectRatio','none'); const u=document.createElementNS(ns,'use'); u.setAttribute('href','#'+id); v.appendChild(u); s.insertBefore(v,s.firstChild); };
+  if(s.classList.contains('navy')){ mk('dots','dots'); if(!s.classList.contains('capa')) mk('rose','rose'); }
+  else mk('waves','waves');
+});
+
+function applySteps(){
+  const s=slides[cur], n=steps[cur];
+  s.querySelectorAll('.step').forEach(e=>e.classList.toggle('in', (+e.dataset.s||0)<=n));
+  if(s.classList.contains('cam')) setFase(Math.max(1,n));
+  if(s.classList.contains('leva')) calcLeva();
+  const show = state.clock && s.dataset.ribbon==='1' && (cur>10 || n>=4);
+  timerEl.classList.toggle('on', show);
+  if(cur===9) calcConta();
+  if(cur===3) calcCusto();
+  updateNotes();
+}
+function show(i, atEnd){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  steps[cur]= atEnd ? total(cur) : 0;
+  applySteps();
+  try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
+}
+function next(){ if(steps[cur]<total(cur)){steps[cur]++;applySteps();} else if(cur<slides.length-1) show(cur+1); }
+function prev(){ if(steps[cur]>0){steps[cur]--;applySteps();} else if(cur>0) show(cur-1,true); }
+document.getElementById('nx').onclick=next; document.getElementById('pv').onclick=prev;
+addEventListener('keydown',e=>{
+  if(['INPUT'].includes(document.activeElement.tagName) || document.activeElement.isContentEditable){ if(e.key==='Enter'||e.key==='Escape'){document.activeElement.blur();e.preventDefault();} return; }
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home') show(0); else if(e.key==='End') show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+  else if(e.key==='n'||e.key==='N') openNotes();
+  else if(e.key==='t'||e.key==='T'){ state.clock=!state.clock; applySteps(); }
+  else if(e.key==='g'||e.key==='G') toggleIndex();
+  else if(e.key==='Escape'){ lb.classList.remove('on'); idx.style.display='none'; }
+});
+
+/* nome */
+const nomeEl=document.querySelector('[data-nome-src]');
+nomeEl.textContent = QS.get('nome') || '';
+nomeEl.addEventListener('input',()=>updateNotes());
+const nomeAtual=()=> (nomeEl.textContent.trim()||'você');
+
+/* renda */
+const inc=document.getElementById('inc');
+inc.addEventListener('input',()=>{ const v=parseInt(inc.value.replace(/\D/g,''))||0; state.inc=v; inc.value=v?v.toLocaleString('pt-BR'):''; syncInc(); });
+function syncInc(){ document.getElementById('cRange').value=Math.min(6000,Math.max(1000,state.inc)); calcCusto(); calcConta(); }
+function calcCusto(){ document.getElementById('custo6').textContent=brl(state.inc*6); }
+const cr=document.getElementById('cRange');
+cr.addEventListener('input',()=>{ state.inc=+cr.value; inc.value=state.inc.toLocaleString('pt-BR'); syncInc(); });
+function calcConta(){
+  const y=Math.max(1,state.inc*12), p=CONFIG.lista.vip;
+  document.getElementById('cInc').textContent=brl(state.inc);
+  document.getElementById('cYear').textContent=brl(state.inc*12);
+  const pct=p/y*100;
+  document.getElementById('cPct').textContent='menos de '+Math.max(1,Math.ceil(pct))+'%';
+  const meses=p/Math.max(1,state.inc), box=document.getElementById('months');
+  let html='';
+  for(let m=0;m<12;m++){ const f=Math.max(0,Math.min(1,meses-m)); html+=`<div><i style="width:${(f*100).toFixed(0)}%"></i></div>`; }
+  box.innerHTML=html+'<small><span>mês 1</span><span>12 meses do seu ano</span></small>';
+}
+
+/* caminho */
+function setFase(n){ state.fase=n; document.querySelectorAll('.cam .tab').forEach(t=>t.classList.toggle('on',+t.dataset.ph===n)); document.getElementById('ph-a').textContent=FASES[n].a; document.getElementById('ph-b').textContent=FASES[n].b; document.getElementById('ph-i1').setAttribute('href','#i-'+FASES[n].i); document.getElementById('ph-i2').setAttribute('href','#i-'+FASES[n].i); }
+document.querySelectorAll('.cam .tab').forEach(t=>t.onclick=()=>{ const n=+t.dataset.ph; steps[cur]=Math.max(steps[cur],1); applySteps(); setFase(n); });
+setFase(1);
+
+/* o que voce leva */
+const levaGrid=document.getElementById('levaGrid');
+levaGrid.innerHTML=LEVA.map((x,k)=>`<div class="r step" data-s="${x.s}" data-k="${k}"><span class="round"><svg class="ic"><use href="#i-${x.i}"/></svg></span><div class="t">${x.n}<small>${x.d}</small></div><span class="pr">${brl(x.v)}</span></div>`).join('');
+const levaChips=document.getElementById('levaChips');
+function renderLevaChips(){ levaChips.innerHTML=[['s','Sprint'],['p','Premium'],['v','VIP']].map(([k,n])=>`<button class="chip ${state.levaPlan===k?'sel':''}" data-lp="${k}">${n}</button>`).join(''); levaChips.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{ state.levaPlan=b.dataset.lp; renderLevaChips(); calcLeva(); }); }
+renderLevaChips();
+let shownTotal=0;
+function calcLeva(){
+  let sum=0;
+  levaGrid.querySelectorAll('.r').forEach(r=>{ const x=LEVA[+r.dataset.k]; const inPlan = state.levaPlan==='v' ? true : state.levaPlan==='p' ? x.p.includes('p') : x.p.includes('s'); r.classList.toggle('off', !inPlan); if(inPlan && r.classList.contains('in')) sum+=x.v; });
+  const el=document.getElementById('somaLeva'), from=shownTotal, t0=performance.now();
+  (function anim(t){ const k=Math.min(1,(t-t0)/600); shownTotal=Math.round(from+(sum-from)*k); el.textContent=brl(shownTotal); if(k<1) requestAnimationFrame(anim); })(t0);
+}
+
+/* provas */
+const lb=document.getElementById('lightbox'); const lbi=lb.querySelector('img');
+document.querySelectorAll('.provas .wall button').forEach(b=>b.onclick=()=>{ lbi.src=FOTOS_PROVA[+b.dataset.i]; lb.classList.add('on'); });
+lb.onclick=()=>lb.classList.remove('on');
+
+/* planos */
+function renderPlanos(){
+  document.querySelectorAll('.planos .plan').forEach(el=>{
+    const k=el.dataset.p, P=PLANOS[k];
+    const vg = k==='vip' && CONFIG.vagasRestantesVip ? `Restam ${CONFIG.vagasRestantesVip} vagas do VIP` : CONFIG.vagas[k];
+    const sd = (state.plano && state.plano!==k) ? 99 : 4;   // valor só aparece no plano escolhido
+    el.classList.toggle('pick', state.plano===k);
+    el.innerHTML = `<div class="nm"><svg class="ic"><use href="#i-${P.icon}"/></svg>${P.nome}</div><div class="du">${P.dur}</div>
+      <ul>${P.itens.map(t=>`<li><svg class="ic"><use href="#i-check"/></svg>${t}</li>`).join('')}</ul>
+      <div class="pbox step" data-s="${sd}"><div class="lbl">Valor do plano</div><div class="pr"><small>R$</small>${CONFIG.lista[k].toLocaleString('pt-BR')}</div></div>
+      <div class="vg">${vg}</div>
+      <button class="btn" data-pick="${k}">${state.plano===k?'Este é o meu':'É este'}</button>`;
+  });
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>choose(b.dataset.pick));
+  if(ready) applySteps();
+}
+function choose(k){ state.plano=k; renderPlanos(); renderCond(); renderFecha(); updateNotes(); }
+
+/* condição */
+function prazoDate(){ if(CONFIG.prazo) return new Date(CONFIG.prazo); const d=new Date(); d.setHours(23,59,59,0); return d; }
+function fmtPrazo(d){ const h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); const hoje=new Date().toDateString()===d.toDateString(); return (hoje?'hoje, ':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+', ')+h; }
+function tick(){
+  const ms=Math.max(0,prazoDate()-new Date()); const s=Math.floor(ms/1000);
+  const t=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+  document.getElementById('clock').textContent=t; document.getElementById('rTime').textContent=t;
+}
+setInterval(tick,1000); tick();
+function planoAtivo(){ return state.plano||'premium'; }
+function renderCond(){
+  const k=planoAtivo(), lista=CONFIG.lista[k], hoje=precoHoje(k);
+  document.getElementById('prazoTxt').textContent=fmtPrazo(prazoDate());
+  document.getElementById('cDe').textContent='de '+brl(lista);
+  document.getElementById('cPor').innerHTML='<small>por R$</small>'+hoje.toLocaleString('pt-BR');
+  document.getElementById('cEco').innerHTML=`${PLANOS[k].nome}<b>economia de ${brl(lista-hoje)}</b>${CONFIG.parcelas[k]?CONFIG.parcelas[k]:'só para quem fecha hoje'}`;
+  document.getElementById('bNome').innerHTML=`Bônus: ${CONFIG.bonus.nome}<span class="v">valor ${brl(CONFIG.bonus.valor)}</span>`;
+  document.getElementById('bDesc').textContent=CONFIG.bonus.desc;
+  document.getElementById('vagaTxt').textContent=(k==='vip'&&CONFIG.vagasRestantesVip)?`Restam ${CONFIG.vagasRestantesVip} vagas do VIP`:CONFIG.vagas[k];
+  document.getElementById('condPick').innerHTML=Object.keys(PLANOS).map(p=>`<button class="chip ${p===k?'sel':''}" data-cp="${p}">${PLANOS[p].nome.replace('RADAR ','')}</button>`).join('');
+  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>choose(b.dataset.cp));
+}
+
+/* dúvidas */
+const qs=document.getElementById('qs');
+qs.innerHTML=DUVIDAS.map((d,i)=>`<button class="q" data-q="${i}">${d[0]}</button>`).join('');
+qs.querySelectorAll('.q').forEach(b=>b.onclick=()=>{ const i=+b.dataset.q; qs.querySelectorAll('.q').forEach(x=>x.classList.toggle('on',x===b)); document.getElementById('aq').textContent=DUVIDAS[i][0]; document.getElementById('aa').textContent=DUVIDAS[i][1]; });
+
+/* fechamento */
+function renderFecha(){
+  const k=planoAtivo(), lista=CONFIG.lista[k], hoje=precoHoje(k);
+  document.getElementById('fPick').innerHTML=Object.keys(PLANOS).map(p=>`<button class="chip ${p===k?'sel':''}" data-fp="${p}">${PLANOS[p].nome}</button>`).join('');
+  document.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>choose(b.dataset.fp));
+  document.getElementById('fSum').innerHTML=`<div class="k">Seu plano</div><div class="nm">${PLANOS[k].nome}</div><div style="font-size:26px;font-weight:600;color:var(--t2)">${PLANOS[k].dur}</div>
+    <div class="de">de ${brl(lista)}</div>
+    <div class="pr"><small>R$</small>${hoje.toLocaleString('pt-BR')}</div>
+    ${CONFIG.parcelas[k]?`<div class="ln">${CONFIG.parcelas[k]}</div>`:''}
+    <div class="ln"><b>Bônus de hoje:</b> ${CONFIG.bonus.nome}, valor ${brl(CONFIG.bonus.valor)}</div>
+    <div class="ln"><b>Vale até:</b> ${fmtPrazo(prazoDate())} · garantia de 7 dias</div>`;
+}
+
+/* índice */
+const idx=document.createElement('div');
+idx.style.cssText='position:fixed;inset:0;background:rgba(10,20,35,.95);z-index:60;display:none;padding:60px;overflow:auto;font-family:Raleway,sans-serif';
+idx.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1100px;margin:auto">'+slides.map((s,i)=>`<button data-g="${i}" style="text-align:left;padding:18px 22px;border-radius:12px;background:#fff;color:#1D3557;font-weight:800;font-size:18px">${String(i+1).padStart(2,'0')} · ${s.dataset.title}</button>`).join('')+'</div>';
+document.body.appendChild(idx);
+idx.onclick=e=>{ const b=e.target.closest('[data-g]'); if(b){ show(+b.dataset.g); } idx.style.display='none'; };
+function toggleIndex(){ idx.style.display = idx.style.display==='block'?'none':'block'; }
+
+/* notas em janela separada (não aparece na tela compartilhada) */
+let nw=null;
+function openNotes(){ nw=window.open('','notas-call','width=520,height=760'); if(!nw) return; nw.document.title='Notas da call'; updateNotes(); }
+function updateNotes(){
+  if(!nw||nw.closed) return;
+  const n=NOTAS[cur]||{o:'',f:[],p:''}, nome=nomeAtual();
+  const t=(x)=>x.replace(/\[nome\]/g,nome).replace(/\[X\]/g,brl(state.inc)).replace(/\[Y\]/g,brl(state.inc*12)).replace(/\[plano\]/g,state.plano?PLANOS[state.plano].nome:'plano que você indicar');
+  nw.document.body.innerHTML=`<style>body{font:17px/1.5 Raleway,system-ui,sans-serif;background:#0f1d30;color:#fff;padding:22px}h1{font-size:13px;letter-spacing:.14em;color:#FFDE59;margin-bottom:6px}h2{font-size:22px;margin-bottom:16px}li{margin:0 0 10px 18px}.p{margin-top:18px;padding:14px 16px;border-radius:10px;background:#FFDE59;color:#1D3557;font-weight:600}.m{opacity:.6;font-size:13px;margin-top:20px}</style>
+  <h1>SLIDE ${cur+1} DE ${slides.length} · ${slides[cur].dataset.title.toUpperCase()}</h1><h2>${t(n.o)}</h2><ul>${n.f.map(x=>`<li>${t(x)}</li>`).join('')}</ul><div class="p">${t(n.p)}</div>
+  <div class="m">Cliente: ${nome} · Renda informada: ${brl(state.inc)} · Plano: ${state.plano?PLANOS[state.plano].nome:'ainda não escolhido'}${ABAT?' · Abatimento: '+brl(ABAT):''}</div>`;
+}
+
+/* init */
+if(QS.has('full')){ const st=document.createElement('style'); st.textContent='*{transition:none!important}'; document.head.appendChild(st); }
+renderPlanos(); renderCond(); renderFecha(); syncInc();
+ready=true;
+const h=parseInt(location.hash.slice(1)); show(h>0?h-1:0, QS.has('full'));
+if(QS.get('step')){ steps[cur]=+QS.get('step'); applySteps(); }
+</script>
+</body>
+</html>
