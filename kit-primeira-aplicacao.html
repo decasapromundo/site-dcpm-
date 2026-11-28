@@ -23,32 +23,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:image" content="https://decasapromundo.com/assets/share/og-dcpm.png">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .kit-hero{background:#0f1f36;color:#f3f3f3;padding:56px 0 64px;position:relative;overflow:hidden}
-    .kit-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(232,171,0,.18),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,222,89,.10),transparent 40%);pointer-events:none}
-    .kit-hero .wrap{position:relative;display:grid;gap:40px;align-items:center;grid-template-columns:minmax(0,1fr)}
-    @media (min-width:880px){.kit-hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
-    .kit-hero .wrap > *{min-width:0}
+    .kit-hero{position:relative;overflow:hidden;background:#0f1f36 center/cover no-repeat;color:#f3f3f3;min-height:calc(100svh - 72px);display:flex;align-items:flex-end;padding:140px 0 72px}
+    .kit-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+    .kit-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,31,54,.55) 0%,rgba(15,31,54,.10) 38%,rgba(15,31,54,.88) 100%);pointer-events:none}
+    .kit-hero .wrap{position:relative;z-index:2}
+    .kit-hero .wrap > div{max-width:760px}
     .kit-selo{display:inline-block;background:#e8ab00;color:#0f1f36;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
-    .kit-hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:18px 0 16px}
+    .kit-hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45);font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:18px 0 16px}
     .kit-hero h1 em{font-style:normal;color:#ffde59}
     .kit-hero .lead{font-size:1.15rem;line-height:1.5;color:rgba(243,243,243,.86);max-width:34em}
     .kit-hero .micro{margin-top:14px;font-size:.95rem;color:rgba(243,243,243,.7)}
     .btn-kit{display:inline-block;background:#e8ab00;color:#0f1f36;font-weight:900;font-size:1.1rem;padding:18px 30px;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px rgba(232,171,0,.35);transition:transform .2s,box-shadow .2s;text-align:center}
     .btn-kit:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(232,171,0,.45)}
     .btn-kit[aria-disabled="true"]{pointer-events:none;opacity:.6}
-    .mural{position:relative;width:100%;max-width:440px;margin:0 auto;padding:0 0 34px}
-    .mural img{display:block;width:100%;height:100%;object-fit:cover}
-    .m-principal{width:76%!important;height:auto!important;aspect-ratio:3/4;border-radius:26px;box-shadow:0 26px 54px rgba(0,0,0,.45);transform:rotate(-2deg)}
-    .m-foto{position:absolute;margin:0;background:#fff;padding:6px 6px 0;border-radius:12px;box-shadow:0 16px 34px rgba(0,0,0,.4)}
-    .m-foto img{aspect-ratio:1/1;border-radius:8px}
-    .m-foto figcaption{font-size:.78rem;font-weight:800;color:#1d3557;text-align:center;padding:5px 0 6px}
-    .m-a{width:40%;right:0;top:7%;transform:rotate(5deg);animation:flutua 6s ease-in-out infinite}
-    .m-b{width:36%;right:5%;bottom:0;transform:rotate(-4deg)}
-    .m-b img{object-position:78% 62%}
-    @keyframes flutua{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
-    .m-chip{position:absolute;background:#e8ab00;color:#0f1f36;font-weight:900;font-size:.92rem;border-radius:999px;padding:9px 15px;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap}
-    .m-c1{left:0;bottom:22%}
-    .m-c2{left:6%;top:4%;background:#fff}
 
     .kit-sec{padding:72px 0}
     .kit-sec.claro{background:#faf6ee;color:#1d3557}
@@ -66,7 +53,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .persona .tag{display:inline-block;margin-top:14px;font-weight:800;color:#1d3557;background:#ffde59;border-radius:999px;padding:6px 12px;font-size:.88rem}
 
     .rota{position:relative;margin-top:34px;padding-left:8px}
-    .rota::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(to bottom,#e8ab00 0 12px,transparent 12px 22px)}
+    .rota::before{content:"";position:absolute;left:37px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(to bottom,#e8ab00 0 12px,transparent 12px 22px)}
+    .rota::after{content:"";position:absolute;left:37px;top:10px;width:4px;border-radius:4px;background:#ffde59;height:calc((100% - 20px) * var(--p,0))}
+    .rota .navio{position:absolute;left:25px;top:0;width:28px;height:44px;z-index:0;transition:transform .12s linear;will-change:transform;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+    .parada .n{transition:background .3s,color .3s}
+    .parada.feito .n{background:#e8ab00;color:#0f1f36}
     .parada{position:relative;display:grid;grid-template-columns:62px 1fr;gap:18px;padding:14px 0}
     .parada .n{width:62px;height:62px;border-radius:50%;background:#1d3557;color:#ffde59;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.5rem;box-shadow:0 0 0 8px #faf6ee;position:relative;z-index:1}
     .parada h3{font-size:1.2rem;font-weight:900;margin:6px 0 6px;color:#1d3557}
@@ -124,7 +115,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .final p{color:rgba(243,243,243,.85);max-width:34em;margin:0 auto 26px;line-height:1.55}
     .final .micro{margin-top:14px;font-size:.95rem;color:rgba(243,243,243,.65)}
 
-    @media (prefers-reduced-motion:reduce){.m-a{animation:none}.btn-kit{transition:none}}
+    @media (prefers-reduced-motion:reduce){.btn-kit{transition:none}.rota .navio{transition:none}}
   </style>
 </head>
 <body>
@@ -141,8 +132,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
 
-  <!-- 1. Promessa + cartão de embarque -->
+  <!-- 1. Promessa sobre o vídeo do mar -->
   <section class="kit-hero">
+    <video class="kit-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <script>
+      (function(){
+        var v=document.querySelector(".kit-video"),h=v.parentNode;
+        var n=window.matchMedia("(max-width:700px)").matches?"celular":"desktop";
+        h.style.backgroundImage="url(assets/kit/mar-"+n+".jpg)";
+        if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+        v.src="assets/kit/mar-"+n+".mp4";
+        var p=v.play();if(p&&p.catch)p.catch(function(){});
+      })();
+    </script>
     <div class="container wrap">
       <div>
         <span class="kit-selo">Kit da Primeira Aplicação</span>
@@ -150,15 +152,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="lead">Em 1 a 2 horas, você sai com o seu currículo em inglês pronto e a sua aplicação enviada. Sem adivinhar posição, sem travar no currículo, sem perder tempo com a empresa errada.</p>
         <p style="margin-top:26px"><a class="btn-kit" href="#comprar" data-checkout>Quero minha aplicação</a></p>
         <p class="micro">Acesso imediato na área de membros · Garantia de 7 dias</p>
-      </div>
-      <div aria-hidden="true">
-        <div class="mural">
-          <img class="m-principal" src="assets/acelerando/viagem-navio.jpg" alt="Augusto em frente a um navio de cruzeiro" width="768" height="1024">
-          <figure class="m-foto m-a"><img src="assets/acelerando/viagem-santorini.jpg" alt="Augusto em Santorini, com navios ao fundo" width="768" height="1024" loading="lazy"><figcaption>Santorini</figcaption></figure>
-          <figure class="m-foto m-b"><img src="assets/acelerando/viagem-roma.jpg" alt="Augusto em frente ao Coliseu, em Roma" width="1500" height="2000" loading="lazy"><figcaption>Roma</figcaption></figure>
-          <span class="m-chip m-c1">💵 Salário em dólar</span>
-          <span class="m-chip m-c2">🌍 O mundo como rotina</span>
-        </div>
       </div>
     </div>
   </section>
@@ -198,6 +191,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="revelar">Cinco paradas. Você sai com a aplicação enviada.</h2>
       <p class="sub revelar" style="color:rgba(243,243,243,.8)">Faça na ordem, de uma vez, com 1 a 2 horas e o seu histórico de trabalho na mão.</p>
       <div class="rota">
+        <svg class="navio" viewBox="0 0 28 44" aria-hidden="true"><path d="M14 44C5 35 2 22 4 6Q14 0 24 6C26 22 23 35 14 44Z" fill="#fff"/><rect x="9" y="9" width="10" height="17" rx="3" fill="#e8ab00"/></svg>
         <div class="parada revelar"><div class="n">1</div><div><h3>Escolha a posição de entrada</h3><p>O cargo que abre a porta, e não o que você sonha. O kit mostra qual pedir.</p></div></div>
         <div class="parada revelar"><div class="n">2</div><div><h3>Monte o currículo no Canva</h3><p>Sete modelos prontos, um por posição de entrada. Você troca os seus dados.</p></div></div>
         <div class="parada revelar"><div class="n">3</div><div><h3>Use as frases prontas em inglês</h3><p>Frases de experiência que já funcionam. Você adapta com o que é verdade para você.</p></div></div>
@@ -317,5 +311,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="script.js"></script>
+<script>
+(function(){
+  var r=document.querySelector(".rota");if(!r)return;
+  var nv=r.querySelector(".navio"),ps=r.querySelectorAll(".parada");
+  function f(){
+    var b=r.getBoundingClientRect(),h=b.height-20;
+    var p=Math.min(1,Math.max(0,(window.innerHeight*0.6-b.top-10)/h));
+    r.style.setProperty("--p",p);
+    nv.style.transform="translateY("+(10+p*h-44)+"px)";
+    for(var i=0;i<ps.length;i++){var c=ps[i].querySelector(".n").getBoundingClientRect();ps[i].classList.toggle("feito",c.top+31<=b.top+10+p*h+1);}
+  }
+  window.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);f();
+})();
+</script>
 </body>
 </html>
