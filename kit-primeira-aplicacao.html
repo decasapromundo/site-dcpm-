@@ -382,7 +382,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var fbclid = entrada.get("fbclid");
   if (fbclid) utm += "&fbclid=" + encodeURIComponent(fbclid);
 
-  var links = document.querySelectorAll("[data-checkout]");
+  // Só os botões que levam ao checkout da Eduzz (os que rolam a página até a oferta ficam de fora)
+  var links = document.querySelectorAll('a[data-checkout][href^="https://chk.eduzz.com"]');
   links.forEach(function (a) {
     a.href = a.href + (a.href.indexOf("?") === -1 ? "?" : "&") + utm;
     a.addEventListener("click", function () {
