@@ -44,6 +44,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .boarding dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:.98rem}
     .boarding dt{color:#7a8696;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;align-self:center}
     .boarding dd{margin:0;font-weight:800}
+    .boarding .cena{display:block;width:100%;height:auto;border-radius:16px}
+    .boarding .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .boarding .chips span{background:#faf6ee;color:#1d3557;font-weight:800;font-size:.92rem;border-radius:999px;padding:8px 14px}
     .boarding .info{display:grid;gap:10px}
     .boarding .linha{display:flex;gap:14px;align-items:center;background:#faf6ee;border-radius:14px;padding:10px 14px}
     .boarding .linha i{flex:none;width:44px;height:44px;border-radius:12px;background:#ffde59;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.3rem}
@@ -156,13 +159,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div aria-hidden="true">
         <div class="boarding">
-          <div class="top"><b>✈️ CARTÃO DE EMBARQUE</b><span>DCPM</span></div>
-          <div class="info">
-            <div class="linha"><i>⚓</i><div><small>Destino</small><b>Navio de cruzeiro</b></div></div>
-            <div class="linha"><i>🧭</i><div><small>Sua posição</small><b>Cargo de entrada</b></div></div>
-            <div class="linha"><i>📄</i><div><small>Currículo</small><b>Pronto em inglês</b></div></div>
-            <div class="linha"><i>🗣️</i><div><small>Frases</small><b>Prontas para adaptar</b></div></div>
-            <div class="linha"><i>⏱️</i><div><small>Tempo</small><b>1 a 2 horas</b></div></div>
+          <div class="top"><b>PRÓXIMA PARADA</b><span>DCPM</span></div>
+          <svg class="cena" viewBox="0 0 400 200" role="img" aria-label="Navio de cruzeiro ao entardecer">
+            <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset="1" stop-color="#e8ab00"/></linearGradient></defs>
+            <rect width="400" height="200" fill="url(#ceu)"/>
+            <circle cx="312" cy="66" r="24" fill="#ffde59"/>
+            <rect y="130" width="400" height="70" fill="#1d3557"/>
+            <path d="M0 140 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V200 H0Z" fill="#2c4f7c"/>
+            <rect x="200" y="46" width="16" height="16" fill="#e8ab00"/>
+            <rect x="168" y="62" width="64" height="18" fill="#fff"/>
+            <rect x="130" y="80" width="140" height="18" fill="#faf6ee"/>
+            <rect x="110" y="98" width="180" height="20" fill="#fff"/>
+            <path d="M90 118 H310 L290 150 H110 Z" fill="#fff"/>
+            <rect x="110" y="140" width="180" height="4" fill="#e8ab00"/>
+            <g fill="#e8ab00"><rect x="124" y="86" width="8" height="6"/><rect x="144" y="86" width="8" height="6"/><rect x="164" y="86" width="8" height="6"/><rect x="184" y="86" width="8" height="6"/><rect x="204" y="86" width="8" height="6"/><rect x="224" y="86" width="8" height="6"/><rect x="244" y="86" width="8" height="6"/><rect x="264" y="86" width="8" height="6"/></g>
+          </svg>
+          <div class="chips">
+            <span>🌎 Portos do mundo</span>
+            <span>💵 Salário em dólar</span>
+            <span>🌊 Mar aberto</span>
           </div>
           <div class="strip"><span>7 DIAS DE GARANTIA</span><div class="barcode"></div></div>
         </div>
