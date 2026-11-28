@@ -12,12 +12,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#13233b">
   <title>Michelle Cardozo | De Casa Pro Mundo</title>
-  <meta name="description" content="Inglês de entrevista, avaliação para a consultoria RADAR, comunidade e YouTube da De Casa Pro Mundo.">
+  <meta name="description" content="Aplicação da consultoria RADAR, Kit da Primeira Aplicação, inglês de entrevista e comunidade para quem quer trabalhar em navio de cruzeiro.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="De Casa Pro Mundo">
   <meta property="og:title" content="Michelle Cardozo | De Casa Pro Mundo">
-  <meta property="og:description" content="Inglês de entrevista, avaliação para consultoria, comunidade e YouTube.">
+  <meta property="og:description" content="Consultoria RADAR, Kit da Primeira Aplicação, inglês de entrevista e comunidade da De Casa Pro Mundo.">
   <meta property="og:image" content="https://decasapromundo.com/assets/foto-michelle-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +75,7 @@
     .sobe:nth-child(4) { animation-delay: 0.36s; }
     .sobe:nth-child(5) { animation-delay: 0.46s; }
     .sobe:nth-child(6) { animation-delay: 0.56s; }
+    .sobe:nth-child(n+7) { animation-delay: 0.64s; }
     @keyframes sobe { to { opacity: 1; transform: none; } }
 
     /* Cartão de oferta */
@@ -99,6 +100,15 @@
     .arte-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; transition: transform 0.8s var(--suave); }
     .arte-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 26, 45, 0.94) 0%, rgba(14, 26, 45, 0.5) 30%, rgba(14, 26, 45, 0) 58%); }
     .arte-foto.sem-titulo::after { display: none; }
+    .arte-kit { aspect-ratio: 16 / 10; }
+    .arte-kit img { object-position: center top; }
+    h2.secao { margin-top: 12px; padding: 0 4px; font-weight: 800; font-size: clamp(1.4rem, 6vw, 1.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .provas { list-style: none; display: grid; gap: 8px; font-size: 0.95rem; color: var(--texto-2); line-height: 1.4; }
+    .provas li { padding-left: 18px; position: relative; }
+    .provas li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--ouro); }
+    .provas strong { color: var(--texto); font-weight: 700; }
+    .convite .provas + .linha { margin-top: 14px; }
+    .fim .site { display: inline-block; margin-bottom: 18px; font-size: 0.9rem; font-weight: 700; color: var(--ouro); }
     .arte-foto .titulo { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 16px; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); }
     /* Destaque Black Friday */
     .destaque { border: 2px solid var(--ouro-claro); }
@@ -198,7 +208,7 @@
         <p>Método prático de quem conhece a rotina de navio por dentro. Escolha por onde começar.</p>
       </div>
 
-      <a class="cartao destaque sobe" data-destino="Acelerando seu Embarque" href="acelerando-presente.html?utm_source=instagram&utm_medium=bio&utm_campaign=presente50&utm_content=michelle">
+      <a class="cartao destaque sobe" id="cartaoBF" data-destino="Acelerando seu Embarque" href="acelerando-presente.html?utm_source=instagram&utm_medium=bio&utm_campaign=presente50&utm_content=michelle">
         <div class="alerta"><i></i>Black Friday · Oferta acabando</div>
         <div class="arte-foto sem-titulo arte-acel">
           <div class="selo50" aria-hidden="true"><strong>50%</strong><span>OFF</span></div>
@@ -213,21 +223,20 @@
         </div>
       </a>
 
-      <a class="cartao sobe" data-destino="Inglês de entrevista" href="ingles-de-entrevista.html?utm_source=instagram&utm_medium=bio&utm_campaign=ingles&utm_content=michelle">
+      <a class="cartao sobe" data-destino="Aplicação da consultoria" href="radar.html?utm_source=instagram&utm_medium=bio&utm_campaign=aplicacao&utm_content=michelle">
         <div class="faixa" aria-hidden="true">
           <div class="faixa-trilho">
-            <span class="faixa-item"><span class="faixa-tag">Comece por aqui</span>O inglês que a entrevista de navio pede</span>
-            <span class="faixa-item"><span class="faixa-tag">Comece por aqui</span>O inglês que a entrevista de navio pede</span>
+            <span class="faixa-item"><span class="faixa-tag">Comece por aqui</span>Para quem quer embarcar nos próximos meses</span>
+            <span class="faixa-item"><span class="faixa-tag">Comece por aqui</span>Para quem quer embarcar nos próximos meses</span>
           </div>
         </div>
-        <div class="arte-capa">
-          <div class="titulo">Inglês de<br><em>entrevista</em></div>
-          <img src="assets/capa-ingles-entrevista.webp" width="1122" height="1402" alt="Capa do guia prático Inglês de Entrevista">
+        <div class="arte-foto sem-titulo">
+          <img src="assets/capa-radar.jpg" width="1080" height="1350" loading="lazy" alt="Consultoria RADAR, da De Casa Pro Mundo">
         </div>
         <div class="pe">
           <div>
-            <div class="rotulo">Guia prático · R$ 37</div>
-            <div class="sub">O inglês básico que você precisa para responder numa entrevista de navio.</div>
+            <div class="rotulo">Consultoria RADAR · Faça a sua aplicação</div>
+            <div class="sub">Do currículo até a entrevista, com acompanhamento de perto. Aplique e a gente te chama no WhatsApp.</div>
           </div>
           <span class="seta cheia" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -235,14 +244,48 @@
         </div>
       </a>
 
-      <a class="cartao sobe" data-destino="Avaliação do seu perfil" href="aplicacao.html?utm_source=instagram&utm_medium=bio&utm_campaign=formulario&utm_content=michelle">
-        <div class="arte-foto sem-titulo">
-          <img src="assets/capa-radar.jpg" width="1080" height="1350" loading="lazy" alt="Consultoria RADAR, da De Casa Pro Mundo">
+      <a class="convite sobe" data-destino="Resultados dos alunos" href="radar.html?utm_source=instagram&utm_medium=bio&utm_campaign=resultados&utm_content=michelle#provas">
+        <span class="chip"><i></i> Resultados de alunos</span>
+        <ul class="provas">
+          <li><strong>Luiz</strong> recebeu a data de embarque na Costa</li>
+          <li><strong>Yasmin</strong> recebeu a oferta da MSC como Photographer</li>
+          <li><strong>Deivid</strong> passou na pré-checagem para a Disney</li>
+        </ul>
+        <div class="linha">
+          <div class="sub">Veja os prints, do jeito que chegaram no WhatsApp.</div>
+          <span class="seta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </span>
+        </div>
+      </a>
+
+      <h2 class="secao sobe">Para dar o primeiro passo</h2>
+
+      <a class="cartao sobe" data-destino="Kit da Primeira Aplicação" href="kit-primeira-aplicacao.html?utm_source=instagram&utm_medium=bio&utm_campaign=kit&utm_content=michelle">
+        <div class="arte-foto arte-kit">
+          <img src="assets/kit/capa-rota.jpg" width="1600" height="1000" loading="lazy" alt="Mapa da rota do Kit: Barcelona, Marselha, Gênova, Roma e Santorini">
+          <div class="titulo">Kit da Primeira<br><em>Aplicação</em></div>
         </div>
         <div class="pe">
           <div>
-            <div class="rotulo">Avaliação do seu perfil</div>
-            <div class="sub">Conte sua situação e veja se a consultoria encaixa no seu próximo passo.</div>
+            <div class="rotulo">Checklist prático · R$ 37</div>
+            <div class="sub">Em 1 a 2 horas: cargo escolhido, currículo em inglês pronto e a sua aplicação enviada.</div>
+          </div>
+          <span class="seta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cartao sobe" data-destino="Inglês de entrevista" href="ingles-de-entrevista.html?utm_source=instagram&utm_medium=bio&utm_campaign=ingles&utm_content=michelle">
+        <div class="arte-capa">
+          <div class="titulo">Inglês de<br><em>entrevista</em></div>
+          <img src="assets/capa-ingles-entrevista.webp" width="1122" height="1402" alt="Capa do guia prático Inglês de Entrevista">
+        </div>
+        <div class="pe">
+          <div>
+            <div class="rotulo">Guia prático · R$ 37</div>
+            <div class="sub">Para quando a entrevista for marcada: as perguntas que sempre caem e frases prontas para responder.</div>
           </div>
           <span class="seta" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -289,11 +332,17 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
         </a>
       </div>
+      <a class="site" data-destino="Site" href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=site&utm_content=michelle">Conheça a De Casa Pro Mundo</a><br>
       <small>© De Casa Pro Mundo</small>
     </footer>
   </div>
 
   <script>
+    // Cartão da Black Friday some sozinho quando o prazo real da oferta acaba (o mesmo de acelerando-presente.html)
+    (function () {
+      var c = document.getElementById('cartaoBF');
+      if (c && Date.now() > new Date('2026-11-30T23:59:00-03:00').getTime()) c.remove();
+    })();
 
     // Clique em cada link vai para o GTM (inclui a comunidade, que não aceita UTM)
     window.dataLayer = window.dataLayer || [];
