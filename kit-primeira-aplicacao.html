@@ -36,25 +36,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn-kit{display:inline-block;background:#e8ab00;color:#0f1f36;font-weight:900;font-size:1.1rem;padding:18px 30px;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px rgba(232,171,0,.35);transition:transform .2s,box-shadow .2s;text-align:center}
     .btn-kit:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(232,171,0,.45)}
     .btn-kit[aria-disabled="true"]{pointer-events:none;opacity:.6}
-    .boarding{background:#fff;color:#0f1f36;border-radius:22px;padding:26px 26px 22px;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(-2deg);position:relative;width:100%;max-width:420px;margin:0 auto;animation:flutua 5s ease-in-out infinite}
-    @keyframes flutua{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-8px)}}
-    .boarding .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #d7dbe3;padding-bottom:14px;margin-bottom:14px}
-    .boarding .top b{font-size:.8rem;letter-spacing:.12em;color:#7a8696}
-    .boarding .top span{font-weight:900;color:#1d3557}
-    .boarding dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:.98rem}
-    .boarding dt{color:#7a8696;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;align-self:center}
-    .boarding dd{margin:0;font-weight:800}
-    .boarding .cena{display:block;width:100%;height:auto;border-radius:16px}
-    .boarding .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-    .boarding .chips span{background:#faf6ee;color:#1d3557;font-weight:800;font-size:.92rem;border-radius:999px;padding:8px 14px}
-    .boarding .info{display:grid;gap:10px}
-    .boarding .linha{display:flex;gap:14px;align-items:center;background:#faf6ee;border-radius:14px;padding:10px 14px}
-    .boarding .linha i{flex:none;width:44px;height:44px;border-radius:12px;background:#ffde59;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.3rem}
-    .boarding .linha small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a8696}
-    .boarding .linha b{display:block;font-size:1.02rem;color:#1d3557}
-    .boarding .strip{margin-top:20px;border-top:2px dashed #d7dbe3;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-    .boarding .strip span{font-size:.8rem;font-weight:900;letter-spacing:.1em;color:#17703a;background:#e6f6ea;border-radius:999px;padding:6px 12px;white-space:nowrap}
-    .boarding .barcode{height:44px;flex:1;max-width:160px;background:repeating-linear-gradient(90deg,#1d3557 0 2px,transparent 2px 4px,#1d3557 4px 7px,transparent 7px 9px,#1d3557 9px 10px,transparent 10px 13px)}
+    .mural{position:relative;width:100%;max-width:440px;margin:0 auto;padding:0 0 34px}
+    .mural img{display:block;width:100%;height:100%;object-fit:cover}
+    .m-principal{width:76%!important;height:auto!important;aspect-ratio:3/4;border-radius:26px;box-shadow:0 26px 54px rgba(0,0,0,.45);transform:rotate(-2deg)}
+    .m-foto{position:absolute;margin:0;background:#fff;padding:6px 6px 0;border-radius:12px;box-shadow:0 16px 34px rgba(0,0,0,.4)}
+    .m-foto img{aspect-ratio:1/1;border-radius:8px}
+    .m-foto figcaption{font-size:.78rem;font-weight:800;color:#1d3557;text-align:center;padding:5px 0 6px}
+    .m-a{width:40%;right:0;top:7%;transform:rotate(5deg);animation:flutua 6s ease-in-out infinite}
+    .m-b{width:36%;right:5%;bottom:0;transform:rotate(-4deg)}
+    .m-b img{object-position:78% 62%}
+    @keyframes flutua{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+    .m-chip{position:absolute;background:#e8ab00;color:#0f1f36;font-weight:900;font-size:.92rem;border-radius:999px;padding:9px 15px;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap}
+    .m-c1{left:0;bottom:22%}
+    .m-c2{left:6%;top:4%;background:#fff}
 
     .kit-sec{padding:72px 0}
     .kit-sec.claro{background:#faf6ee;color:#1d3557}
@@ -130,7 +124,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .final p{color:rgba(243,243,243,.85);max-width:34em;margin:0 auto 26px;line-height:1.55}
     .final .micro{margin-top:14px;font-size:.95rem;color:rgba(243,243,243,.65)}
 
-    @media (prefers-reduced-motion:reduce){.boarding{animation:none}.btn-kit{transition:none}}
+    @media (prefers-reduced-motion:reduce){.m-a{animation:none}.btn-kit{transition:none}}
   </style>
 </head>
 <body>
@@ -158,28 +152,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="micro">Acesso imediato na área de membros · Garantia de 7 dias</p>
       </div>
       <div aria-hidden="true">
-        <div class="boarding">
-          <div class="top"><b>PRÓXIMA PARADA</b><span>DCPM</span></div>
-          <svg class="cena" viewBox="0 0 400 200" role="img" aria-label="Navio de cruzeiro ao entardecer">
-            <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset="1" stop-color="#e8ab00"/></linearGradient></defs>
-            <rect width="400" height="200" fill="url(#ceu)"/>
-            <circle cx="312" cy="66" r="24" fill="#ffde59"/>
-            <rect y="130" width="400" height="70" fill="#1d3557"/>
-            <path d="M0 140 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V200 H0Z" fill="#2c4f7c"/>
-            <rect x="200" y="46" width="16" height="16" fill="#e8ab00"/>
-            <rect x="168" y="62" width="64" height="18" fill="#fff"/>
-            <rect x="130" y="80" width="140" height="18" fill="#faf6ee"/>
-            <rect x="110" y="98" width="180" height="20" fill="#fff"/>
-            <path d="M90 118 H310 L290 150 H110 Z" fill="#fff"/>
-            <rect x="110" y="140" width="180" height="4" fill="#e8ab00"/>
-            <g fill="#e8ab00"><rect x="124" y="86" width="8" height="6"/><rect x="144" y="86" width="8" height="6"/><rect x="164" y="86" width="8" height="6"/><rect x="184" y="86" width="8" height="6"/><rect x="204" y="86" width="8" height="6"/><rect x="224" y="86" width="8" height="6"/><rect x="244" y="86" width="8" height="6"/><rect x="264" y="86" width="8" height="6"/></g>
-          </svg>
-          <div class="chips">
-            <span>🌎 Portos do mundo</span>
-            <span>💵 Salário em dólar</span>
-            <span>🌊 Mar aberto</span>
-          </div>
-          <div class="strip"><span>7 DIAS DE GARANTIA</span><div class="barcode"></div></div>
+        <div class="mural">
+          <img class="m-principal" src="assets/acelerando/viagem-navio.jpg" alt="Augusto em frente a um navio de cruzeiro" width="768" height="1024">
+          <figure class="m-foto m-a"><img src="assets/acelerando/viagem-santorini.jpg" alt="Augusto em Santorini, com navios ao fundo" width="768" height="1024" loading="lazy"><figcaption>Santorini</figcaption></figure>
+          <figure class="m-foto m-b"><img src="assets/acelerando/viagem-roma.jpg" alt="Augusto em frente ao Coliseu, em Roma" width="1500" height="2000" loading="lazy"><figcaption>Roma</figcaption></figure>
+          <span class="m-chip m-c1">💵 Salário em dólar</span>
+          <span class="m-chip m-c2">🌍 O mundo como rotina</span>
         </div>
       </div>
     </div>
