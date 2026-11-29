@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Montador do Plano de Carreira a Bordo</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#13233b;--azul2:#1d3557;--ouro:#e8ab00;--ouro2:#ffde59;--claro:#f4f6f9;--linha:#d8dee8;--texto:#1d2b40;--suave:#5b6b82;--verde:#1f8a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Raleway,Arial,sans-serif;color:var(--texto);background:var(--claro);line-height:1.5;font-size:16px}
+.topo{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:12px 16px 0}
+.topo .in{max-width:780px;margin:0 auto}
+.topo b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)}
+.barra{height:10px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ouro);transition:width .3s}
+.topo small{display:block;margin-top:6px;font-weight:600;font-size:13px;color:rgba(255,255,255,.85)}
+.abas{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;font:700 14px Raleway,sans-serif;color:rgba(255,255,255,.75);background:none;border:0;border-bottom:3px solid transparent;padding:9px 10px;cursor:pointer}
+.abas button.on{color:#fff;border-color:var(--ouro)}
+main{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+h1{font-size:28px;line-height:1.1;font-weight:900;color:var(--azul);margin:6px 0 8px}
+h1 em{color:var(--ouro);font-style:italic}
+.lead{color:var(--suave);margin-bottom:8px}
+.cx{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px;margin-top:16px}
+.cx h2{font-size:19px;font-weight:900;color:var(--azul);display:flex;gap:10px;align-items:center}
+.cx h2 .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ouro);color:var(--azul);display:flex;align-items:center;justify-content:center;font-size:15px}
+.sub{font-size:14px;color:var(--suave);margin:4px 0 8px}
+.deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.deps button{font:800 16px Raleway,sans-serif;color:var(--azul2);background:#fff;border:2px solid var(--linha);border-radius:14px;padding:16px 10px;cursor:pointer;text-align:left}
+.deps button small{display:block;font-weight:600;font-size:13px;color:var(--suave);margin-top:3px}
+.deps button.on{border-color:var(--ouro);background:#fff7de}
+.escada{margin-top:14px}
+.degrau{display:flex;gap:12px;align-items:center;padding:11px 12px;border:2px solid var(--linha);border-radius:12px;margin-top:8px;background:#fff;cursor:pointer}
+.degrau .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--azul2);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.degrau b{display:block;font-weight:800}
+.degrau span{font-size:14px;color:var(--suave)}
+.degrau .tg{margin-left:auto;flex:none;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;display:none}
+.degrau.ent{border-color:var(--verde)}.degrau.ent .tg.e{display:inline-block;background:#ddf3e4;color:var(--verde)}
+.degrau.meta{border-color:var(--ouro)}.degrau.meta .tg.m{display:inline-block;background:#fff1c2;color:#8a6400}
+.modo{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.modo button{font:700 14px Raleway,sans-serif;border:2px solid var(--azul2);background:#fff;color:var(--azul2);border-radius:99px;padding:7px 14px;cursor:pointer}
+.modo button.on{background:var(--azul2);color:#fff}
+.it{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid var(--linha);cursor:pointer}
+.it:first-of-type{border-top:0}
+.it input{flex:0 0 22px;width:22px;height:22px;margin-top:2px;accent-color:var(--verde)}
+.it span{flex:1}
+.it input:checked+span{color:var(--suave);text-decoration:line-through}
+label.c{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul2);margin:12px 0 4px}
+textarea,input[type=text]{width:100%;font:16px/1.45 Raleway,sans-serif;color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:#fbfcfd}
+textarea{min-height:68px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--ouro);background:#fff}
+.dica{background:#fff7de;border-left:4px solid var(--ouro);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.btn{display:inline-block;font:800 15px Raleway,sans-serif;background:var(--ouro);color:var(--azul);border:0;border-radius:99px;padding:11px 18px;cursor:pointer;margin:8px 6px 0 0}
+.btn.az{background:var(--azul2);color:#fff}
+.btn.cl{background:#fff;color:var(--azul2);border:2px solid var(--azul2)}
+.plano{background:#fff;border:2px solid var(--azul2);border-radius:16px;padding:22px;margin-top:16px}
+.plano h2{font-size:22px;font-weight:900;color:var(--azul)}
+.plano h2 em{color:var(--ouro)}
+.plano table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.plano td{border-top:1px solid var(--linha);padding:9px 6px;vertical-align:top}
+.plano td:first-child{font-weight:800;color:var(--azul2);width:38%}
+.plano h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro);margin-top:16px}
+.vazio{color:#a3adbb;font-style:italic}
+.rod{margin-top:26px;font-size:13px;color:var(--suave);text-align:center}
+.rod button{font:inherit;color:var(--suave);background:none;border:0;text-decoration:underline;cursor:pointer}
+@media print{.topo,.btn,.rod,.abas,.naoimp{display:none!important}section{display:none!important}#plano{display:block!important}body{background:#fff}.plano{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="in"><b>Plano de Carreira a Bordo</b><div class="barra"><i id="bar"></i></div><small id="prog">Carregando…</small>
+<nav class="abas" id="abas">
+<button data-t="entrar" class="on">1. Por onde entrar</button><button data-t="subir">2. Como subir</button><button data-t="contrato">3. Cada contrato</button><button data-t="plano">Meu plano</button>
+</nav></div></div>
+<main>
+
+<section id="entrar" class="on">
+<h1>Por onde você <em>entra</em></h1>
+<p class="lead">Escolha o departamento da vaga que você quer. A escada aparece com a referência de ganhos de cada degrau. Depois marque a sua porta de entrada e a sua meta.</p>
+<div class="deps" id="deps"></div>
+<div id="escadaBox" style="display:none">
+<div class="cx"><h2 id="depNome"></h2><p class="sub" id="depEntrada"></p>
+<div class="modo"><button data-m="ent" class="on">Marcar a minha entrada</button><button data-m="meta">Marcar a minha meta</button></div>
+<div class="escada" id="escada"></div>
+<p class="sub" style="margin-top:12px">Valores em dólar por mês, de uma tabela de referência de várias companhias. Mudam por companhia, navio e tempo de casa. Não são promessa.</p></div>
+<div class="cx"><h2>O que você já fez</h2><p class="sub">Escreva o que prova que você dá conta da sua posição de entrada: onde trabalhou, quantas pessoas atendia, que problema resolvia.</p>
+<textarea data-k="prova" placeholder="Ex.: 2 anos servindo mesas num restaurante de 120 lugares, atendia até 40 pessoas por turno…"></textarea>
+<label class="c">Companhia ou companhias que você quer</label><input type="text" data-k="cias" placeholder="Ex.: MSC, Costa, Disney">
+<label class="c">Onde você quer estar em 2 anos</label><input type="text" data-k="doisanos" placeholder="Ex.: waiter no restaurante principal"></div>
+</div>
+</section>
+
+<section id="subir">
+<h1>Como você <em>sobe</em></h1>
+<p class="lead">Promoção a bordo costuma vir em meses, não em anos, para quem sabe o próximo degrau e o que ele exige.</p>
+<div class="cx"><h2><span class="n">1</span>O próximo degrau</h2><p class="sub" id="prox">Escolha o departamento e a sua entrada no passo 1.</p>
+<label class="c">O que o próximo degrau exige que eu ainda não tenho</label><textarea data-k="exige2"></textarea>
+<label class="c">E o degrau depois dele</label><textarea data-k="exige3"></textarea></div>
+<div class="cx"><h2><span class="n">2</span>Três tipos de movimento</h2>
+<p><b>Subir no mesmo departamento.</b> O mais comum. Depende da sua avaliação e de vaga aberta.</p>
+<p><b>Mudar de departamento.</b> Em geral você reembarca na mesma posição e, a partir do segundo contrato, pode aplicar para outra.</p>
+<p><b>Mudar de companhia.</b> Nova entrevista e novo exame médico. Visto e STCW válidos costumam ser reaproveitados.</p></div>
+<div class="cx"><h2><span class="n">3</span>Descubra a escada da sua companhia</h2>
+<label class="it"><input type="checkbox" data-k="d1"><span>Vou perguntar no fim da entrevista: <i>"What does the career path look like for this position?"</i></span></label>
+<label class="it"><input type="checkbox" data-k="d2"><span>No primeiro mês, vou perguntar à chefia quais são os próximos dois degraus e o que cada um exige.</span></label>
+<label class="it"><input type="checkbox" data-k="d3"><span>Vou conversar com quem ocupa hoje a posição que eu quero.</span></label></div>
+</section>
+
+<section id="contrato">
+<h1>O que fazer em cada <em>contrato</em></h1>
+<p class="lead">Marque o que você já faz. Antes de embarcar, leia como compromisso. A bordo, volte aqui no fim de cada fase.</p>
+<div id="fases"></div>
+<div class="cx"><h2>Os seus 3 compromissos</h2>
+<label class="c">A frase que eu vou dizer à minha chefia no primeiro mês</label><input type="text" data-k="frase" placeholder="Ex.: I would like to grow in this department. What should I improve?">
+<label class="c">O diferencial em que eu mais preciso melhorar</label><select data-k="dif" style="width:100%;font:16px Raleway,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--linha)"><option value="">Escolha</option><option>Pensar como gestor</option><option>Treinar quem chega, sem ninguém pedir</option><option>Lembrar de detalhes</option><option>Cuidar da relação com a liderança</option><option>Ser consistente todos os dias</option></select>
+<label class="c">O que eu não vou fazer de jeito nenhum</label><select data-k="nao" style="width:100%;font:16px Raleway,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--linha)"><option value="">Escolha</option><option>Reclamar do trabalho</option><option>Fazer só o mínimo</option><option>Ficar sem falar com a liderança</option><option>Tratar quem chega como concorrente</option><option>Desistir nos primeiros 3 meses</option></select></div>
+</section>
+
+<section id="plano">
+<div class="naoimp"><h1>O seu plano em <em>uma página</em></h1>
+<p class="lead">Ele se monta sozinho com o que você preencheu. Imprima ou baixe e leve para a sua próxima call da consultoria.</p>
+<button class="btn" onclick="window.print()">Imprimir ou salvar em PDF</button><button class="btn az" id="baixar">Baixar (.txt)</button></div>
+<div class="plano" id="folha"></div>
+<div class="dica naoimp">Releia o seu plano no dia do embarque e no fim de cada contrato. Quem sabe aonde quer chegar e avisa a chefia cresce mais rápido.</div>
+</section>
+
+<p class="rod">Tudo fica salvo só neste aparelho. Promoção depende do seu desempenho, da sua avaliação e de vaga aberta: nenhum plano garante cargo.<br><button id="zerar">Apagar tudo e começar de novo</button></p>
+</main>
+
+<script>
+const DEP={
+ restaurante:{n:"Restaurante",s:"Garçom, buffet, bar do restaurante",ent:"Quase todo mundo começa no refeitório da tripulação ou no buffet. Não existe atalho para waiter: é preciso passar por assistant waiter.",d:[["Refeitório da tripulação (crew mess)","Porta de entrada mais comum"],["Buffet attendant","cerca de US$ 1.000"],["Assistant waiter","US$ 1.500 a 2.500"],["Waiter","US$ 2.100 a 2.700, mais gorjetas"],["Maître","US$ 5.000 ou mais"]]},
+ bar:{n:"Bar",s:"Bar server, bartender",ent:"A entrada costuma ser como bar server ou assistant bartender.",d:[["Bar server júnior","cerca de US$ 1.250, mais gorjetas"],["Assistant bartender","cerca de US$ 1.850"],["Bartender","US$ 2.500 ou mais"]]},
+ recepcao:{n:"Recepção",s:"Guest services",ent:"A entrada costuma ser como trainee ou júnior da recepção. Exige inglês bom.",d:[["Trainee ou júnior da recepção","US$ 1.500 a 1.700"],["Guest services ou guest relations officer","US$ 1.900 a 2.300"],["Guest relations manager","cerca de US$ 4.200"]]},
+ cozinha:{n:"Cozinha",s:"Galley",ent:"A entrada costuma ser como utility ou nos primeiros níveis de cozinheiro.",d:[["Utility","Porta de entrada comum"],["4th cook","cerca de US$ 1.050"],["3rd cook","cerca de US$ 1.280"],["Próximos níveis","Confirme a escada com a chefia da sua companhia"]]},
+ housekeeping:{n:"Housekeeping",s:"Limpeza e cabines",ent:"A entrada costuma ser como cleaner.",d:[["Cleaner","Porta de entrada comum"],["Camareiro de cabine (stateroom attendant ou steward)","US$ 1.700 a 2.450, mais gorjetas, varia por companhia"],["Próximos níveis","Confirme a escada com a chefia da sua companhia"]]},
+ lojas:{n:"Lojas",s:"Shop",ent:"A entrada costuma ser como shop attendant.",d:[["Shop attendant","US$ 900 a 1.200, mais gorjetas"],["Próximos níveis","Confirme a escada com a chefia da sua companhia"]]}
+};
+const FASES=[
+ ["Antes de embarcar",["Sei a minha posição de entrada e o próximo degrau","Sei a frase que vou dizer à chefia no primeiro mês","Vou perguntar sobre o plano de carreira no fim da entrevista"]],
+ ["1º contrato, meses 0 a 2: adaptação",["Aprendo o trabalho exatamente como me ensinam","Pontualidade total, todos os dias","Uniforme impecável","Não reclamo, nem com colegas"]],
+ ["1º contrato, meses 2 a 6: diferenciação",["Faço além do que é pedido","Lembro o nome e a preferência dos hóspedes","Disse à chefia aonde quero chegar","Ajudo quem está chegando, sem ninguém pedir"]],
+ ["Fim do 1º contrato: avaliação",["Pedi feedback antes da avaliação","Perguntei o que falta para o próximo degrau","Deixei registrado o interesse na próxima posição"]],
+ ["2º contrato em diante",["Mostrei nos primeiros dias que já sei o trabalho","Assumi o treinamento de quem está chegando","Apliquei para a próxima posição assim que a regra permitiu","Pedi a conversa de promoção com resultados na mão"]]
+];
+const K="dcpm-plano-carreira-v1";
+let D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const salva=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){};atualiza()};
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let modo="ent";
+
+document.getElementById("deps").innerHTML=Object.entries(DEP).map(([k,v])=>`<button data-d="${k}">${v.n}<small>${v.s}</small></button>`).join("");
+document.querySelectorAll("#deps button").forEach(b=>b.onclick=()=>{if(D.dep!==b.dataset.d){D.dep=b.dataset.d;D.ent=null;D.meta=null}salva();escada()});
+document.querySelectorAll(".modo button").forEach(b=>b.onclick=()=>{modo=b.dataset.m;document.querySelectorAll(".modo button").forEach(x=>x.classList.toggle("on",x===b))});
+function escada(){document.querySelectorAll("#deps button").forEach(b=>b.classList.toggle("on",b.dataset.d===D.dep));const v=DEP[D.dep];document.getElementById("escadaBox").style.display=v?"block":"none";if(!v)return;
+ document.getElementById("depNome").textContent=v.n;document.getElementById("depEntrada").textContent=v.ent;
+ document.getElementById("escada").innerHTML=v.d.map((x,i)=>`<div class="degrau${D.ent===i?" ent":""}${D.meta===i?" meta":""}" data-i="${i}"><span class="num">${i+1}</span><div><b>${x[0]}</b><span>${x[1]}</span></div><span class="tg e">Minha entrada</span><span class="tg m">Minha meta</span></div>`).join("");
+ document.querySelectorAll(".degrau").forEach(d=>d.onclick=()=>{const i=+d.dataset.i;D[modo]=D[modo]===i?null:i;if(modo==="ent"&&D.meta!=null&&D.meta<i)D.meta=null;salva();escada()})}
+
+let h="";FASES.forEach((f,i)=>{h+=`<div class="cx"><h2><span class="n">${i+1}</span>${f[0]}</h2>`;f[1].forEach((t,j)=>h+=`<label class="it"><input type="checkbox" data-k="f${i}_${j}"><span>${t}</span></label>`);h+="</div>"});
+document.getElementById("fases").innerHTML=h;
+document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox"){el.checked=!!D[k];el.onchange=()=>{D[k]=el.checked;salva()}}else{el.value=D[k]||"";el.oninput=el.onchange=()=>{D[k]=el.value;salva()}}});
+
+const deg=i=>{const v=DEP[D.dep];return v&&i!=null&&v.d[i]?v.d[i]:null};
+function dados(){const v=DEP[D.dep],e=deg(D.ent),p=D.ent!=null?deg(D.ent+1):null,p2=D.ent!=null?deg(D.ent+2):null,m=deg(D.meta);
+ return [["A vaga que eu quero",m?m[0]:""],["Companhia ou companhias",D.cias],["Departamento",v?v.n:""],["Minha posição de entrada",e?e[0]:""],["Degrau 2",(p?p[0]:"")+(D.exige2?` (exige: ${D.exige2})`:"")],["Degrau 3",(p2?p2[0]:"")+(D.exige3?` (exige: ${D.exige3})`:"")],["Onde eu quero estar em 2 anos",D.doisanos],["O que eu já fiz",D.prova]]}
+function atualiza(){const p=document.getElementById("prox"),e=deg(D.ent),n=D.ent!=null?deg(D.ent+1):null;
+ p.innerHTML=e?(n?`Você entra como <b>${esc(e[0])}</b>. O próximo degrau é <b>${esc(n[0])}</b> (${esc(n[1])}).`:`Você entra como <b>${esc(e[0])}</b>. Confirme com a chefia qual é o próximo degrau.`):"Escolha o departamento e a sua entrada no passo 1.";
+ const campos=dados().filter(x=>(x[1]||"").trim()).length+["frase","dif","nao"].filter(k=>D[k]).length;
+ let tot=0,ok=0;FASES.forEach((f,i)=>f[1].forEach((_,j)=>{tot++;if(D[`f${i}_${j}`])ok++}));
+ const pct=Math.round(((campos/11)*0.6+(ok/tot)*0.4)*100);document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("prog").textContent=`${pct}% montado · ${campos} de 11 campos do plano · ${ok} de ${tot} ações marcadas`;folha()}
+function folha(){let t=`<h2>Meu Plano de Carreira <em>a bordo</em></h2><table>`;dados().forEach(([k,v])=>t+=`<tr><td>${k}</td><td>${(v||"").trim()?esc(v):'<span class="vazio">a preencher</span>'}</td></tr>`);t+="</table><h3>Meus compromissos</h3><table>";
+ [["Frase para a chefia no 1º mês",D.frase],["Diferencial para melhorar",D.dif],["O que eu não vou fazer",D.nao]].forEach(([k,v])=>t+=`<tr><td>${k}</td><td>${v?esc(v):'<span class="vazio">a preencher</span>'}</td></tr>`);
+ t+="</table><h3>Ações por fase</h3><table>";FASES.forEach((f,i)=>{const feitos=f[1].filter((_,j)=>D[`f${i}_${j}`]).length;t+=`<tr><td>${f[0]}</td><td>${feitos} de ${f[1].length} marcadas</td></tr>`});
+ document.getElementById("folha").innerHTML=t+"</table>"}
+function texto(){let t="MEU PLANO DE CARREIRA A BORDO\n\n";dados().forEach(([k,v])=>t+=`${k}: ${(v||"").trim()||"(a preencher)"}\n`);t+=`\nFrase para a chefia no 1º mês: ${D.frase||"(a preencher)"}\nDiferencial para melhorar: ${D.dif||"(a preencher)"}\nO que eu não vou fazer: ${D.nao||"(a preencher)"}\n\nAÇÕES POR FASE\n`;FASES.forEach((f,i)=>{t+=`\n${f[0]}\n`;f[1].forEach((x,j)=>t+=`[${D[`f${i}_${j}`]?"x":" "}] ${x}\n`)});return t}
+document.getElementById("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto()],{type:"text/plain;charset=utf-8"}));a.download="Meu Plano de Carreira a Bordo.txt";a.click()};
+document.querySelectorAll("#abas button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#abas button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));window.scrollTo(0,0)});
+document.getElementById("zerar").onclick=()=>{if(confirm("Apagar tudo o que você marcou e escreveu neste plano?")){D={};salva();location.reload()}};
+escada();atualiza();
+</script>
+</body>
+</html>

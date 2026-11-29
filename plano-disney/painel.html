@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Plano de Embarque: Disney</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#13233b;--azul2:#1d3557;--ouro:#e8ab00;--ouro2:#ffde59;--claro:#f4f6f9;--linha:#d8dee8;--texto:#1d2b40;--suave:#5b6b82;--verde:#1f8a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Raleway,Arial,sans-serif;color:var(--texto);background:var(--claro);line-height:1.5;font-size:16px}
+.topo{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:12px 16px 0}
+.topo .in{max-width:780px;margin:0 auto}
+.topo b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)}
+.barra{height:10px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ouro);transition:width .3s}
+.topo small{display:block;margin-top:6px;font-weight:600;font-size:13px;color:rgba(255,255,255,.85)}
+.abas{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;font:700 14px Raleway,sans-serif;color:rgba(255,255,255,.75);background:none;border:0;border-bottom:3px solid transparent;padding:9px 10px;cursor:pointer}
+.abas button.on{color:#fff;border-color:var(--ouro)}
+main{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+h1{font-size:28px;line-height:1.1;font-weight:900;color:var(--azul);margin:6px 0 8px}
+h1 em{color:var(--ouro);font-style:italic}
+.lead{color:var(--suave);margin-bottom:8px}
+.cx{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px;margin-top:16px}
+.cx h2{font-size:19px;font-weight:900;color:var(--azul);display:flex;gap:10px;align-items:center}
+.cx h2 .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ouro);color:var(--azul);display:flex;align-items:center;justify-content:center;font-size:15px}
+.sub{font-size:14px;color:var(--suave);margin:4px 0 8px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid var(--linha);cursor:pointer}
+.it:first-of-type{border-top:0}
+.it input{flex:0 0 22px;width:22px;height:22px;margin-top:2px;accent-color:var(--verde)}
+.it span{flex:1}
+.it input:checked+span{color:var(--suave);text-decoration:line-through}
+label.c{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul2);margin:12px 0 4px}
+label.c small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--suave);font-size:13px}
+textarea{width:100%;font:16px/1.45 Raleway,sans-serif;color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;min-height:76px;resize:vertical;background:#fbfcfd}
+textarea:focus{outline:2px solid var(--ouro);background:#fff}
+.dica{background:#fff7de;border-left:4px solid var(--ouro);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.ruim{background:#fdecea;border-left:4px solid #c0392b;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.btn{display:inline-block;font:800 15px Raleway,sans-serif;background:var(--ouro);color:var(--azul);border:0;border-radius:99px;padding:11px 18px;cursor:pointer;margin:8px 6px 0 0;text-decoration:none}
+.btn.az{background:var(--azul2);color:#fff}
+.btn.cl{background:#fff;color:var(--azul2);border:2px solid var(--azul2)}
+.pronta{white-space:pre-wrap;background:var(--claro);border:1px dashed var(--azul2);border-radius:10px;padding:12px;margin-top:10px;font-size:15px;display:none}
+.pronta.on{display:block}
+.ok{display:inline-block;font-size:12px;font-weight:800;color:var(--verde);background:#ddf3e4;border-radius:99px;padding:2px 9px;margin-left:auto}
+.treino{background:var(--azul);color:#fff;border-radius:16px;padding:22px;margin-top:16px;text-align:center}
+.treino .q{font-size:24px;font-weight:900;line-height:1.2;margin:10px 0}
+.treino .en{color:var(--ouro2);font-style:italic;font-weight:700;font-size:17px}
+.relogio{font-size:46px;font-weight:900;color:var(--ouro);margin:10px 0;font-variant-numeric:tabular-nums}
+.treino .btn.cl{background:transparent;color:#fff;border-color:#fff}
+.treino .pronta{color:var(--texto);text-align:left;background:#fff}
+.rod{margin-top:26px;font-size:13px;color:var(--suave);text-align:center}
+.rod button{font:inherit;color:var(--suave);background:none;border:0;text-decoration:underline;cursor:pointer}
+@media print{.topo,.btn,.rod,.abas{display:none!important}section{display:block!important}body{background:#fff}.cx{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="in"><b>Plano de Embarque: Disney</b><div class="barra"><i id="bar"></i></div><small id="prog">Carregando…</small>
+<nav class="abas" id="abas">
+<button data-t="passos" class="on">Passo a passo</button><button data-t="historias">5 histórias</button><button data-t="respostas">5 respostas</button><button data-t="treino">Treino</button><button data-t="salvar">Salvar</button>
+</nav></div></div>
+<main>
+
+<section id="passos" class="on">
+<h1>O seu caminho até a <em>Disney</em></h1>
+<p class="lead">Marque cada item quando terminar. O seu progresso e tudo o que você escrever aqui ficam salvos neste aparelho.</p>
+<div id="checklist"></div>
+</section>
+
+<section id="historias">
+<h1>As suas <em>5 histórias</em></h1>
+<p class="lead">Uma situação real para cada chave da Disney, do trabalho ou de fora dele. Três ou quatro linhas bastam. Essas histórias viram as suas respostas na entrevista.</p>
+<div id="chaves"></div>
+</section>
+
+<section id="respostas">
+<h1>As suas <em>5 respostas</em></h1>
+<p class="lead">Monte cada resposta com o método STAR: Situação, Tarefa, Ação e Resultado. Escreva em português primeiro e depois a versão em inglês, com frases curtas.</p>
+<div class="dica"><b>Frases que ajudam:</b> When I was working at… · My responsibility was to… · So I decided to… First, I… Then I… · In the end… I learned that…</div>
+<div id="perguntas"></div>
+</section>
+
+<section id="treino">
+<h1>Treino de <em>entrevista</em></h1>
+<p class="lead">Sorteie uma pergunta, responda em voz alta, em inglês, sem ler. A meta é contar a história em até 2 minutos. Depois compare com o que você escreveu.</p>
+<div class="treino">
+<div class="en" id="tEn">Clique em sortear</div>
+<div class="q" id="tPt">Pronto para treinar?</div>
+<div class="relogio" id="tRel">2:00</div>
+<button class="btn" id="tSort">Sortear pergunta</button><button class="btn cl" id="tGo">Começar o tempo</button><button class="btn cl" id="tVer">Ver a minha resposta</button>
+<div class="pronta" id="tResp"></div>
+</div>
+<div class="cx"><h2>Se der branco</h2>
+<p class="sub">Respire, use uma destas frases e volte para uma das suas histórias.</p>
+<p>"Could you repeat the question, please?"</p><p>"That's a good question. Let me think for a second."</p></div>
+</section>
+
+<section id="salvar">
+<h1>Guarde o seu <em>trabalho</em></h1>
+<p class="lead">Tudo fica salvo neste aparelho e neste navegador. Para ter uma cópia em outro lugar, baixe o arquivo ou imprima.</p>
+<div class="cx"><h2>Baixar ou imprimir</h2>
+<button class="btn" id="baixar">Baixar tudo (.txt)</button><button class="btn az" onclick="window.print()">Imprimir</button><button class="btn cl" id="copiarTudo">Copiar tudo</button>
+<div class="pronta" id="previa"></div></div>
+<div class="dica">As suas respostas não são enviadas para ninguém. Se você limpar os dados do navegador, elas somem, por isso guarde uma cópia.</div>
+</section>
+
+<p class="rod">Este painel prepara você para o processo seletivo. Ele não garante vaga: quem contrata é a companhia. A De Casa Pro Mundo não tem ligação com a Disney.<br><button id="zerar">Apagar tudo e começar de novo</button></p>
+</main>
+
+<script>
+const ETAPAS=[
+ ["Entender como a Disney pensa",["Li as 5 chaves e sei a ordem de prioridade","Escrevi as minhas 5 histórias, uma por chave","Assisti vídeos de passageiros em cruzeiros da Disney","Anotei 2 ou 3 detalhes dos navios para comentar"]],
+ ["Currículo",["Montei o currículo em inglês, em uma página","Reescrevi as descrições das minhas 3 experiências mostrando cuidado com gente","Usei o vocabulário de bordo: customer service, hospitality, guest, teamwork","Foto adequada: fundo neutro, rosto aparente, sorrindo","Revisei a ortografia e pedi para outra pessoa ler","Salvei em PDF, abaixo de 5 MB, com o meu nome no arquivo"]],
+ ["Candidatura",["Apliquei na ISMBR, na parte de vagas","Preenchi o formulário inteiro, com o departamento que eu quero","Pedi indicação a alguém que já trabalha na Disney","Deixei o LinkedIn em inglês, com a mesma direção do currículo","Mandei mensagem para 3 pessoas de navio"]],
+ ["Entrevista",["Escrevi as 5 respostas no método STAR","Passei as respostas para o inglês com frases curtas","Gravei cada resposta no celular, sem ler","Treinei até contar cada história em até 2 minutos","Tenho pronta uma história em que eu errei e o que aprendi","Sei dizer por que a Disney sem citar dinheiro como motivo principal"]],
+ ["Enquanto espero",["Mudei o idioma do celular para inglês","Treino inglês todos os dias, narrando a minha rotina","Passaporte e documentos em dia"]]
+];
+const CHAVES=[["Segurança","Quando você evitou um acidente, um erro ou um problema antes de acontecer?"],["Cortesia","Quando você fez alguém se sentir importante com algo simples?"],["Inclusão","Quando você atendeu ou trabalhou com alguém muito diferente de você e deu certo?"],["Espetáculo","Quando você reparou num detalhe que ninguém viu e fez diferença para alguém?"],["Eficiência","Quando você resolveu algo sem precisar de cobrança, do jeito que a chefia esperava?"]];
+const PERG=[
+ ["Fale sobre você","Tell me about yourself.","Recitar o currículo.","Conte uma história que mostre por que você chegou até aqui."],
+ ["Por que a Disney?","Why Disney?","\"Quero ganhar em dólar\" ou \"ouvi falar que é boa\".","Ligue os seus valores aos valores da Disney."],
+ ["Conte uma situação difícil com um cliente","Tell me about a difficult situation with a guest.","Culpar o cliente ou se colocar como vítima.","Mostre como você transformou o problema em oportunidade."],
+ ["Qual é o seu maior desafio?","What is your biggest challenge?","Resposta decorada ou sem preparo.","Mostre que você se conhece e o que já faz para melhorar."],
+ ["Onde você se vê em um ano?","Where do you see yourself in one year?","Passar ganância ou falta de ambição.","Ambição com foco em servir e ensinar."]
+];
+const STAR=[["s","Situação","Onde você estava e o que estava acontecendo?"],["t","Tarefa","O que cabia a você resolver?"],["a","Ação","O que você fez, passo a passo?"],["r","Resultado","Como terminou e o que você aprendeu?"],["en","Em inglês","A resposta inteira, em frases curtas"]];
+const K="dcpm-plano-disney-v1";
+let D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const salva=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){};progresso()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let h="";ETAPAS.forEach((e,i)=>{h+=`<div class="cx"><h2><span class="n">${i+1}</span>${e[0]}<span class="ok" id="ok${i}"></span></h2>`;e[1].forEach((t,j)=>{const id=`c${i}_${j}`;h+=`<label class="it"><input type="checkbox" data-k="${id}"><span>${t}</span></label>`});h+="</div>"});
+document.getElementById("checklist").innerHTML=h;
+h="";CHAVES.forEach((c,i)=>{h+=`<div class="cx"><h2><span class="n">${i+1}</span>${c[0]}</h2><p class="sub">${c[1]}</p><textarea data-k="h${i}" placeholder="A minha história…"></textarea></div>`});
+document.getElementById("chaves").innerHTML=h;
+h="";PERG.forEach((p,i)=>{h+=`<div class="cx"><h2><span class="n">${i+1}</span>"${p[0]}"</h2><p class="sub"><i>${p[1]}</i></p><div class="ruim"><b>Armadilha:</b> ${p[2]}</div><div class="dica"><b>Resposta certa:</b> ${p[3]}</div>`;
+ STAR.forEach(s=>{h+=`<label class="c">${s[1]} <small>${s[2]}</small></label><textarea data-k="p${i}${s[0]}"></textarea>`});
+ h+=`<button class="btn az" data-junta="${i}">Juntar a resposta</button><button class="btn cl" data-copia="${i}">Copiar</button><div class="pronta" id="pr${i}"></div></div>`});
+document.getElementById("perguntas").innerHTML=h;
+
+document.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;
+ if(el.type==="checkbox"){el.checked=!!D[k];el.onchange=()=>{D[k]=el.checked;salva()}}
+ else{el.value=D[k]||"";el.oninput=()=>{D[k]=el.value;salva()}}});
+
+function resposta(i){const v=x=>(D[`p${i}${x}`]||"").trim();const pt=["s","t","a","r"].map(v).filter(Boolean).join(" ");let t="";if(pt)t+=pt;if(v("en"))t+=(t?"\n\nEm inglês:\n":"")+v("en");return t}
+document.querySelectorAll("[data-junta]").forEach(b=>b.onclick=()=>{const i=b.dataset.junta,el=document.getElementById("pr"+i);el.textContent=resposta(i)||"Preencha os campos acima primeiro.";el.classList.add("on")});
+document.querySelectorAll("[data-copia]").forEach(b=>b.onclick=()=>copia(resposta(b.dataset.copia),b));
+function copia(t,b){if(!t)return;navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent="Copiado";setTimeout(()=>b.textContent=o,1500)}).catch(()=>{})}
+
+function progresso(){let tot=0,ok=0;ETAPAS.forEach((e,i)=>{let f=0;e[1].forEach((_,j)=>{tot++;if(D[`c${i}_${j}`]){ok++;f++}});const o=document.getElementById("ok"+i);if(o)o.textContent=f===e[1].length?"Feito":`${f}/${e[1].length}`});
+ const hs=CHAVES.filter((_,i)=>(D["h"+i]||"").trim().length>20).length,rs=PERG.filter((_,i)=>resposta(i).length>60).length;
+ tot+=10;ok+=hs+rs;document.getElementById("bar").style.width=Math.round(ok/tot*100)+"%";
+ document.getElementById("prog").textContent=`${Math.round(ok/tot*100)}% feito · ${hs} de 5 histórias · ${rs} de 5 respostas`}
+
+document.querySelectorAll("#abas button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#abas button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));if(b.dataset.t==="salvar")document.getElementById("previa").textContent=tudo(),document.getElementById("previa").classList.add("on");window.scrollTo(0,0)});
+
+let atual=-1,tm=null,rest=120;const rel=document.getElementById("tRel");
+const mostra=()=>rel.textContent=`${Math.floor(rest/60)}:${String(rest%60).padStart(2,"0")}`;
+document.getElementById("tSort").onclick=()=>{let n;do{n=Math.floor(Math.random()*PERG.length)}while(n===atual&&PERG.length>1);atual=n;document.getElementById("tEn").textContent=PERG[n][1];document.getElementById("tPt").textContent=PERG[n][0];clearInterval(tm);rest=120;mostra();document.getElementById("tResp").classList.remove("on")};
+document.getElementById("tGo").onclick=()=>{if(atual<0)document.getElementById("tSort").click();clearInterval(tm);rest=120;mostra();tm=setInterval(()=>{rest--;mostra();if(rest<=0){clearInterval(tm);rel.textContent="Tempo!"}},1000)};
+document.getElementById("tVer").onclick=()=>{if(atual<0)return;const el=document.getElementById("tResp");el.textContent=resposta(atual)||"Você ainda não escreveu esta resposta. Vá na aba 5 respostas.";el.classList.add("on")};
+
+function tudo(){let t="PLANO DE EMBARQUE: DISNEY\n\nAS 5 HISTÓRIAS\n";CHAVES.forEach((c,i)=>t+=`\n${c[0]}:\n${(D["h"+i]||"").trim()||"(em branco)"}\n`);t+="\n\nAS 5 RESPOSTAS\n";PERG.forEach((p,i)=>t+=`\n${i+1}. ${p[0]} (${p[1]})\n${resposta(i)||"(em branco)"}\n`);return t}
+document.getElementById("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([tudo()],{type:"text/plain;charset=utf-8"}));a.download="Plano de Embarque Disney - minhas respostas.txt";a.click()};
+document.getElementById("copiarTudo").onclick=e=>copia(tudo(),e.target);
+document.getElementById("zerar").onclick=()=>{if(confirm("Apagar tudo o que você marcou e escreveu neste painel?")){D={};salva();location.reload()}};
+progresso();
+</script>
+</body>
+</html>
