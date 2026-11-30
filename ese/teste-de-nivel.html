@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#13233b">
+<title>Teste de nível de inglês · Essential Ship English</title><link rel="icon" href="../icone.png"><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="ese.css">
+<style>.lv{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card);margin:12px 0}.lv h3{font-size:1.3rem;color:var(--gold2)}.prog{height:6px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:.3s}.cnt{font-size:.85rem;color:var(--mut)}</style></head><body><div class="wrap">
+<div class="top"><div><div class="eb">Essential Ship English</div><h1>Teste de nível de inglês</h1></div></div>
+<p class="lead">20 perguntas rápidas, do mais fácil ao mais difícil. Não vale consultar nada: o objetivo é saber por onde você deve começar. Leva uns 5 minutos.</p>
+<div id="app"></div>
+<p class="foot">Este teste é uma orientação de estudo. Para um resultado oficial e gratuito, faça também o <a href="https://www.efset.org" target="_blank" rel="noopener">EF SET</a>.</p></div>
+<script>
+(function(){
+var Q=[
+["She ___ a waitress.",["is","are","am","be"],0],
+["What ___ your name?",["is","are","am","do"],0],
+["I ___ from Brazil.",["am","is","are","be"],0],
+["Which day comes after Sunday?",["Monday","Friday","Tuesday","Saturday"],0],
+["This is ___ cabin. (a cabine é minha)",["my","me","I","mine"],0],
+["He ___ at seven every morning.",["works","work","working","is work"],0],
+["___ you work yesterday?",["Did","Do","Does","Are"],0],
+["There ___ three restaurants on this ship.",["are","is","be","has"],0],
+["I am ___ for the guests right now.",["waiting","wait","waits","waited"],0],
+["The restaurant is on the ___ floor. (andar 2)",["second","two","twice","secondary"],0],
+["If the ship ___ late, the guests will be unhappy.",["arrives","will arrive","arrived","arriving"],0],
+["I have worked here ___ two years.",["for","since","during","from"],0],
+["She asked me ___ the spa was open.",["if","that","what","do"],0],
+["Could you tell me where ___?",["the elevator is","is the elevator","the elevator are","does the elevator"],0],
+["I ___ in this company since 2024.",["have worked","work","am working","worked"],0],
+["By the time we arrived, the show ___.",["had started","has started","starts","was start"],0],
+["I wish I ___ more time to study.",["had","have","will have","would have"],0],
+["The cabins ___ by housekeeping every day.",["are cleaned","clean","are cleaning","cleaned"],0],
+["He suggested ___ the table by the window.",["taking","to take","take","took"],0],
+["Not only ___ late, but he also forgot the keys.",["was he","he was","is he","he is"],0]
+];
+var LV=[["A1","Iniciante","Comece pelo módulo Do Básico ao Intermediário, na aula Alphabet. Faça uma aula por dia e use os flashcards todo dia.","Faça os 10 primeiros minutos de flashcards todos os dias."],
+["A2","Básico","Comece pelas aulas de Simple Present e To Be Verb, depois siga para Comunicação Básica a Bordo. Reforce com os quizzes.","Alterne uma aula nova e uma revisão de flashcards."],
+["B1","Intermediário","Você já se vira. Vá direto ao Inglês Marítimo (atendimento, direções e expressões) e comece o Real Life English para treinar o ouvido.","Treine o ouvido com os sotaques todos os dias."],
+["B2","Avançado","Seu inglês está pronto para a entrevista. Foque em Atendimento ao Cliente, Real Life English e em treinar respostas faladas em voz alta.","Simule a entrevista em voz alta e grave seu áudio."]];
+var ix=Q.map(function(_,i){return i}),order=[],cur=0,score=[0,0,0,0],app=document.getElementById('app');
+// embaralha só as opções, mantém a ordem de dificuldade
+Q=Q.map(function(q){var o=q[1].map(function(t,i){return [t,i===q[2]]});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return {q:q[0],o:o}});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(){
+  if(cur>=Q.length)return result();
+  var q=Q[cur];
+  app.innerHTML='<div class="cnt">Pergunta '+(cur+1)+' de '+Q.length+'</div><div class="prog"><i style="width:'+(cur/Q.length*100)+'%"></i></div><div class="q"><h3>'+esc(q.q)+'</h3>'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o[0])+'</button>'}).join('')+'<button class="opt" data-i="-1" style="opacity:.7">Não sei</button></div>';
+  Array.prototype.forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){var i=+b.dataset.i;if(i>=0&&q.o[i][1])score[Math.floor(cur/5)]++;cur++;show();window.scrollTo(0,0)}});
+}
+function result(){
+  var tot=score.reduce(function(a,b){return a+b},0),lvl=0;
+  // nível = maior faixa em que o aluno acertou 3 de 5, contando faixas anteriores
+  for(var i=0;i<4;i++){if(score[i]>=3)lvl=i;else break}
+  var L=LV[lvl];
+  try{localStorage.setItem('ese-nivel',JSON.stringify({l:L[0],s:tot,t:Date.now()}))}catch(e){}
+  app.innerHTML='<div class="score"><div class="n">'+tot+'/20</div><p class="lead">Seu nível estimado</p></div><div class="lv"><span class="pill">'+L[0]+'</span><h3>'+L[1]+'</h3><p style="margin-top:8px">'+L[2]+'</p><p class="pt" style="margin-top:10px"><b>Rotina sugerida:</b> '+L[3]+'</p></div><div class="lv"><b>Resultado por faixa</b><p class="pt" style="margin-top:6px">A1: '+score[0]+'/5 · A2: '+score[1]+'/5 · B1: '+score[2]+'/5 · B2: '+score[3]+'/5</p></div><div class="next"><a class="btn" href="flashcards.html">Estudar flashcards</a><a class="btn ghost" href="index.html">Central de prática</a><button class="btn ghost" id="again">Refazer o teste</button></div>';
+  document.getElementById('again').onclick=function(){cur=0;score=[0,0,0,0];show()};
+}
+app.innerHTML='<div class="lv"><h3>Pronto para começar?</h3><p class="pt" style="margin-top:6px">Responda sem pesquisar. Se não souber, toque em "Não sei": isso ajuda a achar seu ponto de partida.</p></div><button class="btn" id="go">Começar o teste</button>';
+document.getElementById('go').onclick=show;
+})();
+</script></body></html>
