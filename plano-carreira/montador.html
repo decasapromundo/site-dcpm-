@@ -105,7 +105,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--ouro);background:#
 <p><b>Mudar de companhia.</b> Nova entrevista e novo exame médico. Visto e STCW válidos costumam ser reaproveitados.</p></div>
 <div class="cx"><h2><span class="n">3</span>Descubra a escada da sua companhia</h2>
 <label class="it"><input type="checkbox" data-k="d1"><span>Vou perguntar no fim da entrevista: <i>"What does the career path look like for this position?"</i></span></label>
-<label class="it"><input type="checkbox" data-k="d2"><span>No primeiro mês, vou perguntar à chefia quais são os próximos dois degraus e o que cada um exige.</span></label>
+<label class="it"><input type="checkbox" data-k="d2"><span>No primeiro mês, vou perguntar ao supervisor quais são os próximos dois degraus e o que cada um exige.</span></label>
 <label class="it"><input type="checkbox" data-k="d3"><span>Vou conversar com quem ocupa hoje a posição que eu quero.</span></label></div>
 </section>
 
@@ -114,7 +114,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--ouro);background:#
 <p class="lead">Marque o que você já faz. Antes de embarcar, leia como compromisso. A bordo, volte aqui no fim de cada fase.</p>
 <div id="fases"></div>
 <div class="cx"><h2>Os seus 3 compromissos</h2>
-<label class="c">A frase que eu vou dizer à minha chefia no primeiro mês</label><input type="text" data-k="frase" placeholder="Ex.: I would like to grow in this department. What should I improve?">
+<label class="c">A frase que eu vou dizer ao meu supervisor no primeiro mês</label><input type="text" data-k="frase" placeholder="Ex.: I would like to grow in this department. What should I improve?">
 <label class="c">O diferencial em que eu mais preciso melhorar</label><select data-k="dif" style="width:100%;font:16px Raleway,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--linha)"><option value="">Escolha</option><option>Pensar como gestor</option><option>Treinar quem chega, sem ninguém pedir</option><option>Lembrar de detalhes</option><option>Cuidar da relação com a liderança</option><option>Ser consistente todos os dias</option></select>
 <label class="c">O que eu não vou fazer de jeito nenhum</label><select data-k="nao" style="width:100%;font:16px Raleway,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--linha)"><option value="">Escolha</option><option>Reclamar do trabalho</option><option>Fazer só o mínimo</option><option>Ficar sem falar com a liderança</option><option>Tratar quem chega como concorrente</option><option>Desistir nos primeiros 3 meses</option></select></div>
 </section>
@@ -124,7 +124,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--ouro);background:#
 <p class="lead">Ele se monta sozinho com o que você preencheu. Imprima ou baixe e leve para a sua próxima call da consultoria.</p>
 <button class="btn" onclick="window.print()">Imprimir ou salvar em PDF</button><button class="btn az" id="baixar">Baixar (.txt)</button></div>
 <div class="plano" id="folha"></div>
-<div class="dica naoimp">Releia o seu plano no dia do embarque e no fim de cada contrato. Quem sabe aonde quer chegar e avisa a chefia cresce mais rápido.</div>
+<div class="dica naoimp">Releia o seu plano no dia do embarque e no fim de cada contrato. Quem sabe aonde quer chegar e avisa o supervisor cresce mais rápido.</div>
 </section>
 
 <p class="rod">Tudo fica salvo só neste aparelho. Promoção depende do seu desempenho, da sua avaliação e de vaga aberta: nenhum plano garante cargo.<br><button id="zerar">Apagar tudo e começar de novo</button></p>
@@ -132,17 +132,17 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--ouro);background:#
 
 <script>
 const DEP={
- restaurante:{n:"Restaurante",s:"Garçom, buffet, bar do restaurante",ent:"Quase todo mundo começa no refeitório da tripulação ou no buffet. Não existe atalho para waiter: é preciso passar por assistant waiter.",d:[["Refeitório da tripulação (crew mess)","Porta de entrada mais comum"],["Buffet attendant","cerca de US$ 1.000"],["Assistant waiter","US$ 1.500 a 2.500"],["Waiter","US$ 2.100 a 2.700, mais gorjetas"],["Maître","US$ 5.000 ou mais"]]},
- bar:{n:"Bar",s:"Bar server, bartender",ent:"A entrada costuma ser como bar server ou assistant bartender.",d:[["Bar server júnior","cerca de US$ 1.250, mais gorjetas"],["Assistant bartender","cerca de US$ 1.850"],["Bartender","US$ 2.500 ou mais"]]},
- recepcao:{n:"Recepção",s:"Guest services",ent:"A entrada costuma ser como trainee ou júnior da recepção. Exige inglês bom.",d:[["Trainee ou júnior da recepção","US$ 1.500 a 1.700"],["Guest services ou guest relations officer","US$ 1.900 a 2.300"],["Guest relations manager","cerca de US$ 4.200"]]},
- cozinha:{n:"Cozinha",s:"Galley",ent:"A entrada costuma ser como utility ou nos primeiros níveis de cozinheiro.",d:[["Utility","Porta de entrada comum"],["4th cook","cerca de US$ 1.050"],["3rd cook","cerca de US$ 1.280"],["Próximos níveis","Confirme a escada com a chefia da sua companhia"]]},
- housekeeping:{n:"Housekeeping",s:"Limpeza e cabines",ent:"A entrada costuma ser como cleaner.",d:[["Cleaner","Porta de entrada comum"],["Camareiro de cabine (stateroom attendant ou steward)","US$ 1.700 a 2.450, mais gorjetas, varia por companhia"],["Próximos níveis","Confirme a escada com a chefia da sua companhia"]]},
- lojas:{n:"Lojas",s:"Shop",ent:"A entrada costuma ser como shop attendant.",d:[["Shop attendant","US$ 900 a 1.200, mais gorjetas"],["Próximos níveis","Confirme a escada com a chefia da sua companhia"]]}
+ restaurante:{n:"Restaurante",s:"Garçom, buffet, bar do restaurante",ent:"Quase todo mundo começa no refeitório da tripulação ou no buffet. Não existe atalho para waiter: é preciso passar por assistant waiter.",d:[["Refeitório da tripulação (crew mess)","US$ 600 a 800"],["Buffet attendant","cerca de US$ 1.000"],["Assistant waiter","US$ 1.500 a 2.500"],["Waiter","US$ 2.100 a 2.700, mais gorjetas"],["Maître","US$ 5.000 ou mais"]]},
+ bar:{n:"Bar",s:"Bar boy, bar server, bartender",ent:"A entrada costuma ser como bar boy (reabastece os bares e apoia o bar server e o bartender) ou bar server.",d:[["Bar boy","cerca de US$ 800, mais possíveis gorjetas"],["Bar server júnior","cerca de US$ 1.250, mais gorjetas"],["Assistant bartender","cerca de US$ 1.850"],["Bartender","US$ 2.500 ou mais"]]},
+ recepcao:{n:"Recepção",s:"Guest services",ent:"A entrada costuma ser como recepcionista júnior. Exige inglês bom.",d:[["Recepcionista júnior","US$ 1.500 a 1.700"],["Guest services ou guest relations officer","US$ 1.900 a 2.300"],["Guest relations manager","cerca de US$ 4.200"]]},
+ cozinha:{n:"Galley (cozinha)",s:"Cozinha e lavagem",ent:"A galley não é só cozinha: a entrada costuma ser como galley utility (lava pratos e panelas e mantém a área limpa) ou nos primeiros níveis de cook.",d:[["Galley utility","US$ 700 a 800"],["4th cook","cerca de US$ 1.050"],["3rd cook","cerca de US$ 1.280"],["Próximos níveis","Confirme a escada com o supervisor na sua companhia"]]},
+ housekeeping:{n:"Housekeeping",s:"Limpeza e cabines",ent:"A entrada costuma ser como cleaner.",d:[["Cleaner","Porta de entrada comum"],["Camareiro de cabine (stateroom attendant ou steward)","US$ 1.700 a 2.450, mais gorjetas, varia por companhia"],["Próximos níveis","Confirme a escada com o supervisor na sua companhia"]]},
+ lojas:{n:"Lojas",s:"Shop",ent:"A entrada costuma ser como shop attendant.",d:[["Shop attendant","US$ 900 a 1.200, mais gorjetas"],["Próximos níveis","Confirme a escada com o supervisor na sua companhia"]]}
 };
 const FASES=[
- ["Antes de embarcar",["Sei a minha posição de entrada e o próximo degrau","Sei a frase que vou dizer à chefia no primeiro mês","Vou perguntar sobre o plano de carreira no fim da entrevista"]],
+ ["Antes de embarcar",["Sei a minha posição de entrada e o próximo degrau","Sei a frase que vou dizer ao supervisor no primeiro mês","Vou perguntar sobre o plano de carreira no fim da entrevista"]],
  ["1º contrato, meses 0 a 2: adaptação",["Aprendo o trabalho exatamente como me ensinam","Pontualidade total, todos os dias","Uniforme impecável","Não reclamo, nem com colegas"]],
- ["1º contrato, meses 2 a 6: diferenciação",["Faço além do que é pedido","Lembro o nome e a preferência dos hóspedes","Disse à chefia aonde quero chegar","Ajudo quem está chegando, sem ninguém pedir"]],
+ ["1º contrato, meses 2 a 6: diferenciação",["Faço além do que é pedido","Lembro o nome e a preferência dos hóspedes","Disse ao supervisor aonde quero chegar","Ajudo quem está chegando, sem ninguém pedir"]],
  ["Fim do 1º contrato: avaliação",["Pedi feedback antes da avaliação","Perguntei o que falta para o próximo degrau","Deixei registrado o interesse na próxima posição"]],
  ["2º contrato em diante",["Mostrei nos primeiros dias que já sei o trabalho","Assumi o treinamento de quem está chegando","Apliquei para a próxima posição assim que a regra permitiu","Pedi a conversa de promoção com resultados na mão"]]
 ];
@@ -168,16 +168,16 @@ const deg=i=>{const v=DEP[D.dep];return v&&i!=null&&v.d[i]?v.d[i]:null};
 function dados(){const v=DEP[D.dep],e=deg(D.ent),p=D.ent!=null?deg(D.ent+1):null,p2=D.ent!=null?deg(D.ent+2):null,m=deg(D.meta);
  return [["A vaga que eu quero",m?m[0]:""],["Companhia ou companhias",D.cias],["Departamento",v?v.n:""],["Minha posição de entrada",e?e[0]:""],["Degrau 2",(p?p[0]:"")+(D.exige2?` (exige: ${D.exige2})`:"")],["Degrau 3",(p2?p2[0]:"")+(D.exige3?` (exige: ${D.exige3})`:"")],["Onde eu quero estar em 2 anos",D.doisanos],["O que eu já fiz",D.prova]]}
 function atualiza(){const p=document.getElementById("prox"),e=deg(D.ent),n=D.ent!=null?deg(D.ent+1):null;
- p.innerHTML=e?(n?`Você entra como <b>${esc(e[0])}</b>. O próximo degrau é <b>${esc(n[0])}</b> (${esc(n[1])}).`:`Você entra como <b>${esc(e[0])}</b>. Confirme com a chefia qual é o próximo degrau.`):"Escolha o departamento e a sua entrada no passo 1.";
+ p.innerHTML=e?(n?`Você entra como <b>${esc(e[0])}</b>. O próximo degrau é <b>${esc(n[0])}</b> (${esc(n[1])}).`:`Você entra como <b>${esc(e[0])}</b>. Confirme com o supervisor qual é o próximo degrau.`):"Escolha o departamento e a sua entrada no passo 1.";
  const campos=dados().filter(x=>(x[1]||"").trim()).length+["frase","dif","nao"].filter(k=>D[k]).length;
  let tot=0,ok=0;FASES.forEach((f,i)=>f[1].forEach((_,j)=>{tot++;if(D[`f${i}_${j}`])ok++}));
  const pct=Math.round(((campos/11)*0.6+(ok/tot)*0.4)*100);document.getElementById("bar").style.width=pct+"%";
  document.getElementById("prog").textContent=`${pct}% montado · ${campos} de 11 campos do plano · ${ok} de ${tot} ações marcadas`;folha()}
 function folha(){let t=`<h2>Meu Plano de Carreira <em>a bordo</em></h2><table>`;dados().forEach(([k,v])=>t+=`<tr><td>${k}</td><td>${(v||"").trim()?esc(v):'<span class="vazio">a preencher</span>'}</td></tr>`);t+="</table><h3>Meus compromissos</h3><table>";
- [["Frase para a chefia no 1º mês",D.frase],["Diferencial para melhorar",D.dif],["O que eu não vou fazer",D.nao]].forEach(([k,v])=>t+=`<tr><td>${k}</td><td>${v?esc(v):'<span class="vazio">a preencher</span>'}</td></tr>`);
+ [["Frase para o supervisor no 1º mês",D.frase],["Diferencial para melhorar",D.dif],["O que eu não vou fazer",D.nao]].forEach(([k,v])=>t+=`<tr><td>${k}</td><td>${v?esc(v):'<span class="vazio">a preencher</span>'}</td></tr>`);
  t+="</table><h3>Ações por fase</h3><table>";FASES.forEach((f,i)=>{const feitos=f[1].filter((_,j)=>D[`f${i}_${j}`]).length;t+=`<tr><td>${f[0]}</td><td>${feitos} de ${f[1].length} marcadas</td></tr>`});
  document.getElementById("folha").innerHTML=t+"</table>"}
-function texto(){let t="MEU PLANO DE CARREIRA A BORDO\n\n";dados().forEach(([k,v])=>t+=`${k}: ${(v||"").trim()||"(a preencher)"}\n`);t+=`\nFrase para a chefia no 1º mês: ${D.frase||"(a preencher)"}\nDiferencial para melhorar: ${D.dif||"(a preencher)"}\nO que eu não vou fazer: ${D.nao||"(a preencher)"}\n\nAÇÕES POR FASE\n`;FASES.forEach((f,i)=>{t+=`\n${f[0]}\n`;f[1].forEach((x,j)=>t+=`[${D[`f${i}_${j}`]?"x":" "}] ${x}\n`)});return t}
+function texto(){let t="MEU PLANO DE CARREIRA A BORDO\n\n";dados().forEach(([k,v])=>t+=`${k}: ${(v||"").trim()||"(a preencher)"}\n`);t+=`\nFrase para o supervisor no 1º mês: ${D.frase||"(a preencher)"}\nDiferencial para melhorar: ${D.dif||"(a preencher)"}\nO que eu não vou fazer: ${D.nao||"(a preencher)"}\n\nAÇÕES POR FASE\n`;FASES.forEach((f,i)=>{t+=`\n${f[0]}\n`;f[1].forEach((x,j)=>t+=`[${D[`f${i}_${j}`]?"x":" "}] ${x}\n`)});return t}
 document.getElementById("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto()],{type:"text/plain;charset=utf-8"}));a.download="Meu Plano de Carreira a Bordo.txt";a.click()};
 document.querySelectorAll("#abas button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#abas button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));window.scrollTo(0,0)});
 document.getElementById("zerar").onclick=()=>{if(confirm("Apagar tudo o que você marcou e escreveu neste plano?")){D={};salva();location.reload()}};
