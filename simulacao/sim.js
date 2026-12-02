@@ -66,8 +66,8 @@ function ask(){
   +'<div class="acts" style="margin-top:14px"><button class="btn ghost sm" id="rep">Ouvir de novo</button></div></div>'
   +'<div class="hint" id="st">Ouça a pergunta...</div>';
   bindOpts();
-  $('#rep').onclick=function(){play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3')};
-  play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3',function(){answer()});
+  $('#rep').onclick=function(){play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3?v=2')};
+  play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3?v=2',function(){answer()});
 }
 /* ---------- tempo para responder ---------- */
 function answer(){
@@ -78,7 +78,7 @@ function answer(){
    +'<div class="timer"><div class="ring" id="ring"><div><span><b id="sec">'+left+'</b><small>segundos</small></span></div></div></div>'
    +(recOn?'<div class="rec">Gravando</div>':'')
    +'<div class="acts"><button class="btn" id="done">Terminei, ver resposta-modelo</button><button class="btn ghost sm" id="more">+15 s</button><button class="btn ghost sm" id="ps">Pausar</button></div></div>');
-  $('#rep').onclick=function(){play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3')};
+  $('#rep').onclick=function(){play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3?v=2')};
   if(recOn&&stream&&window.MediaRecorder){try{rec=new MediaRecorder(stream);rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};rec.start()}catch(e){rec=null}}
   function tick(){
     $('#sec').textContent=left;var r=$('#ring');r.style.setProperty('--p',Math.max(0,left/total));r.classList.toggle('low',left<=5);
@@ -117,7 +117,7 @@ function model(){
   app.innerHTML=h;bindOpts();
   var slow=false;
   $('#sl').onclick=function(){slow=!slow;this.classList.toggle('ghost',!slow);au.playbackRate=slow?.75:1;au.preservesPitch=true};
-  $('#pm').onclick=function(){au.onended=null;au.src=BASE+D.key+'-a-'+n2(idx+1)+'.mp3';au.playbackRate=slow?.75:1;au.play().catch(function(){})};
+  $('#pm').onclick=function(){au.onended=null;au.src=BASE+D.key+'-a-'+n2(idx+1)+'.mp3?v=2';au.playbackRate=slow?.75:1;au.play().catch(function(){})};
   $('#nx').onclick=function(){stopAll();idx++;if(idx<D.q.length)ask();else finish()};
   /* toca a resposta-modelo sozinha */
   setTimeout(function(){var b=$('#pm');if(b)b.click()},350);
@@ -130,9 +130,9 @@ function finish(){
   +'<p class="q-pt" style="text-align:center">'+esc(D.fim)+'</p>'
   +'<div class="acts" style="margin-top:14px"><button class="btn" id="fa">Ouvir o encerramento</button><button class="btn ghost" id="again">Refazer a simulação</button></div></div>';
   if(stats.recorded){app.insertAdjacentHTML('beforeend',recList(mine,'Suas respostas gravadas')+'<p class="hint">Elas ficam salvas neste aparelho: ao abrir a simulação de novo, você pode ouvir de novo. Se quiser guardar, toque em Baixar.</p>')}
-  $('#fa').onclick=function(){play(BASE+D.key+'-fim.mp3')};
+  $('#fa').onclick=function(){play(BASE+D.key+'-fim.mp3?v=2')};
   $('#again').onclick=start;
-  play(BASE+D.key+'-fim.mp3');
+  play(BASE+D.key+'-fim.mp3?v=2');
 }
 start();
 })();
