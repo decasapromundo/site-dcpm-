@@ -77,7 +77,7 @@ function answer(){
   c.insertAdjacentHTML('afterend','<div class="sc" id="ans"><div class="who"><div class="av c">Eu</div><div><b>Sua vez</b><span>Responda em voz alta, em inglês</span></div></div>'
    +'<div class="timer"><div class="ring" id="ring"><div><span><b id="sec">'+left+'</b><small>segundos</small></span></div></div></div>'
    +(recOn?'<div class="rec">Gravando</div>':'')
-   +'<div class="acts"><button class="btn" id="done">Terminei, ver resposta-modelo</button><button class="btn ghost sm" id="more">+15 s</button></div></div>');
+   +'<div class="acts"><button class="btn" id="done">Terminei, ver resposta-modelo</button><button class="btn ghost sm" id="more">+15 s</button><button class="btn ghost sm" id="ps">Pausar</button></div></div>');
   $('#rep').onclick=function(){play(BASE+D.key+'-q-'+n2(idx+1)+'.mp3')};
   if(recOn&&stream&&window.MediaRecorder){try{rec=new MediaRecorder(stream);rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};rec.start()}catch(e){rec=null}}
   function tick(){
@@ -86,8 +86,15 @@ function answer(){
     left--;
   }
   tick();timer=setInterval(tick,1000);
+  var paused=false;
+  $('#ps').onclick=function(){
+    paused=!paused;this.textContent=paused?'Continuar':'Pausar';
+    if(paused){clearInterval(timer);if(rec&&rec.state==='recording'){try{rec.pause()}catch(e){}}}
+    else{if(rec&&rec.state==='paused'){try{rec.resume()}catch(e){}}timer=setInterval(tick,1000)}
+    var r=$('.rec');if(r)r.style.opacity=paused?.4:1;
+  };
   $('#more').onclick=function(){left+=15;total=Math.max(total,left)};
-  $('#done').onclick=function(){clearInterval(timer);finishAnswer()};
+  $('#done').onclick=function(){clearInterval(timer);if(rec&&rec.state==='paused'){try{rec.resume()}catch(e){}}finishAnswer()};
 }
 function finishAnswer(){
   stats.answered++;
