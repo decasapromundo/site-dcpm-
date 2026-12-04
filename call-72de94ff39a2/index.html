@@ -98,7 +98,7 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 
 /* combinado */
 .combinado .l{width:1060px}
-.combinado ol{list-style:none;margin-top:46px;display:grid;gap:28px}
+.combinado ol{list-style:none;margin-top:40px;display:grid;gap:24px}
 .combinado li{display:flex;gap:34px;align-items:center;padding:34px 40px;background:#fff;border-radius:18px;box-shadow:var(--shadow);font-size:40px;font-weight:700;line-height:1.3}
 .combinado li .round{width:100px;height:100px;font-size:52px}
 .combinado .ph{position:absolute;right:120px;top:140px;width:560px;height:800px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
@@ -185,20 +185,37 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 #lightbox.on{display:grid}
 #lightbox img{max-height:94vh;max-width:90vw;border-radius:10px}
 
+/* posicao */
+.pos .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pos .chips .chip{font-size:25px;padding:12px 24px}
+.pos .layout{display:flex;gap:36px;margin-top:30px}
+.pos .box{flex:1;border-radius:20px;padding:40px 46px;background:#fff;box-shadow:var(--shadow)}
+.pos .box.brl{background:var(--navy);color:#fff}
+.pos .box .k{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;letter-spacing:.02em;opacity:.8}
+.pos .box .k .ic{font-size:36px;color:var(--gold)}
+.pos .rng{font-size:92px;font-weight:900;line-height:1.05;margin:20px 0 14px;letter-spacing:-.02em;white-space:nowrap}
+.pos .box .n{font-size:120px;font-weight:900;line-height:1.05;margin:14px 0 10px;color:var(--hi);letter-spacing:-.02em}
+.pos .avg{font-size:32px;font-weight:700}
+.pos .avg input{width:170px;border:0;border-bottom:4px solid var(--gold);background:transparent;font-weight:900;font-size:40px;color:var(--navy);outline:none}
+.pos .brl .avg{color:#dbe5f1;font-weight:600}
 /* conta */
-.conta .layout{display:flex;gap:70px;margin-top:44px}
-.conta .ctl{width:640px}
-.conta .ctl .big{font-weight:900;font-size:104px;color:var(--hi);line-height:1;margin:22px 0 10px}
-.conta input[type=range]{width:100%;accent-color:var(--gold);height:10px}
-.conta .scale{display:flex;justify-content:space-between;font-size:22px;color:#b9c6d8;margin-top:6px}
-.conta .res{flex:1}
-.conta .pct{font-weight:900;font-size:150px;line-height:.95;color:var(--hi);letter-spacing:-.03em}
-.conta .res p.l{font-size:40px;font-weight:700;margin-top:14px;max-width:900px;line-height:1.3}
-.conta .months{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:44px}
-.conta .months div{height:90px;border-radius:12px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.conta .months div i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .5s}
-.conta .months small{display:flex;justify-content:space-between;grid-column:1/-1;font-size:22px;color:#b9c6d8;margin-top:6px}
-.conta .fin{margin-top:36px;font-size:48px;font-weight:800}
+.conta .cmp{display:flex;gap:36px;margin-top:30px}
+.conta .col{flex:1;border-radius:20px;padding:30px 38px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.conta .col.bordo{border:3px solid var(--gold);background:rgba(255,222,89,.08)}
+.conta .col .k{font-size:27px;font-weight:700;color:#dbe5f1}
+.conta .col .n{font-size:96px;font-weight:900;line-height:1.05;margin:8px 0 14px;letter-spacing:-.02em}
+.conta .col.bordo .n{color:var(--hi)}
+.conta .bar{height:22px;border-radius:11px;background:rgba(255,255,255,.12);overflow:hidden}
+.conta .bar i{display:block;height:100%;border-radius:11px;background:#fff;transition:width .6s}
+.conta .bordo .bar i{background:var(--gold)}
+.conta .sub{margin-top:14px;font-size:24px;color:#b9c6d8;display:flex;align-items:center;gap:18px}
+.conta .sub input{flex:1;accent-color:var(--gold)}
+.conta .mult,.conta .inv{display:flex;align-items:center;gap:30px;margin-top:22px;border-radius:20px;padding:20px 38px}
+.conta .mult{background:var(--hi);color:var(--navy)}
+.conta .inv{background:#fff;color:var(--navy)}
+.conta .mult b,.conta .inv b{font-size:84px;font-weight:900;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.conta .mult span,.conta .inv span{font-size:32px;font-weight:700;line-height:1.3}
+.conta .foot{position:absolute;left:120px;bottom:34px;font-size:20px;color:#b9c6d8}
 
 /* planos */
 .planos h2{font-size:54px}
@@ -238,7 +255,15 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 .cond .it.price .por{font-size:130px;font-weight:900;line-height:1;letter-spacing:-.03em}
 .cond .it.price .por small{font-size:50px;margin-right:8px;letter-spacing:0}
 .cond .it.price .eco{font-size:28px;font-weight:800;text-align:right;line-height:1.3}
-.cond .it.price .eco b{display:block;font-size:44px}
+.cond .it.price .eco b{display:block;font-size:54px;line-height:1.1}
+.cond .vaga{margin-top:22px;font-size:26px;font-weight:800;color:var(--hi)}
+.cond .stack{padding:14px 38px}
+.cond .stack .ln{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:18px 0;font-size:32px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.18)}
+.cond .stack .ln>b{font-size:40px;font-weight:900;white-space:nowrap}
+.cond .stack .ln .ic{font-size:36px;color:var(--hi);margin-right:12px}
+.cond .stack .ln small{display:block;font-size:22px;font-weight:500;color:#b9c6d8;line-height:1.35;margin-top:6px;max-width:640px}
+.cond .stack .ln.tot{border:0;font-size:36px}
+.cond .stack .ln.tot>b{font-size:60px;color:var(--hi)}
 .cond .it.bonus{display:flex;gap:28px;align-items:flex-start}
 .cond .it.bonus .round{width:90px;height:90px;font-size:50px}
 .cond .it.bonus h3{font-size:36px;margin-bottom:8px}
@@ -351,14 +376,14 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 </section>
 
 <!-- 1 COMBINADO -->
-<section class="slide light combinado" data-title="O combinado">
+<section class="slide light combinado" data-title="O que você leva hoje">
   <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
   <div class="l">
-    <h2 style="font-size:78px">O combinado desta <mark>call</mark></h2>
+    <h2 style="font-size:72px">Você sai desta conversa com <mark>três respostas</mark>.</h2>
     <ol>
-      <li class="step" data-s="1"><span class="round"><svg class="ic"><use href="#i-map"/></svg></span><span>Eu te mostro onde você está hoje e para onde dá para ir.</span></li>
-      <li class="step" data-s="2"><span class="round"><svg class="ic"><use href="#i-route"/></svg></span><span>Você vê o caminho inteiro e o que sai pronto na sua mão em cada fase.</span></li>
-      <li class="step" data-s="3"><span class="round"><svg class="ic"><use href="#i-check"/></svg></span><span>A gente olha o investimento, eu tiro toda dúvida e você decide com tudo na mesa.</span></li>
+      <li class="step" data-s="1"><span class="round"><svg class="ic"><use href="#i-money"/></svg></span><span>Quanto dá para ganhar a bordo, na posição que você quer.</span></li>
+      <li class="step" data-s="2"><span class="round"><svg class="ic"><use href="#i-route"/></svg></span><span>O caminho até lá, passo a passo, montado para o seu caso.</span></li>
+      <li class="step" data-s="3"><span class="round"><svg class="ic"><use href="#i-ship"/></svg></span><span>O seu próximo passo, para sair daqui sabendo o que fazer amanhã.</span></li>
     </ol>
   </div>
   <div class="ph"><img src="assets/fotos/augusto-terno.jpg" alt=""><div class="cap">Augusto<small>10 anos a bordo, da cozinha à supervisão da recepção</small></div></div>
@@ -469,26 +494,47 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
   <p class="small muted step" data-s="2" style="margin-top:20px">Cada aluno chegou por um ponto diferente. Estes casos mostram o que aconteceu com eles, não uma promessa de resultado para você. Dados pessoais borrados.</p>
 </section>
 
-<!-- 9 A CONTA -->
-<section class="slide navy conta" data-title="A conta" data-steps="3">
-  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
-  <h2 style="font-size:76px">A conta que quase <em>ninguém</em> faz.</h2>
+<!-- 9 A POSICAO -->
+<section class="slide cream pos" data-title="A posição" data-steps="2">
+  <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
+  <h2 style="font-size:70px">A posição que você quer. <mark>Quanto paga?</mark></h2>
+  <div class="chips" id="posChips"></div>
   <div class="layout">
-    <div class="ctl">
-      <p style="font-size:30px;color:#dbe5f1">Ganho mensal hoje (mexe na barra):</p>
-      <div class="big" id="cInc">R$ 2.000</div>
-      <input id="cRange" type="range" min="1000" max="6000" step="100" value="2000" aria-label="Ganho mensal">
-      <div class="scale"><span>R$ 1.000</span><span>R$ 6.000</span></div>
-      <p style="margin-top:40px;font-size:30px;color:#dbe5f1">Em 12 meses, no ritmo de hoje:</p>
-      <div style="font-weight:900;font-size:68px;color:#fff;line-height:1.1" id="cYear">R$ 24.000</div>
+    <div class="box usd step" data-s="1">
+      <div class="k"><svg class="ic"><use href="#i-ship"/></svg><span id="posNome"></span></div>
+      <div class="rng" id="posRange"></div>
+      <div class="avg">Média por mês: US$ <input id="posAvg" type="text" inputmode="numeric" aria-label="Média em dólar"></div>
     </div>
-    <div class="res step" data-s="1">
-      <div class="pct" id="cPct">8%</div>
-      <p class="l">É o máximo que o acompanhamento mais completo pesa no que você ganha em um ano.</p>
-      <div class="months step" data-s="2" id="months"></div>
+    <div class="box brl step" data-s="2">
+      <div class="k"><svg class="ic"><use href="#i-money"/></svg>Em reais, com o dólar a R$ <span id="posDolar"></span></div>
+      <div class="n" id="posBrl"></div>
+      <div class="avg" id="posVs"></div>
     </div>
   </div>
-  <p class="fin step" data-s="3">Você vai trabalhar esses 12 meses de qualquer jeito. <mark>A pergunta é onde.</mark></p>
+  <p class="small muted" style="margin-top:22px;font-size:23px">Valores informados por tripulantes, como referência. Não é promessa: quem define o salário é a companhia, e ele muda com o navio, o contrato, as gorjetas e a comissão.</p>
+</section>
+
+<!-- 10 A CONTA -->
+<section class="slide navy conta" data-title="A conta" data-steps="4">
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:70px">A conta que quase <em>ninguém</em> faz.</h2>
+  <div class="cmp">
+    <div class="col step" data-s="1">
+      <div class="k">Hoje, trabalhando 12 meses</div>
+      <div class="n" id="cYear"></div>
+      <div class="bar"><i id="barHoje"></i></div>
+      <div class="sub"><span id="cInc"></span> por mês <input id="cRange" type="range" min="1000" max="6000" step="100" value="2000" aria-label="Ganho mensal"></div>
+    </div>
+    <div class="col bordo step" data-s="2">
+      <div class="k" id="cPosK"></div>
+      <div class="n" id="cBordo"></div>
+      <div class="bar"><i id="barBordo"></i></div>
+      <div class="sub" id="cBordoSub"></div>
+    </div>
+  </div>
+  <div class="mult step" data-s="3"><b id="cMult"></b><span id="cMultTxt"></span></div>
+  <div class="inv step" data-s="4"><b id="cPct"></b><span id="cPctTxt"></span></div>
+  <p class="foot step" data-s="2">Conta feita com a média de referência da posição. É informação, não promessa de salário.</p>
 </section>
 
 <!-- 10 PLANOS -->
@@ -503,7 +549,7 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 </section>
 
 <!-- 11 CONDICAO -->
-<section class="slide navy cond" data-title="Condição de hoje" data-steps="3" data-ribbon="1">
+<section class="slide navy cond" data-title="Condição de hoje" data-steps="2" data-ribbon="1">
   <img class="bgimg" src="assets/fotos/navio-pordosol-2.jpg" alt=""><div class="veil dark"></div>
   <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
   <h2 style="font-size:66px">O valor de hoje, <mark>para quem fecha na call</mark>.</h2>
@@ -513,19 +559,17 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
       <div class="clock" id="clock">00:00:00</div>
       <p>Depois disso, o valor volta para o de lista e o bônus sai da mesa.</p>
       <div class="pickrow" id="condPick"></div>
-      <div class="it ent step" style="margin-top:30px" data-s="3">
-        <span class="round"><svg class="ic"><use href="#i-check"/></svg></span>
-        <div>Você entra hoje. Sem turma e sem data de início.<small id="vagaTxt"></small></div>
-      </div>
+      <p class="vaga" id="vagaTxt"></p>
     </div>
     <div class="list">
-      <div class="it price step" data-s="1">
+      <div class="it stack step" data-s="1">
+        <div class="ln"><span>Tudo o que você leva no <b id="stPlano"></b></span><b id="stVal"></b></div>
+        <div class="ln"><span><svg class="ic"><use href="#i-gift"/></svg>Bônus de hoje: <span id="bNome"></span><small id="bDesc"></small></span><b id="stBonus"></b></div>
+        <div class="ln tot"><span>Valor de tudo isso</span><b id="stTot"></b></div>
+      </div>
+      <div class="it price step" data-s="2">
         <div><div class="de" id="cDe"></div><div class="por" id="cPor"></div></div>
         <div class="eco" id="cEco"></div>
-      </div>
-      <div class="it bonus step" data-s="2">
-        <span class="round"><svg class="ic"><use href="#i-gift"/></svg></span>
-        <div><h3 id="bNome"></h3><p id="bDesc"></p></div>
       </div>
     </div>
   </div>
@@ -538,22 +582,12 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
   <div class="cards">
     <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Garantia de 7 dias</h3><p>Se não for para você, eu devolvo o valor.</p></div>
     <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-file"/></svg></div><h3>Contrato digital</h3><p>Assinado antes de começar, com tudo que o seu plano inclui.</p></div>
-    <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-passport"/></svg></div><h3>Sem turma, sem data</h3><p>Você entra quando fechar. No Sprint, os 30 dias contam da compra.</p></div>
+    <div class="card step" data-s="1"><div class="round"><svg class="ic"><use href="#i-trend"/></svg></div><h3>Quer subir de plano?</h3><p>Se decidir subir depois, você paga só a diferença.</p></div>
   </div>
   <div class="not step" data-s="2">
     <figure class="pic"><img src="assets/fotos/augusto-certificado.jpg" alt=""><figcaption>Com a equipe, a bordo</figcaption></figure>
     <div><b>O que eu não faço:</b> não garanto vaga, não prometo salário e não prometo prazo de embarque. Quem contrata é a companhia.</div>
     <div><b>Para quem eu não sou:</b> se a ideia é esperar a oportunidade cair no colo. A RADAR funciona com quem se expõe.</div>
-  </div>
-</section>
-
-<!-- 13 DUVIDAS -->
-<section class="slide navy duv" data-title="Dúvidas" data-ribbon="1">
-  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
-  <h2 style="font-size:70px">Qual é a sua <em>dúvida</em>? Toca nela.</h2>
-  <div class="layout">
-    <div class="qs" id="qs"></div>
-    <div class="ans"><div class="who"><img src="assets/fotos/avatar-rosto.jpg" alt=""><span>Augusto responde</span></div><h3 id="aq">Escolhe uma pergunta ao lado.</h3><p id="aa">Eu respondo aqui e, se faltar algo, a gente conversa.</p></div>
   </div>
 </section>
 
@@ -577,6 +611,16 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
   </div>
 </section>
 
+<!-- 13 DUVIDAS -->
+<section class="slide navy duv" data-title="Dúvidas" data-ribbon="1">
+  <div class="brand"><img src="assets/logo-horizontal-color.png" alt=""></div>
+  <h2 style="font-size:70px">Qual é a sua <em>dúvida</em>? Toca nela.</h2>
+  <div class="layout">
+    <div class="qs" id="qs"></div>
+    <div class="ans"><div class="who"><img src="assets/fotos/avatar-rosto.jpg" alt=""><span>Augusto responde</span></div><h3 id="aq">Escolhe uma pergunta ao lado.</h3><p id="aa">Eu respondo aqui e, se faltar algo, a gente conversa.</p></div>
+  </div>
+</section>
+
 <div id="timer"><span>Valor de hoje termina em</span><span class="t" id="rTime">00:00:00</span></div>
 </div>
 
@@ -589,6 +633,8 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 const CONFIG = {
   // Valor de lista (o que vale depois de hoje) e valor de hoje (mínimo que você aceita).
   // IMPORTANTE: o "lista" só pode aparecer se for o que você realmente cobra depois da call.
+  dolar: 5,            // cotação usada na conta (R$ por US$)
+  mesesContrato: 6,    // duração do contrato usada na comparação
   lista: { sprint: 597, premium: 1197, vip: 1997 },
   hoje:  { sprint: 497, premium: 997,  vip: 1797 },
   // Parcelas do valor de hoje. Deixe '' para não mostrar. Ex.: '12x de R$ 169'
@@ -599,11 +645,11 @@ const CONFIG = {
   bonus: {
     nome: 'Plano de Carreira a Bordo',
     valor: 397,
-    desc: 'O seu plano de carreira dentro do navio, montado a partir da vaga que você quer: por onde entrar, as promoções possíveis e o que fazer em cada contrato. Vídeo gravado, só para quem fecha hoje.'
+    desc: 'O seu plano de carreira dentro do navio, montado a partir da vaga que você quer: por onde entrar, as promoções possíveis e o que fazer em cada contrato.'
   },
   vagas: {
-    vip:     'Vagas do VIP: 5 para os próximos 12 meses',
-    premium: 'Premium é um a um, então o número de vagas é limitado',
+    vip:     'Só restam 3 vagas no VIP',
+    premium: 'Só restam 5 vagas no Premium',
     sprint:  'Sprint: até 20 pessoas por mês'
   },
   vagasRestantesVip: null   // ex.: 3 (só use se for verdade)
@@ -640,6 +686,16 @@ const LEVA = [
   {n:'Acompanhamento até o embarque',       d:'2 calls por mês só do VIP',                   v:997, p:'v',   i:'anchor',    s:3}
 ];
 
+/* Faixas de referência em US$ por mês (tabela de salários informada por tripulantes). */
+const POSICOES = [
+  {n:'Galley Steward',        min:560,  max:750},
+  {n:'Hotel Utility',         min:800,  max:800},
+  {n:'Public Area Attendant', min:700,  max:911},
+  {n:'Buffet Attendant',      min:1000, max:1520},
+  {n:'Assistant Waiter',      min:1500, max:2500},
+  {n:'Bar Server',            min:900,  max:3200},
+  {n:'Guest Service Agent',   min:1678, max:2311}
+];
 const FASES = {
   1:{i:'route', a:'Define o seu ponto de partida, o cargo de entrada que faz sentido e para quais companhias aplicar, em que ordem.', b:'O seu cargo-alvo, a lista de companhias e a ordem de aplicação, por escrito.'},
   2:{i:'file',  a:'Posiciona a experiência que você já tem do jeito que o recrutador lê. Sem inventar nada.', b:'O Currículo Vencedor pronto, em inglês, e as primeiras candidaturas enviadas.'},
@@ -663,7 +719,7 @@ const ABAT = Math.max(0, parseInt(QS.get('abat')||'0')||0);   // abatimento sile
 /* NOTAS DA CALL (só você vê, na janela de notas) */
 const NOTAS = [
  {o:'Abrir a call com calor e dar o rumo.', f:['Oi, [nome]! Valeu por separar esse tempo.','Você já viu como funciona. Aqui é para olhar o SEU caso e tirar toda dúvida.'], p:'Pergunta: "O que você mais quer tirar da nossa conversa de hoje?" Anote, ela volta no fechamento.'},
- {o:'Combinar o formato e plantar a decisão no fim.', f:['No fim eu vou te perguntar com sinceridade se faz sentido. Pode ser sim ou não. Combinado?'], p:'Peça o "combinado" em voz alta.'},
+ {o:'Deixar a pessoa animada com o que ela leva da conversa.', f:['Hoje você sai daqui com três respostas.','Quanto dá para ganhar na posição que você quer, o caminho até lá e o seu próximo passo.','No fim eu te pergunto com sinceridade se faz sentido. Combinado?'], p:'Fale com energia. Peça o "combinado" em voz alta.'},
  {o:'Espelho: ela se reconhece e te dá o número da renda.', f:['Alguma dessas frases é a sua?','Me conta: hoje, somando tudo, quanto entra por mês? (digite no campo)'], p:'O número alimenta os slides "custo" e "a conta". Não comente o valor, só anote.'},
  {o:'Mostrar que o improviso tem custo, sem dramatizar.', f:['Quinze vídeos, currículo de modelo e nenhuma resposta. Eu fiz isso.','Uma reprovação nas agências são seis meses de espera.','Seis meses no ritmo de hoje: esse número aparece na tela. O mais caro é o tempo.'], p:'Pergunta: "Você já mandou currículo e ficou sem resposta?" Deixe ela falar.'},
  {o:'Identificação: eu estive aí.', f:['Eu era garçom em dois restaurantes e DJ de buffet, R$ 1.800 a 2.000 por mês.','2016, posto mais baixo da Costa, US$ 600. Chorei a primeira semana.','Dez anos depois, supervisão da recepção na Disney. Faltava método.'], p:'Não se venda como herói: "se eu saí daí, o caminho existe e eu conheço os erros bobos".'},
@@ -671,12 +727,13 @@ const NOTAS = [
  {o:'Mostrar que não é curso solto: começo, meio, fim e entrega em cada fase.', f:['Rota, currículo, entrevista e embarque. Em cada fase você sai com uma coisa pronta.'], p:'Pergunta: "Em qual dessas quatro fases você mais trava hoje?" Essa fase vira o argumento para o plano que você indicar.'},
  {o:'ANCORAGEM DE VALOR: mostrar tudo o que existe antes de falar de preço.', f:['Vou te mostrar tudo o que tem aqui dentro, com o valor de cada peça.','Os números aparecem conforme eu avanço. Veja o total subindo.','Clica em Premium e Sprint para ela ver o que cada um leva. O VIP é o total maior.'], p:'É VALOR, não preço. Fale "isso é o valor do que existe", nunca "isso é o que você paga". Deixe o total no ar 2 segundos. Atenção: os valores de referência são sugestões, ajuste no código (LEVA) ao que você aceita defender.'},
  {o:'Prova social: gente parecida com ela.', f:['Cada um chegou por um ponto diferente. Clica no print que mais parece com você.','Isso mostra o que aconteceu com eles. Não é promessa para você.'], p:'Escolha o print mais parecido com o perfil dela e toque para ampliar.'},
- {o:'REENQUADRAR O PREÇO sem mostrar preço.', f:['Você me disse que ganha R$ [X] por mês. Em 12 meses são R$ [Y].','O acompanhamento mais completo pesa isso aqui do seu ano (a barra de meses).','Você vai trabalhar esses 12 meses de qualquer jeito. A pergunta é onde.'], p:'Nenhum preço na tela. Ela precisa achar pequeno ANTES de ver o número.'},
+ {o:'Fazer a pessoa ver o número da posição dela.', f:['Qual posição você quer? (clique nela)','A faixa de referência é esta. Vamos usar a média.','Em reais, com o dólar a 5, dá isto por mês.'], p:'Você pode digitar outra média no campo. É referência, não promessa: diga isso em voz alta. Pergunta: "Você já tinha feito essa conta?"'},
+ {o:'A COMPARAÇÃO: 12 meses hoje contra 6 meses a bordo. Depois, o peso do investimento.', f:['Trabalhando 12 meses como hoje, você ganha R$ [Y].','Em 6 meses de contrato nessa posição, a referência é esta.','São tantas vezes mais. E o nosso acompanhamento mais completo pesa bem pouco perto do que você ganha hoje em um ano.'], p:'Nenhum preço na tela, só percentual. Deixe o multiplicador no ar antes de avançar. Se ela perguntar se é garantido: "é a referência da posição, quem paga é a companhia".'},
  {o:'ESCOLHA PELO CONTEÚDO, sem preço na tela. Depois, o valor só do plano escolhido.', f:['Olha o que cada nível leva e me diz qual faz mais sentido para você.','VIP: eu fico até você embarcar. Premium: um a um por 3 meses. Sprint: o menor passo, em grupo.','Pelo que você me contou, eu indico o [plano], porque [fase em que ela trava].','Clique em "É este" no plano que ela escolher. Aí avance (seta) para mostrar o valor dele.'], p:'O valor aparece só no plano escolhido (se ninguém for escolhido, avançar mostra os três). Depois do valor, SILÊNCIO. Quem fala primeiro perde. Não toque em desconto ainda: o próximo slide é a virada.'},
- {o:'A VIRADA: o valor de hoje + o bônus + prazo. Fechar na call.', f:['Esse é o valor de lista. Mas para quem fecha aqui, hoje, eu faço este valor.','E tem um bônus que só entra para quem fecha hoje: o Plano de Carreira a Bordo.','Depois de hoje o valor volta para o de lista e o bônus sai. Faz sentido para você?'], p:'ATENÇÃO: só funcione se for honrar. O relógio vai até o prazo da CONFIG (padrão: 23h59 de hoje). Se não for cumprir, mude o prazo ou aperte T. O Plano de Carreira precisa existir (vídeo gravado) antes da primeira venda. Se ela já comprou um degrau, diga em voz alta que abate e use o link com ?abat=valor.'},
+ {o:'A VIRADA: valor de tudo, bônus, valor de hoje e a economia. Fechar na call.', f:['Tudo o que você leva nesse plano vale isto. E hoje entra o bônus, o Plano de Carreira a Bordo.','O valor do plano é este. Fechando hoje, aqui na call, fica neste valor.','Você economiza isto. Depois de hoje, o valor volta para o de lista e o bônus sai.'], p:'Primeira seta: o valor de tudo com o bônus. Segunda seta: o valor de hoje e a economia. SILÊNCIO depois. Só funciona se você honrar o prazo do relógio. Se ela já comprou um degrau, abata em voz alta e use o link com ?abat=valor.'},
  {o:'Derrubar o medo de risco e de golpe.', f:['Garantia de 7 dias: se não for para você, eu devolvo.','Contrato digital antes de começar, com tudo que o plano inclui.','E eu não garanto vaga nem salário. Quem contrata é a companhia.'], p:'A honestidade sobre o que você NÃO garante é o que mais gera confiança. Fale devagar.'},
- {o:'Tirar a última objeção e isolar a verdadeira.', f:['Qual é a sua dúvida? Clica nela.'], p:'"PRECISO PENSAR": pergunte "pensar sobre o quê: valor, plano ou se funciona pra você?". "ESTÁ PUXADO": volte à conta, ofereça o Sprint, e subir paga só a diferença. Para quem já comprou um degrau: abata em voz alta.'},
- {o:'PEDIR A DECISÃO.', f:['Pelo que você me contou, o [plano] faz sentido. Faz sentido para você também?','Se sim, eu te mando o contrato agora, ainda na call.','A única forma de não dar certo é você desistir de você mesmo.'], p:'Clique no plano escolhido: o resumo aparece com o valor de hoje e o bônus. Pergunta de fechamento: "Posso te mandar o contrato agora?"'}
+ {o:'PEDIR A DECISÃO.', f:['Pelo que você me contou, o [plano] faz sentido. Faz sentido para você também?','Se sim, eu te mando o contrato agora, ainda na call.','A única forma de não dar certo é você desistir de você mesmo.'], p:'Clique no plano escolhido: o resumo aparece com o valor de hoje e o bônus. Pergunta de fechamento: "Posso te mandar o contrato agora?"'},
+ {o:'Tirar a última objeção e isolar a verdadeira.', f:['Ficou alguma dúvida? Clica nela.','Use este slide depois de pedir a decisão, para responder o que travar.'], p:'"PRECISO PENSAR": pergunte "pensar sobre o quê: valor, plano ou se funciona pra você?". "ESTÁ PUXADO": volte à conta, ofereça o Sprint, e subir paga só a diferença. Para quem já comprou um degrau: abata em voz alta.'}
 ];
 
 /* ============ MOTOR ============ */
@@ -684,7 +741,8 @@ const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const timerEl = document.getElementById('timer');
 let cur = 0, ready = false, steps = slides.map(()=>0);
-const state = { inc: 2000, plano: null, levaPlan: 'v', clock: true };
+const state = { inc: 2000, plano: null, levaPlan: 'v', clock: true, pos: 4, usd: 2000 };
+const levaTotal = k => LEVA.filter(x=>x.p.includes(k==='vip'?'v':k==='premium'?'p':'s')).reduce((a,x)=>a+x.v,0);
 const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
 const total = i => +(slides[i].dataset.steps || Math.max(0,...[...slides[i].querySelectorAll('.step')].map(e=>+e.dataset.s||0)));
 const precoHoje = k => Math.max(0, CONFIG.hoje[k] - ABAT);
@@ -705,10 +763,10 @@ function applySteps(){
   s.querySelectorAll('.step').forEach(e=>e.classList.toggle('in', (+e.dataset.s||0)<=n));
   if(s.classList.contains('cam')) setFase(Math.max(1,n));
   if(s.classList.contains('leva')) calcLeva();
-  const show = state.clock && s.dataset.ribbon==='1' && (cur>10 || n>=4);
+  const show = state.clock && s.dataset.ribbon==='1' && (!s.classList.contains('planos') || n>=4);
   timerEl.classList.toggle('on', show);
-  if(cur===9) calcConta();
-  if(cur===3) calcCusto();
+  if(s.classList.contains('conta')||s.classList.contains('pos')){ renderPos(); calcConta(); }
+  if(s.classList.contains('custo')) calcCusto();
   updateNotes();
 }
 function show(i, atEnd){
@@ -746,17 +804,39 @@ function syncInc(){ document.getElementById('cRange').value=Math.min(6000,Math.m
 function calcCusto(){ document.getElementById('custo6').textContent=brl(state.inc*6); }
 const cr=document.getElementById('cRange');
 cr.addEventListener('input',()=>{ state.inc=+cr.value; inc.value=state.inc.toLocaleString('pt-BR'); syncInc(); });
+const us = n => 'US$ ' + Math.round(n).toLocaleString('pt-BR');
+const vezes = r => (r>=10?Math.round(r):Math.round(r*10)/10).toLocaleString('pt-BR')+'x';
+function renderPos(){
+  const P=POSICOES[state.pos], d=CONFIG.dolar;
+  document.getElementById('posChips').innerHTML=POSICOES.map((x,i)=>`<button class="chip ${i===state.pos?'sel':''}" data-pos="${i}">${x.n}</button>`).join('');
+  document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{ state.pos=+b.dataset.pos; const X=POSICOES[state.pos]; state.usd=Math.round((X.min+X.max)/2); steps[cur]=Math.max(steps[cur],1); applySteps(); });
+  document.getElementById('posNome').textContent=P.n;
+  document.getElementById('posRange').textContent = P.min===P.max ? us(P.min) : us(P.min)+' a '+P.max.toLocaleString('pt-BR');
+  const a=document.getElementById('posAvg'); if(document.activeElement!==a) a.value=state.usd.toLocaleString('pt-BR');
+  document.getElementById('posDolar').textContent=d.toLocaleString('pt-BR');
+  document.getElementById('posBrl').textContent=brl(state.usd*d);
+  const m=state.usd*d/Math.max(1,state.inc);
+  document.getElementById('posVs').textContent=`por mês. Hoje entram ${brl(state.inc)}: ${m>=1.05?'são '+vezes(m)+' mais':'perto do que você já ganha'}.`;
+}
+document.getElementById('posAvg').addEventListener('input',e=>{ const v=parseInt(e.target.value.replace(/\D/g,''))||0; state.usd=v; e.target.value=v?v.toLocaleString('pt-BR'):''; renderPos(); });
 function calcConta(){
-  const y=Math.max(1,state.inc*12), p=CONFIG.lista.vip;
+  const P=POSICOES[state.pos], d=CONFIG.dolar, M=CONFIG.mesesContrato;
+  const ano=Math.max(1,state.inc*12), bordo=state.usd*M*d, top=Math.max(ano,bordo,1);
   document.getElementById('cInc').textContent=brl(state.inc);
   document.getElementById('cYear').textContent=brl(state.inc*12);
-  const pct=p/y*100;
-  document.getElementById('cPct').textContent='menos de '+Math.max(1,Math.ceil(pct))+'%';
-  const meses=p/Math.max(1,state.inc), box=document.getElementById('months');
-  let html='';
-  for(let m=0;m<12;m++){ const f=Math.max(0,Math.min(1,meses-m)); html+=`<div><i style="width:${(f*100).toFixed(0)}%"></i></div>`; }
-  box.innerHTML=html+'<small><span>mês 1</span><span>12 meses do seu ano</span></small>';
+  document.getElementById('cPosK').textContent=`A bordo, ${M} meses como ${P.n}`;
+  document.getElementById('cBordo').textContent=brl(bordo);
+  document.getElementById('cBordoSub').textContent=`${us(state.usd)} por mês × ${M} meses × R$ ${d.toLocaleString('pt-BR')}`;
+  document.getElementById('barHoje').style.width=(ano/top*100).toFixed(1)+'%';
+  document.getElementById('barBordo').style.width=(bordo/top*100).toFixed(1)+'%';
+  const r=bordo/ano, mes=state.usd*d/Math.max(1,state.inc);
+  if(r>=1.05){ document.getElementById('cMult').textContent=vezes(r); document.getElementById('cMultTxt').textContent=`o que você ganha hoje em um ano inteiro, em ${M} meses de contrato.`; }
+  else { document.getElementById('cMult').textContent=vezes(mes); document.getElementById('cMultTxt').textContent=`mais por mês do que você ganha hoje. Em ${M} meses, ${Math.round(r*100)}% do seu ano inteiro.`; }
+  const p=CONFIG.lista.vip, pct=Math.max(1,Math.ceil(p/ano*100)), pct2=Math.max(1,Math.ceil(p/Math.max(1,bordo)*100));
+  document.getElementById('cPct').textContent='menos de '+pct+'%';
+  document.getElementById('cPctTxt').textContent=`do que você ganha hoje em um ano. É quanto pesa o nosso acompanhamento mais completo. Perto de ${M} meses a bordo, menos de ${pct2}%.`;
 }
+const P0=POSICOES[4]; state.usd=Math.round((P0.min+P0.max)/2);
 
 /* caminho */
 function setFase(n){ state.fase=n; document.querySelectorAll('.cam .tab').forEach(t=>t.classList.toggle('on',+t.dataset.ph===n)); document.getElementById('ph-a').textContent=FASES[n].a; document.getElementById('ph-b').textContent=FASES[n].b; document.getElementById('ph-i1').setAttribute('href','#i-'+FASES[n].i); document.getElementById('ph-i2').setAttribute('href','#i-'+FASES[n].i); }
@@ -811,13 +891,17 @@ function tick(){
 setInterval(tick,1000); tick();
 function planoAtivo(){ return state.plano||'premium'; }
 function renderCond(){
-  const k=planoAtivo(), lista=CONFIG.lista[k], hoje=precoHoje(k);
+  const k=planoAtivo(), lista=CONFIG.lista[k], hoje=precoHoje(k), tudo=levaTotal(k), tot=tudo+CONFIG.bonus.valor;
   document.getElementById('prazoTxt').textContent=fmtPrazo(prazoDate());
-  document.getElementById('cDe').textContent='de '+brl(lista);
-  document.getElementById('cPor').innerHTML='<small>por R$</small>'+hoje.toLocaleString('pt-BR');
-  document.getElementById('cEco').innerHTML=`${PLANOS[k].nome}<b>economia de ${brl(lista-hoje)}</b>${CONFIG.parcelas[k]?CONFIG.parcelas[k]:'só para quem fecha hoje'}`;
-  document.getElementById('bNome').innerHTML=`Bônus: ${CONFIG.bonus.nome}<span class="v">valor ${brl(CONFIG.bonus.valor)}</span>`;
+  document.getElementById('stPlano').textContent=PLANOS[k].nome.replace('RADAR ','');
+  document.getElementById('stVal').textContent=brl(tudo);
+  document.getElementById('bNome').textContent=CONFIG.bonus.nome;
   document.getElementById('bDesc').textContent=CONFIG.bonus.desc;
+  document.getElementById('stBonus').textContent=brl(CONFIG.bonus.valor);
+  document.getElementById('stTot').textContent=brl(tot);
+  document.getElementById('cDe').textContent='valor do plano: '+brl(lista);
+  document.getElementById('cPor').innerHTML='<small>hoje R$</small>'+hoje.toLocaleString('pt-BR');
+  document.getElementById('cEco').innerHTML=`você economiza<b>${brl(tot-hoje)}</b>${CONFIG.parcelas[k]?CONFIG.parcelas[k]:'fechando hoje, com o bônus'}`;
   document.getElementById('vagaTxt').textContent=(k==='vip'&&CONFIG.vagasRestantesVip)?`Restam ${CONFIG.vagasRestantesVip} vagas do VIP`:CONFIG.vagas[k];
   document.getElementById('condPick').innerHTML=Object.keys(PLANOS).map(p=>`<button class="chip ${p===k?'sel':''}" data-cp="${p}">${PLANOS[p].nome.replace('RADAR ','')}</button>`).join('');
   document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>choose(b.dataset.cp));
@@ -837,6 +921,7 @@ function renderFecha(){
     <div class="de">de ${brl(lista)}</div>
     <div class="pr"><small>R$</small>${hoje.toLocaleString('pt-BR')}</div>
     ${CONFIG.parcelas[k]?`<div class="ln">${CONFIG.parcelas[k]}</div>`:''}
+    <div class="ln"><b>Tudo o que você leva vale:</b> ${brl(levaTotal(k)+CONFIG.bonus.valor)}, com o bônus</div>
     <div class="ln"><b>Bônus de hoje:</b> ${CONFIG.bonus.nome}, valor ${brl(CONFIG.bonus.valor)}</div>
     <div class="ln"><b>Vale até:</b> ${fmtPrazo(prazoDate())} · garantia de 7 dias</div>`;
 }
