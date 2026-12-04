@@ -188,15 +188,17 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 /* posicao */
 .pos .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .pos .chips .chip{font-size:25px;padding:12px 24px}
-.pos .layout{display:flex;gap:36px;margin-top:30px}
+.pos .layout{display:flex;gap:36px;margin-top:44px}
 .pos .box{flex:1;border-radius:20px;padding:40px 46px;background:#fff;box-shadow:var(--shadow)}
 .pos .box.brl{background:var(--navy);color:#fff}
 .pos .box .k{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;letter-spacing:.02em;opacity:.8}
 .pos .box .k .ic{font-size:36px;color:var(--gold)}
 .pos .rng{font-size:92px;font-weight:900;line-height:1.05;margin:20px 0 14px;letter-spacing:-.02em;white-space:nowrap}
 .pos .box .n{font-size:120px;font-weight:900;line-height:1.05;margin:14px 0 10px;color:var(--hi);letter-spacing:-.02em}
-.pos .avg{font-size:32px;font-weight:700}
-.pos .avg input{width:170px;border:0;border-bottom:4px solid var(--gold);background:transparent;font-weight:900;font-size:40px;color:var(--navy);outline:none}
+.pos .nomein{display:block;width:100%;border:0;border-bottom:4px solid var(--gold);background:transparent;font-weight:900;font-size:68px;color:var(--navy);outline:none;margin:22px 0 26px;padding-bottom:6px;letter-spacing:-.01em}
+.pos .nomein::placeholder,.pos .avg input::placeholder{color:#c3c9d2}
+.pos .avg{font-size:36px;font-weight:700}
+.pos .avg input{width:220px;border:0;border-bottom:4px solid var(--gold);background:transparent;font-weight:900;font-size:40px;color:var(--navy);outline:none}
 .pos .brl .avg{color:#dbe5f1;font-weight:600}
 /* conta */
 .conta .cmp{display:flex;gap:36px;margin-top:30px}
@@ -495,23 +497,22 @@ em{font-style:italic;color:var(--gold)} .light em,.cream em{color:#b88400}
 </section>
 
 <!-- 9 A POSICAO -->
-<section class="slide cream pos" data-title="A posição" data-steps="2">
+<section class="slide cream pos" data-title="A posição" data-steps="1">
   <div class="brand"><img src="assets/logo-horizontal-navy.png" alt=""></div>
   <h2 style="font-size:70px">A posição que você quer. <mark>Quanto paga?</mark></h2>
-  <div class="chips" id="posChips"></div>
   <div class="layout">
-    <div class="box usd step" data-s="1">
-      <div class="k"><svg class="ic"><use href="#i-ship"/></svg><span id="posNome"></span></div>
-      <div class="rng" id="posRange"></div>
-      <div class="avg">Média por mês: US$ <input id="posAvg" type="text" inputmode="numeric" aria-label="Média em dólar"></div>
+    <div class="box usd">
+      <div class="k"><svg class="ic"><use href="#i-ship"/></svg>A posição</div>
+      <input id="posNomeIn" class="nomein" type="text" placeholder="Escreva a posição" autocomplete="off" spellcheck="false" aria-label="Posição">
+      <div class="avg">Média por mês: US$ <input id="posAvg" type="text" inputmode="numeric" placeholder="0" aria-label="Média em dólar"></div>
     </div>
-    <div class="box brl step" data-s="2">
+    <div class="box brl step" data-s="1">
       <div class="k"><svg class="ic"><use href="#i-money"/></svg>Em reais, com o dólar a R$ <span id="posDolar"></span></div>
       <div class="n" id="posBrl"></div>
       <div class="avg" id="posVs"></div>
     </div>
   </div>
-  <p class="small muted" style="margin-top:22px;font-size:23px">Valores informados por tripulantes, como referência. Não é promessa: quem define o salário é a companhia, e ele muda com o navio, o contrato, as gorjetas e a comissão.</p>
+  <p class="small muted" style="margin-top:22px;font-size:23px">Média informada por tripulantes, como referência. Não é promessa: quem define o salário é a companhia, e ele muda com o navio, o contrato, as gorjetas e a comissão.</p>
 </section>
 
 <!-- 10 A CONTA -->
@@ -686,16 +687,6 @@ const LEVA = [
   {n:'Acompanhamento até o embarque',       d:'2 calls por mês só do VIP',                   v:997, p:'v',   i:'anchor',    s:3}
 ];
 
-/* Faixas de referência em US$ por mês (tabela de salários informada por tripulantes). */
-const POSICOES = [
-  {n:'Galley Steward',        min:560,  max:750},
-  {n:'Hotel Utility',         min:800,  max:800},
-  {n:'Public Area Attendant', min:700,  max:911},
-  {n:'Buffet Attendant',      min:1000, max:1520},
-  {n:'Assistant Waiter',      min:1500, max:2500},
-  {n:'Bar Server',            min:900,  max:3200},
-  {n:'Guest Service Agent',   min:1678, max:2311}
-];
 const FASES = {
   1:{i:'route', a:'Define o seu ponto de partida, o cargo de entrada que faz sentido e para quais companhias aplicar, em que ordem.', b:'O seu cargo-alvo, a lista de companhias e a ordem de aplicação, por escrito.'},
   2:{i:'file',  a:'Posiciona a experiência que você já tem do jeito que o recrutador lê. Sem inventar nada.', b:'O Currículo Vencedor pronto, em inglês, e as primeiras candidaturas enviadas.'},
@@ -727,7 +718,7 @@ const NOTAS = [
  {o:'Mostrar que não é curso solto: começo, meio, fim e entrega em cada fase.', f:['Rota, currículo, entrevista e embarque. Em cada fase você sai com uma coisa pronta.'], p:'Pergunta: "Em qual dessas quatro fases você mais trava hoje?" Essa fase vira o argumento para o plano que você indicar.'},
  {o:'ANCORAGEM DE VALOR: mostrar tudo o que existe antes de falar de preço.', f:['Vou te mostrar tudo o que tem aqui dentro, com o valor de cada peça.','Os números aparecem conforme eu avanço. Veja o total subindo.','Clica em Premium e Sprint para ela ver o que cada um leva. O VIP é o total maior.'], p:'É VALOR, não preço. Fale "isso é o valor do que existe", nunca "isso é o que você paga". Deixe o total no ar 2 segundos. Atenção: os valores de referência são sugestões, ajuste no código (LEVA) ao que você aceita defender.'},
  {o:'Prova social: gente parecida com ela.', f:['Cada um chegou por um ponto diferente. Clica no print que mais parece com você.','Isso mostra o que aconteceu com eles. Não é promessa para você.'], p:'Escolha o print mais parecido com o perfil dela e toque para ampliar.'},
- {o:'Fazer a pessoa ver o número da posição dela.', f:['Qual posição você quer? (clique nela)','A faixa de referência é esta. Vamos usar a média.','Em reais, com o dólar a 5, dá isto por mês.'], p:'Você pode digitar outra média no campo. É referência, não promessa: diga isso em voz alta. Pergunta: "Você já tinha feito essa conta?"'},
+ {o:'Fazer a pessoa ver o número da posição dela.', f:['Qual posição você quer? (escreva no campo)','A média de referência dessa posição é esta. (digite em dólar)','Em reais, com o dólar a 5, dá isto por mês. (seta para mostrar)'], p:'Digite a posição e a média antes de avançar: a conta do próximo slide usa esses dois campos. Consulte a sua tabela de salários. É referência, não promessa: diga isso em voz alta. Pergunta: "Você já tinha feito essa conta?"'},
  {o:'A COMPARAÇÃO: 12 meses hoje contra 6 meses a bordo. Depois, o peso do investimento.', f:['Trabalhando 12 meses como hoje, você ganha R$ [Y].','Em 6 meses de contrato nessa posição, a referência é esta.','São tantas vezes mais. E o nosso acompanhamento mais completo pesa bem pouco perto do que você ganha hoje em um ano.'], p:'Nenhum preço na tela, só percentual. Deixe o multiplicador no ar antes de avançar. Se ela perguntar se é garantido: "é a referência da posição, quem paga é a companhia".'},
  {o:'ESCOLHA PELO CONTEÚDO, sem preço na tela. Depois, o valor só do plano escolhido.', f:['Olha o que cada nível leva e me diz qual faz mais sentido para você.','VIP: eu fico até você embarcar. Premium: um a um por 3 meses. Sprint: o menor passo, em grupo.','Pelo que você me contou, eu indico o [plano], porque [fase em que ela trava].','Clique em "É este" no plano que ela escolher. Aí avance (seta) para mostrar o valor dele.'], p:'O valor aparece só no plano escolhido (se ninguém for escolhido, avançar mostra os três). Depois do valor, SILÊNCIO. Quem fala primeiro perde. Não toque em desconto ainda: o próximo slide é a virada.'},
  {o:'A VIRADA: valor de tudo, bônus, valor de hoje e a economia. Fechar na call.', f:['Tudo o que você leva nesse plano vale isto. E hoje entra o bônus, o Plano de Carreira a Bordo.','O valor do plano é este. Fechando hoje, aqui na call, fica neste valor.','Você economiza isto. Depois de hoje, o valor volta para o de lista e o bônus sai.'], p:'Primeira seta: o valor de tudo com o bônus. Segunda seta: o valor de hoje e a economia. SILÊNCIO depois. Só funciona se você honrar o prazo do relógio. Se ela já comprou um degrau, abata em voz alta e use o link com ?abat=valor.'},
@@ -741,7 +732,7 @@ const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const timerEl = document.getElementById('timer');
 let cur = 0, ready = false, steps = slides.map(()=>0);
-const state = { inc: 2000, plano: null, levaPlan: 'v', clock: true, pos: 4, usd: 2000 };
+const state = { inc: 2000, plano: null, levaPlan: 'v', clock: true, posNome: '', usd: 0 };
 const levaTotal = k => LEVA.filter(x=>x.p.includes(k==='vip'?'v':k==='premium'?'p':'s')).reduce((a,x)=>a+x.v,0);
 const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
 const total = i => +(slides[i].dataset.steps || Math.max(0,...[...slides[i].querySelectorAll('.step')].map(e=>+e.dataset.s||0)));
@@ -806,37 +797,37 @@ const cr=document.getElementById('cRange');
 cr.addEventListener('input',()=>{ state.inc=+cr.value; inc.value=state.inc.toLocaleString('pt-BR'); syncInc(); });
 const us = n => 'US$ ' + Math.round(n).toLocaleString('pt-BR');
 const vezes = r => (r>=10?Math.round(r):Math.round(r*10)/10).toLocaleString('pt-BR')+'x';
+const posTxt = () => state.posNome ? 'como '+state.posNome : 'na posição que você quer';
 function renderPos(){
-  const P=POSICOES[state.pos], d=CONFIG.dolar;
-  document.getElementById('posChips').innerHTML=POSICOES.map((x,i)=>`<button class="chip ${i===state.pos?'sel':''}" data-pos="${i}">${x.n}</button>`).join('');
-  document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{ state.pos=+b.dataset.pos; const X=POSICOES[state.pos]; state.usd=Math.round((X.min+X.max)/2); steps[cur]=Math.max(steps[cur],1); applySteps(); });
-  document.getElementById('posNome').textContent=P.n;
-  document.getElementById('posRange').textContent = P.min===P.max ? us(P.min) : us(P.min)+' a '+P.max.toLocaleString('pt-BR');
-  const a=document.getElementById('posAvg'); if(document.activeElement!==a) a.value=state.usd.toLocaleString('pt-BR');
+  const d=CONFIG.dolar;
+  const n=document.getElementById('posNomeIn'); if(document.activeElement!==n) n.value=state.posNome;
+  const a=document.getElementById('posAvg'); if(document.activeElement!==a) a.value=state.usd?state.usd.toLocaleString('pt-BR'):'';
   document.getElementById('posDolar').textContent=d.toLocaleString('pt-BR');
   document.getElementById('posBrl').textContent=brl(state.usd*d);
   const m=state.usd*d/Math.max(1,state.inc);
-  document.getElementById('posVs').textContent=`por mês. Hoje entram ${brl(state.inc)}: ${m>=1.05?'são '+vezes(m)+' mais':'perto do que você já ganha'}.`;
+  document.getElementById('posVs').textContent = !state.usd ? 'por mês. Preencha a média ao lado.' : `por mês. Hoje entram ${brl(state.inc)}: ${m>=1.05?'são '+vezes(m)+' mais':'perto do que você já ganha'}.`;
 }
-document.getElementById('posAvg').addEventListener('input',e=>{ const v=parseInt(e.target.value.replace(/\D/g,''))||0; state.usd=v; e.target.value=v?v.toLocaleString('pt-BR'):''; renderPos(); });
+document.getElementById('posNomeIn').addEventListener('input',e=>{ state.posNome=e.target.value.trim(); calcConta(); updateNotes(); });
+document.getElementById('posAvg').addEventListener('input',e=>{ const v=parseInt(e.target.value.replace(/\D/g,''))||0; state.usd=v; e.target.value=v?v.toLocaleString('pt-BR'):''; renderPos(); calcConta(); });
 function calcConta(){
-  const P=POSICOES[state.pos], d=CONFIG.dolar, M=CONFIG.mesesContrato;
+  const d=CONFIG.dolar, M=CONFIG.mesesContrato;
   const ano=Math.max(1,state.inc*12), bordo=state.usd*M*d, top=Math.max(ano,bordo,1);
   document.getElementById('cInc').textContent=brl(state.inc);
   document.getElementById('cYear').textContent=brl(state.inc*12);
-  document.getElementById('cPosK').textContent=`A bordo, ${M} meses como ${P.n}`;
+  document.getElementById('cPosK').textContent=`A bordo, ${M} meses ${posTxt()}`;
   document.getElementById('cBordo').textContent=brl(bordo);
   document.getElementById('cBordoSub').textContent=`${us(state.usd)} por mês × ${M} meses × R$ ${d.toLocaleString('pt-BR')}`;
   document.getElementById('barHoje').style.width=(ano/top*100).toFixed(1)+'%';
   document.getElementById('barBordo').style.width=(bordo/top*100).toFixed(1)+'%';
   const r=bordo/ano, mes=state.usd*d/Math.max(1,state.inc);
-  if(r>=1.05){ document.getElementById('cMult').textContent=vezes(r); document.getElementById('cMultTxt').textContent=`o que você ganha hoje em um ano inteiro, em ${M} meses de contrato.`; }
+  if(!state.usd){ document.getElementById('cMult').textContent='?'; document.getElementById('cMultTxt').textContent='Volte um slide e preencha a posição e a média em dólar.'; }
+  else if(r>=1.05){ document.getElementById('cMult').textContent=vezes(r); document.getElementById('cMultTxt').textContent=`o que você ganha hoje em um ano inteiro, em ${M} meses de contrato.`; }
   else { document.getElementById('cMult').textContent=vezes(mes); document.getElementById('cMultTxt').textContent=`mais por mês do que você ganha hoje. Em ${M} meses, ${Math.round(r*100)}% do seu ano inteiro.`; }
   const p=CONFIG.lista.vip, pct=Math.max(1,Math.ceil(p/ano*100)), pct2=Math.max(1,Math.ceil(p/Math.max(1,bordo)*100));
   document.getElementById('cPct').textContent='menos de '+pct+'%';
   document.getElementById('cPctTxt').textContent=`do que você ganha hoje em um ano. É quanto pesa o nosso acompanhamento mais completo. Perto de ${M} meses a bordo, menos de ${pct2}%.`;
 }
-const P0=POSICOES[4]; state.usd=Math.round((P0.min+P0.max)/2);
+state.posNome=(QS.get('posicao')||'').trim(); state.usd=Math.max(0,parseInt(QS.get('media')||'0')||0);
 
 /* caminho */
 function setFase(n){ state.fase=n; document.querySelectorAll('.cam .tab').forEach(t=>t.classList.toggle('on',+t.dataset.ph===n)); document.getElementById('ph-a').textContent=FASES[n].a; document.getElementById('ph-b').textContent=FASES[n].b; document.getElementById('ph-i1').setAttribute('href','#i-'+FASES[n].i); document.getElementById('ph-i2').setAttribute('href','#i-'+FASES[n].i); }
