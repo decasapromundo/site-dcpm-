@@ -15,6 +15,7 @@ var SECOES = [
   ["Formação e habilidades", [["Pausas acima de 6 meses", "pausas"], ["Formação", "formacao"], ["Certificações", "certificacoes"], ["Habilidades", "habilidades"], ["Voluntário", "voluntario"]]],
   ["Idiomas", [["Inglês", "ingles"], ["Prova do inglês", "ingles_prova"], ["Outros idiomas", "outros_idiomas"]]],
   ["Documentos", [["Passaporte", "passaporte"], ["Validade do passaporte", "passaporte_validade"], ["STCW", "stcw"], ["Validade do STCW", "stcw_validade"], ["Visto C1/D", "visto"], ["Tatuagem", "tatuagem"]]],
+  ["Consultoria Entrevista", [["Situação", "tem_data"], ["Data da entrevista", "data_entrevista"], ["Companhia ou agência", "empresa_entrevista"], ["Simulações contratadas", "plano_simulacoes"], ["Roteiro de respostas", "plano_roteiro"], ["Quando pode simular", "disponibilidade"], ["O que mais preocupa", "medo_entrevista"], ["Já fez entrevista de navio", "ja_fez"], ["Como foi", "como_foi"]], "tem_data"],
   ["Entrevista", [["Por que navio", "porque_navio"], ["O que sabe da vida a bordo", "o_que_sabe"], ["Pontos fortes e fraqueza", "fortes_fraqueza"], ["Sob pressão", "pressao"], ["Cliente ou momento difícil", "cliente_dificil"], ["Daqui a 5 anos", "cinco_anos"], ["Salário esperado (US$ por mês)", "salario"]]]
 ];
 var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -102,6 +103,7 @@ function htmlEmail_(d) {
     '<div style="font-size:14px;color:#C9D2DE;margin-top:4px">' + esc_(d.servico) + ' | ' + esc_(d.departamento) + ' | Inglês: ' + esc_(d.ingles) + '</div></div>';
   h += '<div style="border:1px solid #E4E1D8;border-top:none;padding:8px 24px 20px;border-radius:0 0 10px 10px">';
   SECOES.forEach(function (s) {
+    if (s[2] && !valor_(d, s[2])) return; // seção de outro formulário
     h += '<h3 style="color:' + navy + ';border-bottom:2px solid ' + gold + ';padding-bottom:4px;margin:22px 0 10px;font-size:16px">' + s[0] + '</h3>';
     if (s[1] === "EXP") {
       if (d.sem_experiencia) { h += '<p>Ainda não tem experiência de trabalho.</p>'; return; }
@@ -126,6 +128,7 @@ function htmlEmail_(d) {
 function textoEmail_(d) {
   var t = "PLANO DE EMBARQUE: " + d.nome + "\n";
   SECOES.forEach(function (s) {
+    if (s[2] && !valor_(d, s[2])) return;
     t += "\n== " + s[0] + " ==\n";
     if (s[1] === "EXP") { t += d.sem_experiencia ? "Sem experiência\n" : (d.experiencias || []).map(expTexto_).join("\n\n") + "\n"; return; }
     s[1].forEach(function (par) { t += par[0] + ": " + (valor_(d, par[1]) || "em branco") + "\n"; });
