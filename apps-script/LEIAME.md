@@ -41,3 +41,10 @@ A lógica fica em `aplicacao-regras.js` (usada no site e copiada no fim do `.gs`
 ## Prévia local
 `CRM_URL="..." node apps-script/teste-local.js` e abra http://localhost:8080/aplicacao?endpoint=http://localhost:8080/exec
 (o código do `.gs` roda de verdade; a planilha vira o arquivo `saida-local.jsonl`, que não é versionado).
+
+## Plano de Embarque dentro do painel (05/12/2026, ainda não publicado)
+`plano-de-embarque.gs` ganhou `painelDoc_`: o painel lê o Google Doc cujo link está nas colunas `plano_embarque` e `sua_entrevista`
+e mostra dentro do Meu Embarque, com botão de PDF. Nada muda na planilha: o link continua sendo colado como hoje.
+Para publicar: colar o `.gs` no editor, rodar `testarDoc` uma vez (o Google pede a permissão de ler documentos),
+Implantar > Gerenciar implantações > Nova versão, e só então subir `meu-embarque.html/.js/.css`.
+O Doc não precisa mais estar compartilhado com o aluno. Prévia local: `node apps-script/teste-painel-local.js` (usa `exemplo-doc.json`).

@@ -1,0 +1,801 @@
+{
+"nome": "Aluno Exemplo - Plano de Embarque",
+"corpo": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "DE CASA PRO MUNDO",
+"b": 1,
+"sz": 9
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "RADAR PREMIUM",
+"b": 1,
+"sz": 10
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Aluno Exemplo",
+"b": 1,
+"sz": 22
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "A experiência com atendimento você já tem. Agora vamos dar ao inglês a mesma segurança.",
+"b": 0,
+"sz": 10.5
+}
+]
+},
+{
+"tipo": "tbl",
+"linhas": [
+[
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "CARGO-ALVO",
+"b": 1,
+"sz": 8
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Assistant Waiter",
+"b": 1,
+"sz": 11
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "APLICAR PRIMEIRO EM",
+"b": 1,
+"sz": 8
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "MSC, pelo portal da companhia",
+"b": 1,
+"sz": 11
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "SEU INGLÊS HOJE",
+"b": 1,
+"sz": 8
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Intermediário",
+"b": 1,
+"sz": 11
+}
+]
+}
+]
+}
+]
+]
+},
+{
+"tipo": "tbl",
+"linhas": [
+[
+{
+"cor": "#f3f3f3",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Sua maior força",
+"b": 1,
+"sz": 11
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Quatro anos de salão em restaurante cheio, com atendimento a turistas.",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+}
+]
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Seus 3 próximos passos",
+"b": 1,
+"sz": 11
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "1.  ",
+"b": 1,
+"sz": 10.5
+},
+{
+"x": "Fazer o EF SET e enviar a nota ao Augusto.",
+"b": 0,
+"sz": 10.5
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "2.  ",
+"b": 1,
+"sz": 10.5
+},
+{
+"x": "Revisar a estrutura do currículo na seção 02.",
+"b": 0,
+"sz": 10.5
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "3.  ",
+"b": 1,
+"sz": 10.5
+},
+{
+"x": "Ler o seu Universo em voz alta e gravar a primeira versão.",
+"b": 0,
+"sz": 10.5
+}
+]
+},
+{
+"tipo": "tbl",
+"linhas": [
+[
+{
+"cor": "#eaf0f7",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Este plano ainda não traz as respostas da entrevista",
+"b": 1,
+"sz": 11
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Primeiro a rota e o currículo. Depois chegam as respostas para praticar.",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+}
+]
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "01",
+"b": 1,
+"sz": 20
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "SEU UNIVERSO",
+"b": 1,
+"sz": 16
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "A sua história, contada como uma narrativa.",
+"b": 0,
+"sz": 10
+}
+]
+},
+{
+"tipo": "tbl",
+"linhas": [
+[
+{
+"cor": "#faf5e4",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "I'm from Santos, on the coast of Brazil, and I've worked in restaurants for four years. I started as a busser and became a waiter in a busy seafood restaurant.",
+"b": 0,
+"sz": 10.5
+}
+]
+}
+]
+}
+]
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Da sua história para a entrevista",
+"b": 1,
+"sz": 11
+}
+]
+},
+{
+"tipo": "tbl",
+"linhas": [
+[
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Capítulo da sua história",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Perguntas que ele responde",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+}
+],
+[
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Começo no salão",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Tell me about yourself.",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+}
+],
+[
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Restaurante cheio",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "How do you work under pressure?",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+}
+]
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "02",
+"b": 1,
+"sz": 20
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "CURRÍCULO VENCEDOR",
+"b": 1,
+"sz": 16
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "A estrutura para você revisar.",
+"b": 0,
+"sz": 10
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "WORK EXPERIENCE",
+"b": 1,
+"sz": 10
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Waiter  |  Restaurante Exemplo | Santos, Brazil",
+"b": 1,
+"sz": 10.5
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "2022 to Present",
+"b": 0,
+"sz": 9
+}
+]
+},
+{
+"tipo": "li",
+"runs": [
+{
+"x": "Served up to 120 guests per shift in a seafood restaurant.",
+"b": 0,
+"sz": 10
+}
+]
+},
+{
+"tipo": "li",
+"runs": [
+{
+"x": "Took orders in Portuguese, Spanish and English.",
+"b": 0,
+"sz": 10
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Skills: ",
+"b": 1,
+"sz": 10
+},
+{
+"x": "Table Service  |  Upselling  |  Teamwork",
+"b": 0,
+"sz": 10
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "03",
+"b": 1,
+"sz": 20
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "ONDE E QUANDO APLICAR",
+"b": 1,
+"sz": 16
+}
+]
+},
+{
+"tipo": "tbl",
+"linhas": [
+[
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Ordem",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Companhia e cargo",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Por onde",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Link",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "#1d3557",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Quando",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+}
+],
+[
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "1",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "MSC, Assistant Waiter",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Portal da companhia",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "careers.msccruises.com",
+"b": 0,
+"sz": 10,
+"u": "https://careers.msccruises.com"
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Após a nossa call do Plano de Embarque",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+}
+],
+[
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "2",
+"b": 1,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Royal Caribbean, Assistant Waiter",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Agência",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Combinado na call",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+},
+{
+"cor": "",
+"filhos": [
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Depois do retorno da MSC",
+"b": 0,
+"sz": 10
+}
+]
+}
+]
+}
+]
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "Depois de aplicar",
+"b": 1,
+"sz": 11
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "☐  ",
+"b": 0,
+"sz": 10.5
+},
+{
+"x": "Registrar a candidatura na aba Candidaturas do painel.",
+"b": 0,
+"sz": 10.5
+}
+]
+},
+{
+"tipo": "p",
+"runs": [
+{
+"x": "☐  ",
+"b": 0,
+"sz": 10.5
+},
+{
+"x": "Avisar o Augusto no WhatsApp.",
+"b": 0,
+"sz": 10.5
+}
+]
+}
+]
+}

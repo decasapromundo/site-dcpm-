@@ -199,3 +199,80 @@
 .me-sim-btn.me-sim-on { background: var(--amarelo, #ffde59); color: #13233b; border-color: var(--amarelo, #ffde59); font-weight: 800; }
 .me-sim-frame { width: 100%; height: 560px; border: 1px solid var(--cor-borda, rgba(255,255,255,.18)); border-radius: 14px; background: #13233b; }
 .me-sim-btn.me-sim-trava { opacity: .55; cursor: not-allowed; }
+
+/* Plano de Embarque e Sua Entrevista dentro do painel */
+button.me-contrato-doc { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+button.me-contrato-doc::after { content: "\203A"; font-size: 1.5rem; line-height: 1; }
+.me-doc-voltar { background: none; border: 0; color: var(--dourado); font: inherit; font-weight: 800; padding: 10px 0; min-height: 44px; cursor: pointer; }
+.me-doc-voltar:focus-visible, .me-doc-abas button:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.me-doc-pdf { width: 100%; text-align: center; margin: 6px 0 0; }
+.me-lerdoc .me-salvo { margin-top: 8px; }
+.me-doc-linha-tit small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-texto-suave); }
+.me-doc-abas { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 12px; margin: 8px 0 4px; scrollbar-width: none; position: sticky; top: 0; background: var(--cor-fundo); z-index: 2; }
+.me-doc-abas::-webkit-scrollbar { display: none; }
+.me-doc-abas button { flex: 0 0 auto; font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--cor-texto); background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+.me-doc-abas button[aria-selected="true"] { background: var(--amarelo); border-color: var(--amarelo); color: var(--azul-escuro); font-weight: 800; }
+.me-doc-folha { line-height: 1.6; overflow-wrap: anywhere; }
+.me-doc-num { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dourado); margin: 6px 0 2px; }
+.me-doc-h1 { font-size: 1.5rem; line-height: 1.2; margin: 4px 0 12px; }
+.me-doc-h2 { font-size: 1.2rem; margin: 22px 0 8px; }
+.me-doc-h3 { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dourado); margin: 24px 0 8px; }
+.me-doc-p { margin: 0 0 12px; white-space: pre-line; }
+.me-doc-folha a { color: var(--amarelo); }
+.me-doc-lista { list-style: none; margin: 0 0 14px; padding: 0; }
+.me-doc-lista li { display: flex; gap: 10px; padding: 7px 0; white-space: pre-line; }
+.me-doc-marca { flex: 0 0 1.5em; color: var(--dourado); font-weight: 800; }
+.me-doc-card { background: var(--cor-card); border: 1px solid var(--cor-borda); border-left: 4px solid rgba(243, 243, 243, 0.35); border-radius: 14px; padding: 16px 16px 6px; margin: 0 0 14px; }
+.me-doc-card.me-doc-info { border-left-color: #7fb0e6; }
+.me-doc-card.me-doc-destaque { border-left-color: var(--dourado); background: rgba(255, 255, 255, 0.08); }
+.me-doc-card > :first-child { margin-top: 0; }
+.me-doc-card .me-doc-h3 { color: var(--cor-texto); font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.me-doc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; margin: 0 0 16px; overflow-wrap: break-word; }
+.me-doc-stats > div { background: var(--azul); border-radius: 12px; padding: 12px 10px; }
+.me-doc-stats :is(h3, h4, p) { margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--cor-texto); letter-spacing: 0; text-transform: none; white-space: normal; }
+.me-doc-stats > div > :first-child:not(:only-child) { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amarelo); margin-bottom: 4px; }
+.me-doc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; margin-bottom: 12px; }
+.me-doc-tab { margin: 0 0 16px; }
+.me-doc-tab-cab { font-size: 0.78rem; color: var(--cor-texto-suave); margin: 0 0 8px; }
+.me-doc-linha { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: 14px; padding: 14px 16px 4px; margin-bottom: 10px; }
+.me-doc-linha-tit :is(p, h3, h4) { font-size: 1.02rem; font-weight: 800; color: var(--cor-texto); margin: 0 0 8px; letter-spacing: 0; text-transform: none; }
+.me-doc-linha-item { margin-bottom: 10px; }
+.me-doc-linha-item small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-texto-suave); }
+.me-doc-linha-item :is(p, h3, h4) { margin: 0; font-size: 0.97rem; font-weight: 400; color: var(--cor-texto); letter-spacing: 0; text-transform: none; }
+.me-doc-prox { width: 100%; text-align: center; margin: 14px 0 6px; }
+
+/* Capa do documento */
+.me-doc-capa { background: var(--azul); border-radius: var(--raio); padding: 22px 18px 14px; margin: 6px 0 18px; }
+.me-doc-capa .me-doc-h3 { margin: 0 0 4px; font-size: 0.72rem; }
+.me-doc-capa .me-doc-h3 + .me-doc-h3 { color: var(--cor-texto-suave); }
+.me-doc-capa .me-doc-h1 { font-size: 1.7rem; margin: 10px 0 14px; }
+.me-doc-capa .me-doc-p { font-size: 1rem; }
+.me-doc-capa .me-doc-p.me-doc-forte { font-weight: 400; }
+.me-doc-capa .me-doc-p:last-child { font-size: 0.8rem; color: var(--cor-texto-suave); margin-bottom: 4px; }
+.me-doc-capa .me-doc-stats > div { background: rgba(19, 35, 59, 0.55); }
+.me-doc-sigla { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.me-doc-sigla > div { padding: 10px 2px; text-align: center; }
+.me-doc-stats.me-doc-sigla > div > :first-child:not(:only-child) { font-size: 1.35rem; letter-spacing: 0; margin-bottom: 2px; }
+.me-doc-stats.me-doc-sigla > div > :last-child { font-size: 0.56rem; font-weight: 700; letter-spacing: 0.02em; color: var(--cor-texto-suave); overflow-wrap: normal; }
+.me-doc-p.me-doc-forte { font-weight: 700; }
+
+/* A narrativa em inglês (cartão de destaque) lê como texto corrido */
+.me-doc-card.me-doc-destaque { padding: 20px 18px 10px; }
+.me-doc-card.me-doc-destaque .me-doc-p { font-size: 1.04rem; line-height: 1.75; margin-bottom: 16px; }
+
+/* Currículo: folha clara, como o documento impresso */
+.me-doc-cv, .me-doc-cv :is(h3, h4, p, li, b, small, a) { font-family: Arial, Helvetica, sans-serif; }
+.me-doc-cv { background: #f7f7f5; color: #13233b; border-radius: 10px; padding: 24px 18px 16px; margin: 6px 0 18px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); font-size: 0.93rem; line-height: 1.5; }
+.me-doc-cv .me-doc-h1, .me-doc-cv .me-doc-h2 { color: #13233b; text-align: center; font-size: 1.5rem; margin: 0 0 4px; }
+.me-doc-cv .me-doc-h1 + .me-doc-p, .me-doc-cv .me-doc-h2 + .me-doc-p { text-align: center; font-size: 0.8rem; font-weight: 400; color: #4a5568; margin-bottom: 14px; }
+.me-doc-cv .me-doc-h3 { color: #13233b; font-size: 0.78rem; letter-spacing: 0.14em; border-bottom: 2px solid var(--dourado); padding-bottom: 4px; margin: 20px 0 10px; }
+.me-doc-cv .me-doc-p { margin: 0 0 6px; }
+.me-doc-cv .me-doc-p.me-doc-forte { font-weight: 800; margin: 14px 0 0; }
+.me-doc-cv .me-doc-p.me-doc-forte + .me-doc-p:not(.me-doc-forte) { font-size: 0.8rem; color: #4a5568; margin-bottom: 4px; }
+.me-doc-cv .me-doc-lista { margin: 0 0 6px; }
+.me-doc-cv .me-doc-lista li { padding: 2px 0; gap: 6px; }
+.me-doc-cv .me-doc-marca { color: #13233b; flex-basis: 1em; }
+.me-doc-cv .me-doc-card { background: none; border: 0; border-left: 3px solid var(--dourado); border-radius: 0; padding: 0 0 0 12px; margin: 0 0 6px; }
+.me-doc-cv .me-doc-card .me-doc-p { font-size: 0.93rem; line-height: 1.5; margin: 0; }
+.me-doc-cv .me-doc-cols { gap: 0 14px; margin: 0; }
+.me-doc-cv a { color: #1d3557; }

@@ -27,13 +27,39 @@ function aba(nome) {
     }
   };
 }
+// Google Docs de mentira: lê um documento em JSON (MOCK_DOC=/caminho.json, ou exemplo-doc.json) e imita o DocumentApp.
+// Ordem: MOCK_DOC, depois um plano real guardado fora da pasta do site (não vai para o ar), depois o exemplo inventado.
+const docReal = path.join(raiz, "..", "relatorio-entregas", "previa-plano-real.json");
+const arqDoc = process.env.MOCK_DOC || (fs.existsSync(docReal) ? docReal : path.join(__dirname, "exemplo-doc.json"));
+function mkPar(n) {
+  const texto = n.runs.map(r => r.x).join(""), offs = []; let o = 0;
+  n.runs.forEach(r => { offs.push(o); o += r.x.length; });
+  const em = i => { let k = 0; for (let j = 0; j < offs.length; j++) if (offs[j] <= i) k = j; return n.runs[k] || {}; };
+  const obj = { getType: () => n.tipo === "li" ? "LIST_ITEM" : "PARAGRAPH", getText: () => texto, getHeading: () => n.h || "NORMAL",
+    editAsText: () => ({ getTextAttributeIndices: () => offs.slice(), isBold: i => !!em(i).b, getFontSize: i => em(i).sz || null, getLinkUrl: i => em(i).u || null }),
+    asParagraph() { return obj; }, asListItem() { return obj; } };
+  return obj;
+}
+function mkCaixa(filhos) { return { getNumChildren: () => filhos.length, getChild: i => mkEl(filhos[i]) }; }
+function mkEl(n) {
+  if (n.tipo !== "tbl") return mkPar(n);
+  const t = { getType: () => "TABLE", asTable: () => t, getNumRows: () => n.linhas.length,
+    getRow: i => ({ getNumCells: () => n.linhas[i].length, getCell: j => Object.assign(mkCaixa(n.linhas[i][j].filhos), { getBackgroundColor: () => n.linhas[i][j].cor || null }) }) };
+  return t;
+}
+const PDF_EXEMPLO = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF";
+const guardados = {};
 const ctx = {
+  parseInt,
+  DocumentApp: { ElementType: { PARAGRAPH: "PARAGRAPH", LIST_ITEM: "LIST_ITEM", TABLE: "TABLE" },
+    openById: () => { const d = JSON.parse(fs.readFileSync(arqDoc, "utf8")); return { getName: () => d.nome, getBody: () => mkCaixa(d.corpo), getAs: () => ({ getBytes: () => Array.from(Buffer.from(PDF_EXEMPLO)) }) }; } },
+  CacheService: { getScriptCache: () => ({ get: () => null, put: (k, v) => { guardados[k] = v; } }) },
   console, JSON, Date, String, Number, RegExp, Math, Array, Object,
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => abas[n] ? aba(n) : null, insertSheet: n => { abas[n] = []; return aba(n); } }) },
   PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) },
   Session: { getEffectiveUser: () => ({ getEmail: () => "dono@exemplo.com" }) },
-  Utilities: { formatDate: d => new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 19).replace("T", " ") },
+  Utilities: { base64Encode: b => Buffer.from(b).toString("base64"), formatDate: d => new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 19).replace("T", " ") },
   MailApp: { sendEmail: o => console.log("E-MAIL:", o.to || "(dono)", "|", o.subject) },
   ContentService: { MimeType: { JSON: "json" }, createTextOutput: t => ({ getContent: () => t, setMimeType() { return this; } }) }
 };

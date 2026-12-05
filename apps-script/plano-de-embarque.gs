@@ -21,6 +21,7 @@ var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out
 
 function doGet(e) {
   var id = e && e.parameter && e.parameter.painel;
+  if (id && e.parameter.doc) return painelDoc_(String(id), String(e.parameter.doc), String(e.parameter.pdf || "") === "1");
   if (id) return painelLer_(String(id));
   return ContentService.createTextOutput("Plano de Embarque no ar.");
 }
@@ -263,6 +264,167 @@ function painelLer_(id) {
   return resposta_({ ok: true, existe: true, dados: dados, carimbos: String(c("carimbos") || ""), contrato: String(c("contrato") || ""),
     plano_embarque: String(c("plano_embarque") || ""), sua_entrevista: String(c("sua_entrevista") || ""),
     inicio: inicio, fim: fim_(inicio, String(c("plano") || dados.plano || "")) });
+}
+
+/* ---------- Plano de Embarque e Sua Entrevista dentro do painel ----------
+ * O link do Google Doc continua sendo colado na planilha (colunas plano_embarque e sua_entrevista).
+ * O painel pede o conteúdo por aqui e mostra em formato de celular; o aluno não precisa abrir o Google Docs.
+ * ?painel=ID&doc=plano|entrevista        devolve o documento em blocos
+ * ?painel=ID&doc=plano|entrevista&pdf=1  devolve o PDF do mesmo documento
+ * Precisa da permissão de ler documentos (o Google pede na primeira execução de testarDoc). */
+function idDoc_(link) {
+  var m = /docs\.google\.com\/document\/d\/([A-Za-z0-9_-]{20,})/.exec(String(link || ""));
+  return m ? m[1] : "";
+}
+
+function painelDoc_(id, qual, pdf) {
+  if (!idPainelValido_(id)) return resposta_({ ok: false, erro: "id" });
+  var aba = abaPainel_();
+  var n = linhaPainel_(aba, id);
+  if (!n) return resposta_({ ok: false, erro: "id" });
+  var l = aba.getRange(n, 1, 1, COL_PAINEL.length).getValues()[0];
+  if (l[COL_PAINEL.indexOf("situacao")] === "expirado") return resposta_({ ok: false, erro: "expirado" });
+  var docId = idDoc_(l[COL_PAINEL.indexOf(qual === "entrevista" ? "sua_entrevista" : "plano_embarque")]);
+  if (!docId) return resposta_({ ok: false, erro: "sem_doc" });
+  try {
+    if (pdf) {
+      var d = DocumentApp.openById(docId);
+      return resposta_({ ok: true, nome: d.getName().replace(/[\\\/:*?"<>|]+/g, " ") + ".pdf",
+        b64: Utilities.base64Encode(d.getAs("application/pdf").getBytes()) });
+    }
+    var cache = CacheService.getScriptCache(), chave = "doc3-" + docId, guardado = cache.get(chave);
+    if (guardado) return ContentService.createTextOutput(guardado).setMimeType(ContentService.MimeType.JSON);
+    var doc = DocumentApp.openById(docId);
+    var saida = JSON.stringify({ ok: true, titulo: doc.getName(), secoes: secoesDoc_(blocosDoc_(doc.getBody())) });
+    if (saida.length < 95000) cache.put(chave, saida, 300); // 5 minutos: uma correção no Doc aparece no painel em seguida
+    return ContentService.createTextOutput(saida).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    console.error(err);
+    return resposta_({ ok: false, erro: "leitura" });
+  }
+}
+
+/* Um parágrafo vira { x: texto, r: [[trecho, negrito, link]], tam: tamanho da fonte, tudoNegrito } */
+function trechosDoc_(p) {
+  var texto = p.getText();
+  if (!String(texto).replace(/\s/g, "")) return null;
+  var t = p.editAsText(), cortes = t.getTextAttributeIndices(), r = [], tudo = true, tam = null;
+  if (!cortes.length || cortes[0] !== 0) cortes.unshift(0);
+  cortes.forEach(function (ini, i) {
+    var fim = i + 1 < cortes.length ? cortes[i + 1] : texto.length, pedaco = texto.slice(ini, fim);
+    if (!pedaco) return;
+    var neg = false, link = "", sz = null;
+    try { neg = t.isBold(ini) === true; } catch (x) {}
+    try { link = t.getLinkUrl(ini) || ""; } catch (x) {}
+    try { sz = t.getFontSize(ini); } catch (x) {}
+    if (tam == null && sz) tam = sz;
+    if (!neg && pedaco.replace(/\s/g, "")) tudo = false;
+    if (!/^https?:\/\//.test(link)) link = "";
+    var ult = r[r.length - 1];
+    if (ult && ult[1] === (neg ? 1 : 0) && ult[2] === link) ult[0] += pedaco; else r.push([pedaco, neg ? 1 : 0, link]);
+  });
+  return { x: texto.replace(/\s+$/, ""), r: r, tam: tam, tudoNegrito: tudo };
+}
+
+function blocoParagrafo_(p, ehLista) {
+  var f = trechosDoc_(p);
+  if (!f) return null;
+  var x = f.x.replace(/^\s+/, ""), titulo = null;
+  try { titulo = String(p.getHeading()); } catch (e) {}
+  if (titulo && titulo !== "NORMAL" && titulo !== "Normal") {
+    return { t: "h", n: /TITLE|HEADING1|Heading 1/i.test(titulo) && !/SUB/i.test(titulo) ? 1 : /HEADING2|Heading 2/i.test(titulo) ? 2 : 3, x: x };
+  }
+  if (ehLista) return { t: "li", r: f.r };
+  if (f.tam >= 18 && /^\d{1,2}$/.test(x)) return { t: "num", x: x };
+  if (f.tam >= 14) return { t: "h", n: f.tam >= 18 ? 1 : 2, x: x };
+  var marca = /^(\d{1,2})[.)]\s+/.exec(x) || /^([☐☑✓•\-–])\s+/.exec(x);
+  if (marca) {
+    var corte = f.x.indexOf(marca[0]) + marca[0].length, resto = [], pulo = corte;
+    f.r.forEach(function (t) { // tira o marcador do começo, mantendo negrito e links do resto
+      if (pulo >= t[0].length) { pulo -= t[0].length; return; }
+      resto.push([t[0].slice(pulo), t[1], t[2]]); pulo = 0;
+    });
+    return { t: "li", r: resto, m: /^\d/.test(marca[1]) ? marca[1] : /[☐☑✓]/.test(marca[1]) ? "check" : "" };
+  }
+  if (f.tudoNegrito && x.length <= 70 && !/[.;,!?]$/.test(x)) return { t: "h", n: 3, x: x };
+  return { t: "p", r: f.r };
+}
+
+function corCartao_(cor) {
+  var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(cor || ""));
+  if (!m) return "";
+  var r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+  if ((r * 299 + g * 587 + b * 114) / 1000 < 110) return "escuro";
+  if (r > 245 && g > 245 && b > 245) return "";
+  if (r - b > 10) return "destaque";
+  if (b - r > 5) return "info";
+  return "neutro";
+}
+
+function blocosCaixa_(caixa) {
+  var out = [], tipos = DocumentApp.ElementType;
+  for (var i = 0; i < caixa.getNumChildren(); i++) {
+    var f = caixa.getChild(i), tipo = f.getType(), b = null;
+    if (tipo === tipos.PARAGRAPH) b = blocoParagrafo_(f.asParagraph(), false);
+    else if (tipo === tipos.LIST_ITEM) b = blocoParagrafo_(f.asListItem(), true);
+    else if (tipo === tipos.TABLE) b = blocoTabela_(f.asTable());
+    if (b) out.push(b);
+  }
+  return out;
+}
+
+function blocoTabela_(tab) {
+  var linhas = [], cores = [];
+  for (var i = 0; i < tab.getNumRows(); i++) {
+    var lin = tab.getRow(i), cels = [], cs = [];
+    for (var j = 0; j < lin.getNumCells(); j++) {
+      var cel = lin.getCell(j), cor = "";
+      try { cor = corCartao_(cel.getBackgroundColor()); } catch (x) {}
+      cels.push(blocosCaixa_(cel)); cs.push(cor);
+    }
+    linhas.push(cels); cores.push(cs);
+  }
+  if (!linhas.length) return null;
+  if (linhas.length === 1 && linhas[0].length === 1) return linhas[0][0].length ? { t: "card", cor: cores[0][0] || "neutro", b: linhas[0][0] } : null;
+  if (linhas.length === 1) return { t: cores[0][0] === "escuro" ? "stats" : "cols", c: linhas[0] };
+  var texto = function (blocos) { return blocos.map(function (b) { return b.x || (b.r || []).map(function (t) { return t[0]; }).join(""); }).join(" "); };
+  return { t: "tab", h: linhas[0].map(texto), l: linhas.slice(1) };
+}
+
+function blocosDoc_(corpo) { return blocosCaixa_(corpo); }
+
+/* Separa em seções: o número grande ("01") seguido do título abre uma seção. Sem número, separa pelos títulos maiores. */
+function secoesDoc_(blocos) {
+  var secoes = [{ titulo: "Resumo", num: "", b: [] }], temNum = blocos.some(function (b) { return b.t === "num"; });
+  var h1s = blocos.filter(function (b) { return b.t === "h" && b.n === 1; }).length;
+  for (var i = 0; i < blocos.length; i++) {
+    var b = blocos[i], prox = blocos[i + 1];
+    if (b.t === "num") {
+      var tit = prox && prox.t === "h" ? prox.x : "Parte " + b.x;
+      if (prox && prox.t === "h") i++;
+      secoes.push({ titulo: tit, num: b.x, b: [] });
+    } else if (!temNum && h1s > 2 && b.t === "h" && b.n === 1 && secoes[secoes.length - 1].b.length) {
+      secoes.push({ titulo: b.x, num: "", b: [] });
+    } else secoes[secoes.length - 1].b.push(b);
+  }
+  return secoes.filter(function (s) { return s.b.length; });
+}
+
+/* Rode uma vez no editor depois de colar esta versão: o Google pede a permissão de ler documentos.
+ * Usa o primeiro aluno que tiver Plano de Embarque na planilha e mostra o resumo no registro. */
+function testarDoc() {
+  var aba = abaPainel_(), ult = aba.getLastRow();
+  if (ult < 2) { console.log("Nenhum aluno na aba Painel."); return; }
+  var linhas = aba.getRange(2, 1, ult - 1, COL_PAINEL.length).getValues(), j = COL_PAINEL.indexOf("plano_embarque");
+  for (var i = 0; i < linhas.length; i++) {
+    if (!idDoc_(linhas[i][j])) continue;
+    var r = JSON.parse(painelDoc_(String(linhas[i][0]), "plano", false).getContent());
+    console.log(r.ok ? "Leu: " + r.titulo + " | seções: " + r.secoes.map(function (s) { return s.titulo + " (" + s.b.length + ")"; }).join(", ") : "Falhou: " + r.erro);
+    var p = JSON.parse(painelDoc_(String(linhas[i][0]), "plano", true).getContent());
+    console.log(p.ok ? "PDF: " + p.nome + " | " + Math.round(p.b64.length * 0.75 / 1024) + " KB" : "PDF falhou: " + p.erro);
+    return;
+  }
+  console.log("Nenhuma linha com link de Google Doc na coluna plano_embarque.");
 }
 
 function painelSalvar_(c) {

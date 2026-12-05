@@ -243,7 +243,9 @@
     (filhos || []).forEach(function (f) { if (f) n.appendChild(typeof f === "string" ? document.createTextNode(f) : f); });
     return n;
   }
-  function endpoint() { return new URLSearchParams(location.search).get("endpoint") || window.ME_ENDPOINT; }
+  function endpoint() { // na prévia local nunca fala com a planilha de verdade
+    return new URLSearchParams(location.search).get("endpoint") || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "/exec" : window.ME_ENDPOINT);
+  }
   function novoId() {
     var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a);
     return "me-" + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
@@ -349,6 +351,150 @@
   }
   function seloNovo(url) { return ehNovo(url) ? el("i", { class: "me-novo", text: "Novo" }) : null; }
 
+  /* ---------- Plano de Embarque e Sua Entrevista dentro do painel ---------- */
+  var docsLidos = {};
+  function ehGoogleDoc(link) { return /docs\.google\.com\/document\/d\/[A-Za-z0-9_-]{20,}/.test(link); }
+  function urlDoc(qual, pdf) {
+    var url = endpoint();
+    return url + (url.indexOf("?") > -1 ? "&" : "?") + "painel=" + encodeURIComponent(estado.id) + "&doc=" + qual + (pdf ? "&pdf=1" : "");
+  }
+  function cartaoDoc(qual, link, titulo, texto) {
+    var dentro = [el("span", null, [el("b", { text: titulo }, [seloNovo(link)]), el("small", { text: texto + (ehGoogleDoc(link) && endpoint() ? " Toque para ler aqui." : " Toque para abrir.") })])];
+    if (!ehGoogleDoc(link) || !endpoint()) return externo(el("a", { class: "me-contrato", href: link }, dentro));
+    return el("button", { type: "button", class: "me-contrato me-contrato-doc", onclick: function () { abrirDoc(qual, link, titulo); } }, dentro);
+  }
+  function nomeParte(t) { t = String(t || "").trim(); return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; }
+  function trechos(pai, r) {
+    (r || []).forEach(function (t) {
+      var no = t[2] ? externo(el("a", { href: t[2], text: t[0] })) : t[1] ? el("b", { text: t[0] }) : document.createTextNode(t[0]);
+      if (t[2] && t[1]) no.style.fontWeight = "800";
+      pai.appendChild(no);
+    });
+    return pai;
+  }
+  function textoBloco(b) { return String(b.x || (b.r || []).map(function (t) { return t[0]; }).join("")).trim(); }
+  /* Capa: os títulos do começo do documento viram um cabeçalho só. Currículo: do nome em diante vira uma folha clara, como o currículo impresso. */
+  function folhaDoc(folha, s, primeira) {
+    var b = s.b, i = 0;
+    if (primeira) {
+      var capa = el("div", { class: "me-doc-capa" });
+      while (i < b.length && i < 7 && (b[i].t === "h" || (i > 0 && (b[i].t === "stats" || b[i].t === "p")))) i++;
+      if (i) { blocosDoc(capa, b.slice(0, i)); folha.appendChild(capa); }
+    }
+    var cv = -1;
+    if (/curr[ií]culo/i.test(s.titulo)) for (var k = i; k < b.length; k++) if (b[k].t === "h" && b[k].n < 3) { cv = k; break; }
+    if (cv < 0) { blocosDoc(folha, b.slice(i)); return; }
+    var fim = b.length;
+    while (fim > cv && b[fim - 1].t === "card" && b[fim - 1].cor !== "destaque") fim--;
+    blocosDoc(folha, b.slice(i, cv));
+    folha.appendChild(blocosDoc(el("div", { class: "me-doc-cv" }), b.slice(cv, fim)));
+    blocosDoc(folha, b.slice(fim));
+  }
+  function blocosDoc(pai, blocos) {
+    var lista = null;
+    (blocos || []).forEach(function (b) {
+      if (b.t !== "li") lista = null;
+      if (b.t === "h") pai.appendChild(el(b.n === 3 ? "h4" : "h3", { class: "me-doc-h" + b.n, text: b.x }));
+      else if (b.t === "p") {
+        var forte = b.r.every(function (t) { return t[1] || !t[0].replace(/\s/g, ""); });
+        pai.appendChild(trechos(el("p", { class: "me-doc-p" + (forte ? " me-doc-forte" : "") }), b.r));
+      }
+      else if (b.t === "li") {
+        if (!lista) { lista = el("ul", { class: "me-doc-lista" }); pai.appendChild(lista); }
+        lista.appendChild(el("li", null, [el("span", { class: "me-doc-marca", "aria-hidden": "true", text: b.m === "check" ? "☐" : b.m ? b.m + "." : "•" }), trechos(el("span"), b.r)]));
+      }
+      else if (b.t === "card") pai.appendChild(blocosDoc(el("div", { class: "me-doc-card me-doc-" + (b.cor || "neutro") }), b.b));
+      else if (b.t === "stats" || b.t === "cols") {
+        var sigla = b.t === "stats" && b.c.every(function (c) { return c[0] && textoBloco(c[0]).length <= 2; });
+        pai.appendChild(el("div", { class: "me-doc-" + b.t + (sigla ? " me-doc-sigla" : "") }, b.c.map(function (c) { return blocosDoc(el("div"), c); })));
+      }
+      else if (b.t === "tab") {
+        var duas = b.h.length === 2, tab = el("div", { class: "me-doc-tab" });
+        if (duas) tab.appendChild(el("p", { class: "me-doc-tab-cab", text: b.h[0] + " → " + b.h[1] }));
+        b.l.forEach(function (lin) {
+          var cx = el("div", { class: "me-doc-linha" });
+          lin.forEach(function (cel, j) {
+            if (!cel.length) return;
+            var parte = el("div", { class: j === 0 ? "me-doc-linha-tit" : "me-doc-linha-item" });
+            if (!duas && b.h[j]) parte.appendChild(el("small", { text: b.h[j] }));
+            cx.appendChild(blocosDoc(parte, cel));
+          });
+          tab.appendChild(cx);
+        });
+        pai.appendChild(tab);
+      }
+    });
+    return pai;
+  }
+  function abrirDoc(qual, link, titulo) {
+    irPara("doc");
+    var cx = $("me-doc"); cx.innerHTML = "";
+    cx.appendChild(el("button", { type: "button", class: "me-doc-voltar", text: "‹ Voltar ao painel", onclick: function () { irPara("trilha"); } }));
+    cx.appendChild(el("h2", { text: titulo }));
+    var corpo = el("div", { class: "me-doc-corpo" }); cx.appendChild(corpo);
+    if (docsLidos[qual]) { desenharDoc(corpo, qual, docsLidos[qual]); return; }
+    corpo.appendChild(el("p", { class: "me-dica", role: "status", text: "Abrindo o seu documento..." }));
+    fetch(urlDoc(qual)).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok || !r.secoes || !r.secoes.length) throw new Error("doc");
+      docsLidos[qual] = r; corpo.innerHTML = ""; desenharDoc(corpo, qual, r);
+    }).catch(function () {
+      corpo.innerHTML = "";
+      corpo.appendChild(el("p", { class: "me-dica", text: "Não consegui abrir aqui agora. Confira a internet e tente de novo, ou abra o documento pelo botão abaixo." }));
+      corpo.appendChild(externo(el("a", { class: "btn btn-secundario", href: link, text: "Abrir o documento" })));
+    });
+  }
+  function desenharDoc(corpo, qual, r) {
+    var pdf = el("button", { type: "button", class: "btn btn-secundario me-doc-pdf", text: "Baixar em PDF" });
+    var aviso = el("p", { class: "me-salvo", "aria-live": "polite" });
+    pdf.addEventListener("click", function () { baixarPdf(qual, pdf, aviso); });
+    var abas = el("div", { class: "me-doc-abas", role: "tablist", "aria-label": "Partes do documento" });
+    var folha = el("div", { class: "me-doc-folha" });
+    function mostrar(i, rolar) {
+      var s = r.secoes[i]; folha.innerHTML = "";
+      Array.prototype.forEach.call(abas.children, function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); if (j === i && b.scrollIntoView && rolar) b.scrollIntoView({ block: "nearest", inline: "center" }); });
+      if (s.num) folha.appendChild(el("p", { class: "me-doc-num", text: "Parte " + Number(s.num) + " de " + (r.secoes.length - 1) }));
+      if (i > 0) folha.appendChild(el("h3", { class: "me-doc-h1", text: nomeParte(s.titulo) }));
+      folhaDoc(folha, s, i === 0);
+      if (r.secoes[i + 1]) folha.appendChild(el("button", { type: "button", class: "btn me-doc-prox", text: "Continuar: " + nomeParte(r.secoes[i + 1].titulo) + " ›", onclick: function () { mostrar(i + 1, true); window.scrollTo(0, 0); } }));
+    }
+    r.secoes.forEach(function (s, i) {
+      abas.appendChild(el("button", { type: "button", role: "tab", text: nomeParte(s.titulo), onclick: function () { mostrar(i, false); } }));
+    });
+    corpo.appendChild(pdf); corpo.appendChild(aviso);
+    if (r.secoes.length > 1) corpo.appendChild(abas);
+    corpo.appendChild(folha);
+    mostrar(0, false);
+  }
+  function baixarPdf(qual, botao, aviso) {
+    if (botao._arq) { entregarPdf(botao._arq, aviso); return; }
+    botao.disabled = true; botao.textContent = "Preparando o PDF..."; aviso.textContent = "";
+    fetch(urlDoc(qual, true)).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok || !r.b64) throw new Error("pdf");
+      var bin = atob(r.b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var arq; try { arq = new File([bytes], r.nome, { type: "application/pdf" }); } catch (e) { arq = new Blob([bytes], { type: "application/pdf" }); arq.name = r.nome; }
+      botao._arq = arq; botao.disabled = false;
+      // No celular, compartilhar ou salvar exige um toque logo antes: o botão muda e a pessoa toca de novo.
+      if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [arq] })) { botao.textContent = "PDF pronto: toque para salvar"; aviso.textContent = "Toque de novo para salvar ou enviar o PDF."; }
+      else { botao.textContent = "Baixar em PDF"; entregarPdf(arq, aviso); }
+    }).catch(function () {
+      botao.disabled = false; botao.textContent = "Baixar em PDF";
+      aviso.textContent = "Não consegui gerar o PDF agora. Tente de novo em instantes.";
+    });
+  }
+  function entregarPdf(arq, aviso) {
+    function baixar() {
+      var a = document.createElement("a"), u = URL.createObjectURL(arq);
+      a.href = u; a.download = arq.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      aviso.textContent = "PDF baixado: " + arq.name;
+    }
+    if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [arq] })) {
+      navigator.share({ files: [arq], title: arq.name }).then(function () { aviso.textContent = ""; })
+        .catch(function (e) { if (!e || e.name !== "AbortError") baixar(); });
+    } else baixar();
+  }
+
   function desenharTopo() {
     var d = estado.dados;
     $("me-plano").textContent = d.plano.replace("Consultoria ", "");
@@ -372,8 +518,8 @@
     var cx = $("me-contrato"); cx.innerHTML = "";
     if (contrato || planoLink || entrevistaLink) cx.appendChild(el("h3", { class: "me-docs-titulo", text: "Seus documentos" }));
     if (contrato) cx.appendChild(externo(el("a", { class: "me-contrato", href: contrato }, [el("span", null, [el("b", { text: "Seu contrato" }, [seloNovo(contrato)]), el("small", { text: "Toque para abrir e assinar." })])])));
-    if (planoLink) cx.appendChild(externo(el("a", { class: "me-contrato", href: planoLink }, [el("span", null, [el("b", { text: "Seu Plano de Embarque" }, [seloNovo(planoLink)]), el("small", { text: "O documento da sua consultoria. Toque para abrir." })])])));
-    if (entrevistaLink) cx.appendChild(externo(el("a", { class: "me-contrato", href: entrevistaLink }, [el("span", null, [el("b", { text: "Sua Entrevista" }, [seloNovo(entrevistaLink)]), el("small", { text: "As perguntas e respostas para treinar. Toque para abrir." })])])));
+    if (planoLink) cx.appendChild(cartaoDoc("plano", planoLink, "Seu Plano de Embarque", "O plano da sua consultoria."));
+    if (entrevistaLink) cx.appendChild(cartaoDoc("entrevista", entrevistaLink, "Sua Entrevista", "As perguntas e respostas para treinar."));
     var total = 0, ok = 0;
     ETAPAS.forEach(function (e) { e.itens.forEach(function (it) { total++; if (feito(it)) ok++; }); });
     var pct = Math.round(ok / total * 100);
