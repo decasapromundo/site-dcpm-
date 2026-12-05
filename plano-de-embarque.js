@@ -100,7 +100,17 @@
     ]}
   ];
 
-  var estado = { etapa: 0, dados: { experiencias: [novaExp()] }, id: "" };
+  /* Variação do formulário (ex.: formulario-entrevista.js). Sem window.PE_FORM, fica o Plano de Embarque inteiro. */
+  var FORM = window.PE_FORM || {};
+  if (FORM.chave) CHAVE = FORM.chave;
+  if (FORM.etapas) ETAPAS = FORM.etapas(ETAPAS);
+  function dadosIniciais() {
+    var d = { experiencias: [novaExp()] }, extra = FORM.dados ? FORM.dados() : {};
+    Object.keys(extra).forEach(function (k) { d[k] = extra[k]; });
+    return d;
+  }
+
+  var estado = { etapa: 0, dados: dadosIniciais(), id: "" };
 
   function novaExp() { return { cargo: "", empresa: "", local: "", mes_ini: "", ano_ini: "", mes_fim: "", ano_fim: "", atual: false, tipo: "Contínuo", tarefas: "", marcante: "" }; }
 
@@ -144,7 +154,7 @@
     var corpo = $("pe-corpo"); corpo.innerHTML = "";
     et.campos.forEach(function (c) { if (visivel(c)) corpo.appendChild(campo(c)); });
     $("pe-voltar").hidden = false;
-    $("pe-avancar").textContent = estado.etapa === ETAPAS.length - 1 ? "Enviar meu Plano de Embarque" : "Continuar";
+    $("pe-avancar").textContent = estado.etapa === ETAPAS.length - 1 ? (FORM.enviar || "Enviar meu Plano de Embarque") : "Continuar";
     var pct = Math.round((estado.etapa / ETAPAS.length) * 100);
     $("pe-progresso").hidden = false;
     $("pe-progresso").setAttribute("aria-valuenow", pct);
@@ -391,14 +401,14 @@
     $("pe-etapa").hidden = true; $("pe-final").hidden = false;
     $("pe-progresso-barra").style.width = "100%"; $("pe-progresso").setAttribute("aria-valuenow", 100);
     var nome = (estado.dados.nome || "").trim().split(/\s+/)[0] || "";
-    $("pe-final-titulo").textContent = (nome ? "Pronto, " + nome + ". " : "Pronto. ") + "Seu Plano de Embarque entrou em produção.";
+    $("pe-final-titulo").textContent = (nome ? "Pronto, " + nome + ". " : "Pronto. ") + (FORM.final || "Seu Plano de Embarque entrou em produção.");
     window.scrollTo(0, 0); $("pe-final-titulo").focus();
   }
 
   /* ---------- início ---------- */
   function novoId() { return "pe-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
   function comecar(manter) {
-    if (!manter) { estado = { etapa: 0, dados: { experiencias: [novaExp()] }, id: novoId(), inicio: Date.now() }; }
+    if (!manter) { estado = { etapa: 0, dados: dadosIniciais(), id: novoId(), inicio: Date.now() }; }
     salvar(); mostrarEtapa();
   }
 
