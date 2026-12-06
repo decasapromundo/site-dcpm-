@@ -182,7 +182,7 @@
     ["avancado", "Avançado", "Converso sem travar.", "Situação a bordo", "Responda em inglês, em voz alta, por 30 segundos, sem ler."]
   ];
 
-  var ONDE = ["ISMBR", "Infinity Brazil", "MSC (site da companhia)", "Corazul (site da companhia)", "Cast-A-Way", "Outra"];
+  var ONDE = ["ISMBR", "Infinity Brazil", "MSC (site da companhia)", "Cast-A-Way", "Outra"];
   var STATUS_CAND = ["Enviada", "Entrevista marcada", "Aprovado", "Não passou"];
   var CHECK_ENTREVISTA = [
     ["cam", "Testei a webcam e a internet"],
@@ -214,7 +214,6 @@
       ["ISMBR", "Agência. Costa, Disney e outras.", "https://ismbr.com.br/"],
       ["Infinity Brazil", "Agência. Costa e outras.", "https://infinitybrazil.com.br/"],
       ["MSC Cruises", "Candidatura direta, pelo site da companhia.", "https://careers.msccruises.com/gb/en"],
-      ["Corazul", "Candidatura direta, pelo site da companhia.", "https://corazulcruceros.es/pt-br/trabalhe-connosco/"],
       ["Cast-A-Way", "Agência internacional.", "https://cast-a-way.com/"]
     ], "Em novembro de 2026, Royal Caribbean, Carnival, Norwegian e Princess não estão contratando brasileiros. Se você foi reprovado em uma agência, a espera para reaplicar é de 6 meses."],
     ["Antes de embarcar", [
