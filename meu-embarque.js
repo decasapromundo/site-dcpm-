@@ -827,6 +827,68 @@
     window.scrollTo(0, 0);
   }
 
+
+  /* Tour de primeiro acesso: aparece uma vez por aparelho, logo depois que o painel abre. Dá para rever na aba Links. */
+  var PASSOS_TOUR = [
+    [".me-cartao", "Seu cartão de embarque", "Aqui ficam a sua meta, o cargo que você quer e quanto tempo falta. Cada carimbo do passaporte aparece aqui quando você chega a uma etapa."],
+    ["#me-contrato", "Seus documentos da consultoria", "O contrato e o seu Plano de Embarque aparecem aqui assim que ficam prontos. O plano abre dentro do painel e dá para baixar em PDF.", function (n) { return n.children.length > 0; }],
+    ["#me-proximo", "Seu próximo passo", "Um passo por vez. Fez? Marque como feito e o próximo aparece. Logo abaixo está a trilha inteira, etapa por etapa."],
+    ['#me-nav [data-ir="pratica"]', "Prática", "Um treino curto por dia, no seu nível de inglês, e as simulações de entrevista."],
+    ['#me-nav [data-ir="candidaturas"]', "Candidaturas", "Anote cada candidatura assim que enviar. É por aqui que eu acompanho quem responde."],
+    ['#me-nav [data-ir="documentos"]', "Documentos", "Marque como está cada documento seu hoje e atualize quando mudar."],
+    ['#me-nav [data-ir="links"]', "Links", "Os links úteis e o passo a passo para colocar o painel na tela do celular, como um aplicativo."]
+  ];
+  function tourVisto() { try { return localStorage.getItem(CHAVE + "-tour") === "1"; } catch (e) { return true; } }
+  function iniciarTour() {
+    if (document.querySelector(".me-tour")) return;
+    irPara("trilha");
+    var passos = PASSOS_TOUR.filter(function (p) { var n = document.querySelector(p[0]); return n && n.getClientRects().length && (!p[3] || p[3](n)); });
+    if (!passos.length) return;
+    var luz = el("div", { class: "me-tour-luz", "aria-hidden": "true" });
+    var titulo = el("h3", { id: "me-tour-titulo" }), texto = el("p"), conta = el("small", { class: "me-tour-conta" });
+    var voltar = el("button", { type: "button", class: "btn btn-secundario", text: "Voltar" });
+    var seguir = el("button", { type: "button", class: "btn" });
+    var pular = el("button", { type: "button", class: "me-tour-pular", text: "Pular o tour" });
+    var balao = el("div", { class: "me-tour-balao", role: "dialog", "aria-modal": "true", "aria-labelledby": "me-tour-titulo" },
+      [conta, titulo, texto, el("div", { class: "me-acoes" }, [voltar, seguir]), pular]);
+    var capa = el("div", { class: "me-tour" }, [luz, balao]);
+    document.body.appendChild(capa);
+    var i = 0, alvo = null;
+    function posicionar() {
+      if (!alvo) return;
+      var r = alvo.getBoundingClientRect(), m = 6, vh = window.innerHeight;
+      luz.style.top = (r.top - m) + "px"; luz.style.left = (r.left - m) + "px";
+      luz.style.width = (r.width + m * 2) + "px"; luz.style.height = (r.height + m * 2) + "px";
+      var h = balao.offsetHeight, emBaixo = r.bottom + 14 + h <= vh - 8 || r.top < vh / 2;
+      var topo = emBaixo ? r.bottom + 14 : r.top - 14 - h;
+      balao.style.top = Math.max(8, Math.min(topo, vh - h - 8)) + "px";
+    }
+    function mostrar(n) {
+      i = n; var p = passos[i];
+      alvo = document.querySelector(p[0]);
+      conta.textContent = (i + 1) + " de " + passos.length;
+      titulo.textContent = p[1]; texto.textContent = p[2];
+      voltar.hidden = i === 0;
+      seguir.textContent = i === passos.length - 1 ? "Começar" : "Próximo";
+      if (alvo.closest("#me-nav")) posicionar();
+      else { alvo.scrollIntoView({ block: "center" }); setTimeout(posicionar, 60); }
+      posicionar(); seguir.focus();
+    }
+    function fechar() {
+      try { localStorage.setItem(CHAVE + "-tour", "1"); } catch (e) {}
+      window.removeEventListener("resize", posicionar); window.removeEventListener("scroll", posicionar, true);
+      document.removeEventListener("keydown", tecla);
+      capa.remove(); window.scrollTo(0, 0);
+    }
+    function tecla(ev) { if (ev.key === "Escape") fechar(); }
+    seguir.addEventListener("click", function () { if (i < passos.length - 1) mostrar(i + 1); else fechar(); });
+    voltar.addEventListener("click", function () { if (i > 0) mostrar(i - 1); });
+    pular.addEventListener("click", fechar);
+    window.addEventListener("resize", posicionar); window.addEventListener("scroll", posicionar, true);
+    document.addEventListener("keydown", tecla);
+    mostrar(0);
+  }
+
   function abrirPainel() {
     $("me-entrada").hidden = true; $("me-painel").hidden = false; $("me-nav").hidden = false;
     var u = new URL(location.href); if (u.searchParams.get("a") !== estado.id) { u.searchParams.set("a", estado.id); history.replaceState(null, "", u); }
@@ -834,6 +896,7 @@
     desenharTudo();
     desenharAvisos(null);
     iniciarPush().then(function (os) { try { os.login(estado.id); } catch (e) {} desenharAvisos(os); });
+    if (!tourVisto()) setTimeout(iniciarTour, 400);
   }
 
   /* Avisos no celular (OneSignal). Só liga no endereço oficial do site, que é o que está cadastrado lá. */
@@ -937,6 +1000,7 @@
       fecharMeta(); mudou(); desenharTopo();
     });
     document.querySelectorAll("#me-nav button").forEach(function (b) { b.addEventListener("click", function () { irPara(b.dataset.ir); }); });
+    $("me-rever-tour").addEventListener("click", iniciarTour);
     $("me-copiar").addEventListener("click", function () {
       var link = location.origin + location.pathname + "?a=" + estado.id;
       (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () {
