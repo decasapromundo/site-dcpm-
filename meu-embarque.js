@@ -9,6 +9,14 @@
   var APOSTILA = "https://t2e.alpaclass.com/curso/4yRppO/aula/HXcBhH";
   var PLANOS = ["Consultoria RADAR Sprint", "Consultoria RADAR Premium", "Consultoria RADAR VIP"];
   var NOMES_CARIMBO = ["Plano de Embarque pronto", "Primeira aplicação", "Entrevista marcada", "Aprovação na entrevista", "Embarque marcado", "A bordo"];
+  var COMO_CARIMBO = [
+    "Sai quando o seu Plano de Embarque fica pronto e aparece aqui no painel.",
+    "Sai quando você envia a sua primeira candidatura. Registre na aba Candidaturas.",
+    "Sai quando uma companhia ou agência marca a sua entrevista. Me conta no grupo.",
+    "Sai quando chega a aprovação da sua entrevista. Me conta no grupo assim que receber a resposta.",
+    "Sai quando a sua data de embarque é marcada.",
+    "Sai no dia em que você embarca. Manda uma foto no grupo."
+  ];
 
   /* A trilha segue os 7 cursos da fileira Consultoria RADAR na Alpa Class.
      auto: item marcado sozinho a partir do que o aluno registra em outra aba. */
@@ -503,10 +511,20 @@
     var dias = diasAte(d.meta), abordo = carimbos.indexOf(6) > -1;
     $("me-faltam-rot").textContent = abordo ? "Situação" : dias > 0 ? "Faltam" : "Meta";
     $("me-faltam").textContent = abordo ? "A bordo" : dias == null ? "A definir" : dias > 0 ? dias + (dias === 1 ? " dia" : " dias") : "É agora";
+    var prox = -1; NOMES_CARIMBO.some(function (n, i) { if (carimbos.indexOf(i + 1) < 0) { prox = i; return true; } return false; });
+    $("me-carimbos-conta").textContent = carimbos.length + " de 6";
+    $("me-carimbo-info").textContent = prox < 0 ? "Você tem os seis carimbos. Bom embarque!" : "Próximo: " + NOMES_CARIMBO[prox];
     var p = $("me-passaporte"); p.innerHTML = "";
     NOMES_CARIMBO.forEach(function (nome, i) {
-      var tem = carimbos.indexOf(i + 1) > -1;
-      p.appendChild(el("div", { class: "me-carimbo" + (tem ? " tem" : ""), role: "img", "aria-label": "Carimbo " + (i + 1) + ", " + nome + (tem ? ": conquistado" : ": ainda não"), title: nome, text: String(i + 1) }));
+      var tem = carimbos.indexOf(i + 1) > -1, estadoTxt = tem ? "Conquistado" : i === prox ? "Próximo carimbo" : "Etapa " + (i + 1);
+      p.appendChild(el("li", { class: "me-parada" + (tem ? " tem" : "") + (i === prox ? " prox" : "") }, [
+        el("div", { class: "me-parada-selo" }, [el("img", { src: "assets/carimbos/carimbo-" + (i + 1) + ".png", alt: "", width: "180", height: "180" })]),
+        el("div", { class: "me-parada-txt" }, [
+          el("small", { text: estadoTxt }),
+          el("h3", { text: nome }),
+          el("p", { text: COMO_CARIMBO[i] })
+        ])
+      ]));
     });
     var fim = prazo.fim || fimDe(d.inicio, d.plano), pz = $("me-prazo"); pz.innerHTML = ""; pz.hidden = !fim;
     if (fim) {
@@ -524,7 +542,7 @@
     var pct = Math.round(ok / total * 100);
     $("me-barra").setAttribute("aria-valuenow", pct);
     $("me-barra").firstElementChild.style.width = pct + "%";
-    $("me-barra-texto").textContent = ok + " de " + total + " passos feitos. Carimbos no passaporte: " + carimbos.length + " de 6.";
+    $("me-barra-texto").textContent = ok + " de " + total + " passos feitos.";
   }
 
   function desenharProximo() {
@@ -830,7 +848,7 @@
 
   /* Tour de primeiro acesso: aparece uma vez por aparelho, logo depois que o painel abre. Dá para rever na aba Links. */
   var PASSOS_TOUR = [
-    [".me-cartao", "Seu cartão de embarque", "Aqui ficam a sua meta, o cargo que você quer e quanto tempo falta. Cada carimbo do passaporte aparece aqui quando você chega a uma etapa."],
+    [".me-cartao", "Seu cartão de embarque", "Aqui ficam a sua meta, o cargo que você quer e quanto tempo falta. Embaixo, o seu passaporte: a cada etapa que você vence, ganha um carimbo."],
     ["#me-contrato", "Seus documentos da consultoria", "O contrato e o seu Plano de Embarque aparecem aqui assim que ficam prontos. O plano abre dentro do painel e dá para baixar em PDF.", function (n) { return n.children.length > 0; }],
     ["#me-proximo", "Seu próximo passo", "Um passo por vez. Fez? Marque como feito e o próximo aparece. Logo abaixo está a trilha inteira, etapa por etapa."],
     ['#me-nav [data-ir="pratica"]', "Prática", "Um treino curto por dia, no seu nível de inglês, e as simulações de entrevista."],
@@ -1001,6 +1019,8 @@
     });
     document.querySelectorAll("#me-nav button").forEach(function (b) { b.addEventListener("click", function () { irPara(b.dataset.ir); }); });
     $("me-rever-tour").addEventListener("click", iniciarTour);
+    $("me-abrir-passaporte").addEventListener("click", function () { irPara("passaporte"); });
+    $("me-passaporte-voltar").addEventListener("click", function () { irPara("trilha"); });
     $("me-copiar").addEventListener("click", function () {
       var link = location.origin + location.pathname + "?a=" + estado.id;
       (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () {

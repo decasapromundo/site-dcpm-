@@ -24,8 +24,6 @@
 .me-cartao-pe::before, .me-cartao-pe::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--azul-escuro); }
 .me-cartao-pe::before { left: -11px; }
 .me-cartao-pe::after { right: -11px; }
-.me-passaporte { display: flex; gap: 8px; margin-top: 10px; }
-.me-cartao .me-carimbo { border-color: rgba(19, 35, 59, 0.3); color: rgba(19, 35, 59, 0.5); }
 .me-mudar { display: block; margin: 12px auto 16px; background: none; border: none; color: var(--cor-texto-suave); font: inherit; font-size: 0.88rem; text-decoration: underline; cursor: pointer; padding: 8px; min-height: 44px; }
 .me-mudar:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; border-radius: 8px; }
 .me-prazo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--cor-borda); background: var(--cor-card); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.9rem; color: var(--cor-texto-suave); }
@@ -35,8 +33,36 @@
 .me-termos a { color: var(--dourado); }
 .me-meta-linha { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
 #me-form-meta { margin: 0 0 18px; }
-.me-carimbo { flex: 1; aspect-ratio: 1; max-width: 64px; border-radius: 50%; border: 2px dashed var(--cor-borda); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--cor-texto-suave); font-size: 1.05rem; }
-.me-carimbo.tem { border: 3px solid var(--dourado); color: var(--azul-escuro); background: var(--amarelo); transform: rotate(-8deg); }
+.me-passaporte-abre { width: 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border-radius: 14px; border: 2px solid rgba(19, 35, 59, 0.15); background: #fff; color: var(--azul-escuro); font: inherit; text-align: left; cursor: pointer; min-height: 60px; }
+.me-passaporte-abre img { flex: 0 0 44px; }
+.me-passaporte-abre span { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.me-passaporte-abre small { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; }
+.me-passaporte-abre b { font-size: 1.05rem; }
+.me-passaporte-abre i { font-style: normal; font-size: 0.85rem; }
+.me-passaporte-abre em { font-style: normal; font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+.me-passaporte-abre:focus-visible { outline: 3px solid var(--azul-escuro); outline-offset: 2px; }
+.me-passaporte-folha { background: #f7f2e6; color: var(--azul-escuro); border-radius: 22px; padding: 22px 16px; }
+.me-passaporte-folha h2 { color: var(--azul-escuro); }
+.me-passaporte-folha .me-dica { color: var(--azul-escuro); opacity: 0.75; }
+.me-viagem { list-style: none; margin: 8px 0 0; padding: 0; }
+.me-parada { position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start; padding-bottom: 18px; }
+.me-parada:last-child { padding-bottom: 0; }
+.me-parada::before { content: ""; position: absolute; left: 37px; top: 76px; bottom: 0; border-left: 2px dashed rgba(19, 35, 59, 0.22); }
+.me-parada:last-child::before { display: none; }
+.me-parada.tem::before { border-left: 2px solid var(--dourado); }
+.me-parada-selo { width: 76px; height: 76px; border-radius: 50%; background: #fff; border: 2px solid rgba(19, 35, 59, 0.12); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.me-parada-selo img { width: 64px; height: 64px; object-fit: contain; filter: grayscale(1); opacity: 0.3; }
+.me-parada.tem .me-parada-selo { border-color: var(--dourado); }
+.me-parada.tem .me-parada-selo img { filter: none; opacity: 1; }
+.me-parada.prox .me-parada-selo { border: 2px solid var(--azul-escuro); }
+.me-parada.prox .me-parada-selo img { filter: grayscale(0.4); opacity: 0.6; }
+.me-parada-txt { padding-top: 6px; }
+.me-parada-txt small { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.55; }
+.me-parada.tem .me-parada-txt small { opacity: 1; color: #8a6400; }
+.me-parada.prox .me-parada-txt small { opacity: 1; }
+.me-parada-txt h3 { font-size: 1.02rem; line-height: 1.25; color: var(--azul-escuro); margin: 2px 0 4px; }
+.me-parada-txt p { font-size: 0.86rem; line-height: 1.4; margin: 0; opacity: 0.75; }
+.me-parada:not(.tem):not(.prox) .me-parada-txt h3 { opacity: 0.6; }
 .me-barra { height: 8px; border-radius: 99px; background: rgba(243, 243, 243, 0.12); overflow: hidden; }
 .me-barra span { display: block; height: 100%; width: 0; background: var(--dourado); border-radius: 99px; transition: width 0.4s ease; }
 .me-barra-texto { margin-top: 8px; font-size: 0.88rem; color: var(--cor-texto-suave); }
