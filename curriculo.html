@@ -397,7 +397,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Checkout da Eduzz: um link de oferta por combinação. Chave:
      "cv" (só o currículo) + "-48h" (entrega em 48 horas) + "-t<simulações>-<roteiro>" (treino; roteiro 1 com, 0 sem).
      Exemplos: "cv", "cv-48h", "cv-t2-1", "cv-48h-t3-0". São 22 combinações. Sem link = o botão fecha pelo WhatsApp. */
-  var CHECKOUT = {};
+  var EDZ = "https://chk.eduzz.com/";
+  var CHECKOUT = {
+    "cv": EDZ + "n3jomsmy", "cv-48h": EDZ + "u6bqfkgn",
+    "cv-t1-0": EDZ + "3dy2bwrm", "cv-t1-1": EDZ + "6dz4omoz",
+    "cv-t2-0": EDZ + "xdiftotl", "cv-t2-1": EDZ + "qioomyrj",
+    "cv-t3-0": EDZ + "eh3sqi7q", "cv-t3-1": EDZ + "sanz4ocs",
+    "cv-t4-0": EDZ + "73xpnhm5", "cv-t4-1": EDZ + "yjjlhwsq",
+    "cv-t5-0": EDZ + "h5xc2qia", "cv-t5-1": EDZ + "dmjwrwoc",
+    "cv-48h-t1-0": EDZ + "gnxkzosv", "cv-48h-t1-1": EDZ + "induyod3",
+    "cv-48h-t2-0": EDZ + "vwknql3x", "cv-48h-t2-1": EDZ + "s4teznar",
+    "cv-48h-t3-0": EDZ + "dn5q26nv", "cv-48h-t3-1": EDZ + "r5crupbp",
+    "cv-48h-t4-0": EDZ + "h7h5u2ho", "cv-48h-t4-1": EDZ + "bhx24hek",
+    "cv-48h-t5-0": EDZ + "arpfroqc", "cv-48h-t5-1": EDZ + "pkhfzdrz"
+  };
   var CHAVE_PLANO = "dcpm-curriculo-plano";
   var NUMERO = "5513996540972";
 
