@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qual posição de entrada combina com você? | De Casa Pro Mundo</title>
-  <meta name="description" content="Onze perguntas, três minutos. Descubra qual das 133 posições a bordo combina com o seu perfil e a sua experiência.">
+  <meta name="description" content="Onze perguntas, três minutos. Descubra para quais das 134 posições a bordo você já pode aplicar, com o que as companhias pedem de verdade.">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Qual posição de entrada combina com você? | De Casa Pro Mundo">
-  <meta property="og:description" content="Onze perguntas, três minutos. Descubra qual das 133 posições a bordo combina com o seu perfil e a sua experiência.">
+  <meta property="og:description" content="Onze perguntas, três minutos. Descubra para quais das 134 posições a bordo você já pode aplicar, com o que as companhias pedem de verdade.">
   <meta property="og:image" content="https://decasapromundo.com/assets/share/og-dcpm.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
@@ -93,7 +93,7 @@
   <section id="t-inicio">
     <span class="eyebrow">Quiz de posições</span>
     <h1>Qual posição de entrada <em>combina com você</em>?</h1>
-    <p class="qz-lead">Onze perguntas sobre a sua experiência e o seu jeito de trabalhar. No fim, você vê a posição que mais combina, as quatro mais próximas, o que pesa em cada uma e a média de mercado.</p>
+    <p class="qz-lead">Onze perguntas sobre a sua experiência, o seu inglês e o seu jeito de trabalhar. No fim, você vê as posições para aplicar agora, as que estão a um passo e o que as companhias pedem em cada uma.</p>
     <ul class="qz-chips" id="chips" aria-label="Departamentos do quiz"></ul>
     <button class="qz-btn" id="b-comecar" type="button">Começar o quiz</button>
     <p class="qz-nota">Três minutos. Você só informa seus dados no final, para ver o resultado.</p>
@@ -101,11 +101,11 @@
 
   <!-- Tela 2: perguntas -->
   <section id="t-perg" hidden>
-    <div class="qz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="prog"><i></i></div>
+    <div class="qz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="prog"><i></i></div>
     <p class="qz-cont" id="cont"></p>
     <h2 class="qz-perg" id="perg" tabindex="-1"></h2>
     <ul class="qz-ops" id="ops"></ul>
-    <div class="qz-nav"><button class="qz-link" id="b-voltar" type="button">&larr; Voltar</button></div>
+    <div class="qz-nav"><button class="qz-link" id="b-voltar" type="button">&larr; Voltar</button><button class="qz-btn" id="b-seguir" type="button" hidden>Continuar</button></div>
   </section>
 
   <!-- Tela 3: captura -->
@@ -142,8 +142,11 @@
   var WA = "5513996540972";
 
   /* ============ POSIÇÕES ============
-     Os dados vêm de quiz-build/gerar.py (133 posições do e-book Trabalho a Bordo: De A à Z).
-     area: experiência que a posição pede (open = entra sem experiência específica).
+     Os dados vêm das 134 posições do e-book Trabalho a Bordo: De A à Z, cruzadas com as vagas reais do dashboard (dez/2026).
+     areas: experiência que a posição aceita (open = entra sem experiência específica).
+     ing 1 a 4 (A2, B1, B2, C1), exp 0 a 4 (faixa de tempo na área), lid 0 a 3, idi 0 não, 1 diferencial, 2 exigido,
+     cert: cursos que contam, certReq: curso obrigatório, meta: cargo de carreira, vol: c comum, m médio, r raro, pag: página do e-book,
+     req e fonte: o que as companhias pedem e de onde veio.
      tags: perfil da posição, usado na pontuação (g gente, b bastidor, c comida, d bebida, l limpeza, t técnico,
            a arte, v venda, m liderança, k crianças, f físico, n números, o ar livre).
      nivel: 1 a 5, mesma escala do e-book. faixa: média de mercado em US$ por mês, só onde há fonte. */
@@ -152,7 +155,6 @@
   "nome": "Casino Host",
   "dep": "Cassino",
   "nivel": 2,
-  "area": "cas",
   "tags": {
    "g": 3,
    "v": 2
@@ -162,13 +164,27 @@
   "est": true,
   "dia": "O host ajudará em todas as áreas a bordo de serviços de marketing de cassino e VIP.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de vender."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de vender.",
+  "areas": [
+   "cas"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 8,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_CASINO_MANAGER": {
   "nome": "Assistant Casino Manager",
   "dep": "Cassino",
   "nivel": 3,
-  "area": "cas",
   "tags": {
    "m": 3,
    "g": 2,
@@ -179,13 +195,27 @@
   "est": true,
   "dia": "Como parte da equipe de gerenciamento do cassino, este profissional é crucial para a operação eficiente do cassino a bordo, criando um ambiente de jogo envolvente e divertido para os hóspedes.",
   "pesa": "O e-book cita: Requer-se experiência prévia em gerenciamento de cassinos, excelentes habilidades de atendimento ao cliente, comunicação e finanças.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "cas"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 6,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "CASINO_ATTENDANT": {
   "nome": "Casino Attendant",
   "dep": "Cassino",
   "nivel": 2,
-  "area": "cas",
   "tags": {
    "t": 2,
    "g": 2
@@ -195,13 +225,27 @@
   "est": true,
   "dia": "Este profissional é responsável pela manutenção das máquinas de cassino, garantindo seu funcionamento adequado e provendo um serviço cordial aos hóspedes. As tarefas incluem ajustar e reabastecer caça-níqueis, coletar moedas, inspecionar equipamentos e preparar autorizações para jackpots.",
   "pesa": "O e-book cita: Requer-se experiência similar, treinamento em reparos de equipamentos de cassino e habilidades de comunicação excepcionais.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de lidar com hóspedes."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de lidar com hóspedes.",
+  "areas": [
+   "cas"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 6,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "CASINO_CASHIER": {
   "nome": "Casino Cashier",
   "dep": "Cassino",
   "nivel": 1,
-  "area": "cas",
   "tags": {
    "n": 3,
    "g": 2
@@ -211,13 +255,27 @@
   "est": true,
   "dia": "Este profissional é responsável pela gestão de múltiplas transações monetárias, fornecendo um serviço cordial e eficiente aos hóspedes. A vaga requer habilidades precisas de contagem, uso de contadores de moedas e máquinas de adição, além de excelentes habilidades de comunicação.",
   "pesa": "O e-book cita: A vaga requer habilidades precisas de contagem, uso de contadores de moedas e máquinas de adição, além de excelentes habilidades de comunicação.",
-  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes.",
+  "areas": [
+   "cas"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 7,
+  "req": "O e-book cita pelo menos 2 anos lidando com dinheiro em banco, cassino ou hotelaria, além de boa comunicação.",
+  "fonte": "E-book Trabalho a Bordo de A a Z",
+  "afim": []
  },
  "CASINO_DEALER": {
   "nome": "Casino Dealer",
   "dep": "Cassino",
   "nivel": 2,
-  "area": "cas",
   "tags": {
    "g": 3,
    "n": 2
@@ -227,13 +285,27 @@
   "est": true,
   "dia": "Traga seu charme e habilidades analíticas rápidas a bordo de um dos nossos deslumbrantes navios de cruzeiro!",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada.",
+  "areas": [
+   "cas"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 7,
+  "req": "A MSC pede inglês fluente e experiência comprovada como dealer. O e-book cita pelo menos 2 anos como dealer.",
+  "fonte": "MSC, vaga de dez/2026, e e-book",
+  "afim": []
  },
  "CASINO_MANAGER": {
   "nome": "Casino Manager",
   "dep": "Cassino",
   "nivel": 4,
-  "area": "cas",
   "tags": {
    "m": 3,
    "n": 2,
@@ -244,13 +316,27 @@
   "est": true,
   "dia": "O Casino Manager lidera a operação e gestão integral do cassino a bordo, assegurando um ambiente de jogo envolvente e divertido para os hóspedes. Este papel exige uma combinação de experiência anterior em gestão de cassino, excelência em atendimento ao cliente e habilidades robustas de comunicação e finanças.",
   "pesa": "O e-book cita: Este papel exige uma combinação de experiência anterior em gestão de cassino, excelência em atendimento ao cliente e habilidades robustas de comunicação e finanças.",
-  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada."
+  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada.",
+  "areas": [
+   "cas"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 8,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_PASTRY_CHEF": {
   "nome": "Assistant Pastry Chef",
   "dep": "Cozinha",
   "nivel": 1,
-  "area": "coz",
   "tags": {
    "c": 3,
    "b": 2,
@@ -261,13 +347,29 @@
   "est": true,
   "dia": "Neste papel, você irá encantar os hóspedes criando uma ampla variedade de doces e sobremesas irresistíveis. Suas responsabilidades incluirão a gestão da produção, qualidade e apresentação de produtos de pastelaria, além de garantir a limpeza da cozinha e o controle de custos.",
   "pesa": "O e-book cita: Profissionais com experiência similar em ambientes de luxo, como hotéis, resorts ou navios de cruzeiro são destaques.",
-  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 1,
+  "exp": 1,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 10,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2 e menos de 6 meses na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "BAKER": {
   "nome": "Baker",
   "dep": "Cozinha",
   "nivel": 2,
-  "area": "coz",
   "tags": {
    "c": 3,
    "b": 3
@@ -277,13 +379,29 @@
   "est": true,
   "dia": "Nesta função, você será a peça central de uma padaria agitada no mar, produzindo grandes volumes de pão e assados de alta qualidade para nossos menus diários.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 1,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 10,
+  "req": "A Costa pede inglês A2, 6 meses em padaria ou confeitaria e certificado HACCP. Italiano é diferencial.",
+  "fonte": "Costa Cruzeiros, vaga de dez/2026",
+  "afim": []
  },
  "BUTCHER": {
   "nome": "Butcher",
   "dep": "Cozinha",
   "nivel": 2,
-  "area": "coz",
   "tags": {
    "c": 3,
    "b": 3,
@@ -294,13 +412,29 @@
   "est": true,
   "dia": "Neste papel, você fará parte da equipe que garante a operação eficiente da loja de açougue, responsabilizando- se pelo manuseio, corte e preparação de carnes variadas, aves, frutos do mar e peixes. Além disso, você seguirá os padrões do USPH e trabalhará para minimizar o desperdício.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 11,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "CHEF_DE_CUISINE": {
   "nome": "Chef de Cuisine",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 3,
@@ -311,13 +445,29 @@
   "est": true,
   "dia": "Como Chef de Cuisine, você auxiliará o Executive Chef com as operações do Restaurante de Especialidades, gerenciando equipamentos de cozinha e controlando os custos alimentares.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": true,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 11,
+  "req": "A Disney pede mais de 4 anos liderando cozinha de alto volume e experiência a bordo obrigatória.",
+  "fonte": "Disney Cruise Line, vaga de dez/2026",
+  "afim": []
  },
  "CHEF_PASTRY_E_BAKERY": {
   "nome": "Chef Pastry & Bakery",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 3,
@@ -328,13 +478,29 @@
   "est": true,
   "dia": "Neste papel, você será responsável pela produção, qualidade e apresentação de uma variedade deliciosa de pães servidos diariamente aos nossos hóspedes.",
   "pesa": "O e-book cita: Para ter sucesso nessa função de alta qualidade e alto volume, é necessária uma experiência mínima em um ambiente de luxo, seja em resort, navio de cruzeiro ou serviço de banquetes de convenção.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 12,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "COMMIS_COOK": {
   "nome": "Commis Cook",
   "dep": "Cozinha",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "c": 3,
    "b": 3
@@ -344,13 +510,29 @@
   "est": false,
   "dia": "Como Cozinheiro Commis, você auxiliará na preparação de ingredientes, garantindo uma culinária de qualidade e uma excelente experiência de jantar para os hóspedes.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "c",
+  "pag": 12,
+  "req": "A Costa pede inglês B1, 6 meses na função em hotel, curso de hotelaria e certificado HACCP. A Disney e a MSC também contratam Commis.",
+  "fonte": "Costa Cruzeiros, vaga de dez/2026",
+  "afim": []
  },
  "CULINARY_OPERATIONS_COORDINATOR": {
   "nome": "Culinary Operations Coordinator",
   "dep": "Cozinha",
   "nivel": 2,
-  "area": "coz",
   "tags": {
    "m": 2,
    "n": 2,
@@ -361,13 +543,27 @@
   "est": true,
   "dia": "Responsando a toda a operação culinária a bordo do navio, estes talentos chefs não só garantem cada refeição que os nossos hóspedes desfrutam a bordo, eles também trabalham duro para desenvolver seus membros da equipe, fornecendo todas as ferramentas necessárias para serem bem sucedidose em suas carreiras a bordo.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada."
+  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 1,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 13,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "EXECUTIVE_CHEF": {
   "nome": "Executive Chef",
   "dep": "Cozinha",
   "nivel": 5,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 3
@@ -377,13 +573,29 @@
   "est": true,
   "dia": "Utilizando sua expertise culinária e gerencial, você proporcionará aos nossos hóspedes uma jornada gastronômica inesquecível em alto mar. Você administrará as operações das cozinhas, assegurando a aderência às receitas, menus, preparação segura de alimentos e padrões de higiene.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 13,
+  "req": "Disney e MSC pedem inglês fluente e experiência como chef executivo. A Disney exige experiência a bordo.",
+  "fonte": "Disney Cruise Line e MSC, vagas de dez/2026",
+  "afim": []
  },
  "EXECUTIVE_SOUS_CHEF": {
   "nome": "Executive Sous Chef",
   "dep": "Cozinha",
   "nivel": 4,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 3
@@ -393,13 +605,29 @@
   "est": true,
   "dia": "Neste papel, você auxiliará na gestão das atividades culinárias nas cozinhas modernas, mantendo os custos de alimentos em um nível razoável sem comprometer a qualidade.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 14,
+  "req": "A Disney pede inglês fluente, mais de 4 anos em cozinha de alto volume e experiência a bordo obrigatória.",
+  "fonte": "Disney Cruise Line, vaga de dez/2026",
+  "afim": []
  },
  "FEB_SANITATION_CONTROLLER": {
   "nome": "F&B Sanitation Controller",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "l": 3,
    "n": 2,
@@ -410,13 +638,29 @@
   "est": true,
   "dia": "Você será responsável pela supervisão de todas as iniciativas de segurança alimentar e higiene nas áreas de alimentos e bebidas, coordenando os procedimentos de limpeza e higienização para garantir conformidade com os padrões da empresa e internacionais.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de organização e limpeza e gosta de números e papelada."
+  "serve": "Para quem gosta de organização e limpeza e gosta de números e papelada.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 14,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "GALLEY_OPERATIONS_MANAGER": {
   "nome": "Galley Operations Manager",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "m": 3,
    "c": 2,
@@ -427,13 +671,27 @@
   "est": true,
   "dia": "Responsando a toda a operação culinária a bordo do navio, estes talentos chefs não só garantem cada refeição que os nossos hóspedes desfrutam a bordo Nossos navios são memoráveis, eles também trabalham duro para desenvolver seus membros da equipe, fornecendo todas as ferramentas necessárias para serem bem sucedidas suas carreiras conosco.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de cozinha."
+  "serve": "Para quem gosta de liderar equipe e gosta de cozinha.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 15,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "GALLEY_STEWARD": {
   "nome": "Galley Steward",
   "dep": "Cozinha",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "b": 3,
    "l": 2,
@@ -445,13 +703,29 @@
   "est": false,
   "dia": "Mantém a cozinha limpa e organizada: lava utensílios, panelas e equipamentos e apoia a equipe de chefs.",
   "pesa": "É trabalho de bastidor, em pé e repetitivo. Quase não tem contato com hóspedes.",
-  "serve": "Quem prefere trabalhar longe do público, em equipe, com tarefa clara."
+  "serve": "Quem prefere trabalhar longe do público, em equipe, com tarefa clara.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 15,
+  "req": "A Royal considera desejável experiência como steward de cozinha. Não pede experiência obrigatória.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": [
+   "coz"
+  ]
  },
  "HEAD_BAKER": {
   "nome": "Head Baker",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 2,
@@ -462,13 +736,29 @@
   "est": true,
   "dia": "Encarregado de produzir uma ampla variedade de pães e assados saborosos para milhares de hóspedes e membros da tripulação. Sua função inclui a direção, supervisão e assistência nas operações de padaria, além do treinamento dos membros da equipe.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 16,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PANTRY_CHEF": {
   "nome": "Pantry Chef",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 2,
@@ -479,13 +769,29 @@
   "est": true,
   "dia": "Responsável pela gestão da produção da despensa (copa) a bordo, trabalhará em estreita colaboração com o Executive Chef para treinar e avaliar a equipe.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 16,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PANTRY_COOK": {
   "nome": "Pantry Cook",
   "dep": "Cozinha",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "c": 3,
    "b": 3
@@ -495,13 +801,31 @@
   "est": false,
   "dia": "Prepara os itens frios, como saladas e sanduíches, sob a supervisão do chef de despensa ou do responsável pelo buffet, e mantém os equipamentos da estação.",
   "pesa": "Trabalha em turnos flexíveis, incluindo madrugadas, e segue a previsão diária de alimentos e as receitas da companhia.",
-  "serve": "Quem gosta de cozinha, de montar prato e de seguir padrão."
+  "serve": "Quem gosta de cozinha, de montar prato e de seguir padrão.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "c",
+  "pag": 17,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "coz"
+  ]
  },
  "PASTRY_COOK": {
   "nome": "Pastry Cook",
   "dep": "Cozinha",
   "nivel": 1,
-  "area": "coz",
   "tags": {
    "c": 3,
    "b": 3,
@@ -512,13 +836,29 @@
   "est": true,
   "dia": "Neste papel, você garantirá a excelência na produção de pastelaria, mantendo a consistência, qualidade e quantidade. Trabalhando em estreita colaboração com o chef de pastelaria, você orientará e avaliará os cozinheiros júnior, além de preparar e montar as sobremesas no buffet e restaurante.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 17,
+  "req": "A Royal pede experiência em função parecida. Na Costa, o Chef de Partie de confeitaria pede inglês B1+.",
+  "fonte": "Royal Caribbean e Costa, vagas de dez/2026",
+  "afim": []
  },
  "SOUS_CHEF": {
   "nome": "Sous Chef",
   "dep": "Cozinha",
   "nivel": 3,
-  "area": "coz",
   "tags": {
    "c": 3,
    "m": 3
@@ -528,13 +868,29 @@
   "est": true,
   "dia": "Como Sous Chef, você ajudará a gerenciar as operações culinárias, garantindo uma cozinha de alta qualidade para proporcionar uma excelente experiência gastronômica aos hóspedes.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de cozinha e gosta de liderar equipe."
+  "serve": "Para quem gosta de cozinha e gosta de liderar equipe.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 18,
+  "req": "A Disney pede 3 anos, sendo 2 como Chef de Partie em alto volume. A Royal pede 5 anos como Sous Chef. A MSC pede experiência como Sous Chef em cruzeiro.",
+  "fonte": "Disney, Royal Caribbean e MSC, vagas de dez/2026",
+  "afim": []
  },
  "SUSHI_COOK": {
   "nome": "Sushi Cook",
   "dep": "Cozinha",
   "nivel": 2,
-  "area": "coz",
   "tags": {
    "c": 3,
    "b": 2
@@ -544,13 +900,29 @@
   "est": true,
   "dia": "Como membro da equipe culinária, você estará encarregado da preparação e cozimento de pratos asiáticos de alta qualidade, com especial enfoque em sushi, mantendo os mais elevados padrões de excelência.",
   "pesa": "O e-book cita: A experiência prévia em ambientes de buffet com ofertas asiáticas ou em restaurantes japoneses ou asiáticos é um pré-requisito para o sucesso neste papel.",
-  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de cozinha e prefere trabalhar nos bastidores.",
+  "areas": [
+   "coz"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "ali"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 18,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ACTIVITIES_HOST_ESS": {
   "nome": "Activities Host/Ess",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "g": 3,
    "a": 2,
@@ -561,13 +933,28 @@
   "est": false,
   "dia": "Procuram um profissional dinâmico e fluente em inglês, com experiência em entretenimento e hospitalidade, para engajar nossos hóspedes em atividades sociais e de lazer.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e tem um lado criativo ou artístico."
+  "serve": "Para quem gosta de lidar com hóspedes e tem um lado criativo ou artístico.",
+  "areas": [
+   "rec",
+   "art"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 20,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ACTIVITY_MANAGER": {
   "nome": "Activity Manager",
   "dep": "Entretenimento",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 2,
@@ -578,13 +965,28 @@
   "est": true,
   "dia": "Além de conduzir e apresentar eventos a bordo como um Activity Host/ess, você assumirá um papel de liderança na supervisão da equipe de entretenimento.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "rec",
+   "art"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 20,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_STAGE_MANAGER": {
   "nome": "Assistant Stage Manager",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "t": 2,
    "a": 2,
@@ -595,13 +997,27 @@
   "est": true,
   "dia": "Nesta posição de entretenimento, você será responsável pelo suporte técnico essencial nos bastidores, incluindo a montagem e manutenção de equipamentos de áudio e luz.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e tem um lado criativo ou artístico."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e tem um lado criativo ou artístico.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 21,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "AV_MANAGER": {
   "nome": "AV Manager",
   "dep": "Entretenimento",
   "nivel": 3,
-  "area": "tec",
   "tags": {
    "t": 3,
    "m": 3
@@ -611,13 +1027,29 @@
   "est": true,
   "dia": "Nesta posição de liderança, você será responsável por supervisionar a equipe encarregada da instalação e desmontagem de sistemas de som e iluminação nos lounges do navio, garantindo a qualidade das apresentações e a satisfação dos hóspedes.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de liderar equipe."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de liderar equipe.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 21,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "AV_OPERATOR": {
   "nome": "AV Operator",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 2
@@ -627,13 +1059,29 @@
   "est": true,
   "dia": "Como membro da nossa equipe técnica, sua principal responsabilidade será montar e desmontar equipamentos de som e luz nos lounges do navio, contribuindo para a execução de performances de alta qualidade e aprimorando a experiência geral dos nossos hóspedes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 22,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "BROADCAST_MANAGER": {
   "nome": "Broadcast Manager",
   "dep": "Entretenimento",
   "nivel": 4,
-  "area": "tec",
   "tags": {
    "t": 3,
    "m": 3
@@ -643,13 +1091,27 @@
   "est": true,
   "dia": "Supervisiona a programação de televisão a bordo, incluindo conteúdo ao vivo e pré-gravado, proveniente de transmissões via satélite, terrestres e outras fontes. Colabora na elaboração da programação e gerencia o operador de transmissão.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de liderar equipe."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de liderar equipe.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 22,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "BROADCAST_TECHNICIAN": {
   "nome": "Broadcast Technician",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 2
@@ -659,13 +1121,29 @@
   "est": true,
   "dia": "Responsável pela manutenção e operação de equipamentos de transmissão para garantir a entrega de produções de classe mundial em locais de desempenho a bordo.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 23,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "COMEDIAN": {
   "nome": "Comedian",
   "dep": "Entretenimento",
   "nivel": 3,
-  "area": "art",
   "tags": {
    "a": 3,
    "g": 3
@@ -675,13 +1153,27 @@
   "est": true,
   "dia": "Como parte da equipe de entretenimento, o comediante proporciona alegria e risadas para os nossos hóspedes durante a sua estadia a bordo. Você realizará shows regulares, criando uma atmosfera divertida e animada que enriquece a experiência de cruzeiro dos passageiros.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes."
+  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes.",
+  "areas": [
+   "art"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 23,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "YOUTH_STAFF": {
   "nome": "Youth Staff",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "k": 3,
    "g": 3,
@@ -693,13 +1185,29 @@
   "est": false,
   "dia": "Conduz atividades apropriadas para a idade, com brincadeiras e programações pré-definidas para crianças, adolescentes e suas famílias.",
   "pesa": "Energia alta o dia todo e atendimento cuidadoso a crianças, adolescentes e familiares.",
-  "serve": "Quem tem jeito com criança, é animado e se vira bem em inglês."
+  "serve": "Quem tem jeito com criança, é animado e se vira bem em inglês.",
+  "areas": [
+   "rec",
+   "art",
+   "seg"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 30,
+  "req": "A MSC pede inglês fluente e 1 ano em função parecida. A Royal pede experiência em entretenimento e prefere quem tem RCP infantil. A Disney pede 18 meses com crianças.",
+  "fonte": "MSC, Royal Caribbean e Disney, vagas de dez/2026",
+  "afim": []
  },
  "DISC_JOCKEY": {
   "nome": "Disc Jockey",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "a": 3,
    "g": 2
@@ -709,13 +1217,27 @@
   "est": false,
   "dia": "Como DJ, você será o anfitrião das festas mais animadas em alto-mar! Vai manter atualizada nossa diversificada biblioteca de músicas, você criará uma atmosfera vibrante para atividades, eventos e funções especiais.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes."
+  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 24,
+  "req": "A Royal pede pelo menos 2 anos como DJ profissional.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  },
  "ENTERTAINMENT_OPERATOR__FLY": {
   "nome": "Entertainment Operator- Fly",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 2
@@ -725,13 +1247,29 @@
   "est": true,
   "dia": "Responsável pela operação e manutenção de equipamentos de vôo no teatro principal do navio. Deverá garantir a segurança dos artistas aéreos, gerenciar sequências de shows e realizar inspeções regulares, seguindo sempre os padrões de segurança da indústria.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 24,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ENTERTAINMENT_OPERATOR__LIGHTING": {
   "nome": "Entertainment Operator- Lighting",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "a": 2,
@@ -742,13 +1280,29 @@
   "est": true,
   "dia": "Especialista responsável pela instalação e desmontagem da iluminação no teatro principal do navio, operando o painel de luzes para todas as performances e mantendo os padrões organizacionais sobre níveis de iluminação e design visual. Auxilia também na iluminação de outros locais de entretenimento quando necessário.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e tem um lado criativo ou artístico."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e tem um lado criativo ou artístico.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 25,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ENTERTAINMENT_OPERATOR__SOUND": {
   "nome": "Entertainment Operator- Sound",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "a": 1,
@@ -759,13 +1313,29 @@
   "est": true,
   "dia": "Responsável por operar e manter todos os elementos sonoros no teatro principal do navio, seguindo altos padrões organizacionais para níveis de som, configurações de equalização e música de fundo.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 25,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ENTERTAINMENT_STAGE_STAFF": {
   "nome": "Entertainment Stage Staff",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "t": 2,
    "f": 3,
@@ -776,13 +1346,30 @@
   "est": false,
   "dia": "Responsável por montar, operar e desmontar todos os equipamentos de áudio e vídeo, incluindo mesas de som, amplificadores e iluminação, para a execução de programas de música ao vivo, eventos e shows.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem aguenta trabalho físico e prefere trabalhar nos bastidores."
+  "serve": "Para quem aguenta trabalho físico e prefere trabalhar nos bastidores.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 26,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "art",
+   "tec"
+  ]
  },
  "LIGHT_TECHNICIAN": {
   "nome": "Light Technician",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 2
@@ -792,13 +1379,29 @@
   "est": true,
   "dia": "Responsável por posicionar, operar e manter todos os sistemas de iluminação e neblina em vários locais de entretenimento. Trabalhará em estreita colaboração com a equipe de som e luz, garantindo que todos os materiais necessários estejam disponíveis e prontos conforme necessário.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 26,
+  "req": "A Costa pede inglês B1+ e 1 ano em serviço técnico ou teatro.",
+  "fonte": "Costa Cruzeiros, vaga de dez/2026",
+  "afim": []
  },
  "LOUNGE_TECHNICIAN": {
   "nome": "Lounge Technician",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 2
@@ -808,13 +1411,29 @@
   "est": true,
   "dia": "Responsável por manter o áudio e iluminação dos lounges em ótimo estado e em pleno funcionamento. Realiza manutenções preventivas e corretivas nos equipamentos para garantir a qualidade do som e iluminação durante os eventos e apresentações.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 27,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "MUSICIAN": {
   "nome": "Musician",
   "dep": "Entretenimento",
   "nivel": 3,
-  "area": "art",
   "tags": {
    "a": 3,
    "g": 1
@@ -824,13 +1443,27 @@
   "est": false,
   "dia": "Membro da banda ou orquestra responsável por encantar os passageiros com sua música durante o cruzeiro, proporcionando uma experiência agradável e memorável. O músico deve executar seu instrumento com habilidade e dedicação, contribuindo para a atmosfera de entretenimento a bordo.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes."
+  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 27,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "STAGE_E_PRODUCTION_MANAGER": {
   "nome": "Stage & Production Manager",
   "dep": "Entretenimento",
   "nivel": 4,
-  "area": "tec",
   "tags": {
    "m": 3,
    "t": 2,
@@ -841,13 +1474,27 @@
   "est": true,
   "dia": "Como parte da equipe de entretenimento, o gerente supervisiona e coordena todas as operações de som e luz durante os espetáculos no teatro do navio.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e tem jeito com equipamentos e manutenção."
+  "serve": "Para quem gosta de liderar equipe e tem jeito com equipamentos e manutenção.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 29,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "SINGER": {
   "nome": "Singer",
   "dep": "Entretenimento",
   "nivel": 3,
-  "area": "art",
   "tags": {
    "a": 3,
    "g": 2
@@ -857,13 +1504,27 @@
   "est": true,
   "dia": "Como membro da equipe de entretenimento, o cantor tem a responsabilidade de encantar os passageiros com apresentações musicais em diversos locais do navio, incluindo lounges e teatros. Sua atuação visa proporcionar momentos agradáveis e memoráveis aos hóspedes durante o cruzeiro.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes."
+  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes.",
+  "areas": [
+   "art"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 28,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "SOUND_TECHNICIAN": {
   "nome": "Sound Technician",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 2
@@ -873,13 +1534,29 @@
   "est": true,
   "dia": "Como técnico de som, sua função é operar e manter os sistemas de som em diversas atividades de entretenimento, coordenar com artistas para atender suas necessidades e trabalhar em conjunto com o técnico de luz.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 28,
+  "req": "A Costa pede inglês B1+ e 1 ano em serviço técnico ou teatro.",
+  "fonte": "Costa Cruzeiros, vaga de dez/2026",
+  "afim": []
  },
  "SPORTS_E_FITNESS_SUPERVISOR": {
   "nome": "Sports & Fitness Supervisor",
   "dep": "Entretenimento",
   "nivel": 2,
-  "area": "seg",
   "tags": {
    "g": 3,
    "f": 3,
@@ -891,13 +1568,29 @@
   "est": true,
   "dia": "você será responsável por liderar e coordenar as atividades da academia, auxiliando e oferecendo treinamento aos passageiros. Além disso, garantirá o bom funcionamento da academia e promoverá um ambiente de exercícios seguro e motivador para os hóspedes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e aguenta trabalho físico."
+  "serve": "Para quem gosta de lidar com hóspedes e aguenta trabalho físico.",
+  "areas": [
+   "seg"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 1,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "sal"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 29,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PLUMBER": {
   "nome": "Plumber",
   "dep": "Manutenção",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "f": 3,
@@ -908,13 +1601,29 @@
   "est": true,
   "dia": "Como encanador a bordo do navio, você será responsável por realizar trabalhos de manutenção, reparo e instalação relacionados aos sistemas hidráulicos e de encanamento do navio. Isso inclui identificar e resolver problemas em tubulações, válvulas, torneiras e outros componentes de água e esgoto.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e aguenta trabalho físico."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e aguenta trabalho físico.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 1,
+  "exp": 4,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 34,
+  "req": "A Costa pede inglês A2 e 5 anos em encanamento, 2 deles em navio de cruzeiro.",
+  "fonte": "Costa Cruzeiros, vaga de dez/2026",
+  "afim": []
  },
  "HORTICULTURIST": {
   "nome": "Horticulturist",
   "dep": "Manutenção",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "o": 3,
    "l": 2,
@@ -926,13 +1635,27 @@
   "est": true,
   "dia": "Como horticulturista a bordo, sua principal responsabilidade é cuidar das áreas públicas e decks abertos da embarcação, incluindo plantas vivas e artificiais, árvores e flores. Você será encarregado de garantir a aparência, cuidado e manutenção adequada das plantas em toda a embarcação.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de trabalhar ao ar livre e aguenta trabalho físico."
+  "serve": "Para quem gosta de trabalhar ao ar livre e aguenta trabalho físico.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 32,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "LAUNDRY_TECHNICIAN": {
   "nome": "Laundry Technician",
   "dep": "Manutenção",
   "nivel": 1,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 3
@@ -942,13 +1665,29 @@
   "est": true,
   "dia": "Responsável pela revisão geral e manutenção de todos os equipamentos e máquinas de galera. Manutenção e reparação de toda a tubulação relacionada às operações do hotel, como água doce, água preta, água cinza, pulverista, drenos, etc.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 1,
+  "exp": 1,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 33,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2 e menos de 6 meses na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "LAWNKEEPER": {
   "nome": "Lawnkeeper",
   "dep": "Manutenção",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "o": 3,
    "f": 3,
@@ -959,13 +1698,27 @@
   "est": true,
   "dia": "Responsável pela manutenção e aprimoramento contínuo das áreas verdes no navio, incluindo a manutenção das máquinas usadas para manutenção do gramado. Assegurando a qualidade dos espaços verdes em todos os navios.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de trabalhar ao ar livre e aguenta trabalho físico."
+  "serve": "Para quem gosta de trabalhar ao ar livre e aguenta trabalho físico.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 34,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "UPHOLSTERER": {
   "nome": "Upholsterer",
   "dep": "Manutenção",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 3
@@ -975,13 +1728,29 @@
   "est": true,
   "dia": "Parte da equipe de instalações, o Estofador é responsável por garantir a manutenção e reparo, quando necessário, de todos os estofados a bordo, assegurando o conforto e a estética nas áreas destinadas a hóspedes, espaços públicos e áreas da tripulação.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 35,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "REPAIRMAN": {
   "nome": "Repairman",
   "dep": "Manutenção",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 3
@@ -991,13 +1760,29 @@
   "est": true,
   "dia": "Na função de Reparador, você seguirá as diretrizes do Chief Engineer, realizando manutenção e reparos em sistemas e componentes em todo o navio.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 35,
+  "req": "A Royal pede experiência técnica, certificados ou diplomas técnicos e solda TIG e MIG.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  },
  "VARNISHER": {
   "nome": "Varnisher",
   "dep": "Manutenção",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 3,
@@ -1008,13 +1793,29 @@
   "est": true,
   "dia": "Integre a equipe de instalações, sendo responsável por preservar e reparar equipamentos e mobiliário de todas as áreas do navio, garantindo um ambiente acolhedor e funcional para hóspedes e tripulantes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 36,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "A_C_TECHCNICIAN": {
   "nome": "A/C Technician",
   "dep": "Manutenção",
   "nivel": 3,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 3
@@ -1024,13 +1825,29 @@
   "est": true,
   "dia": "Como parte de nossa equipe, o A/C techcnician é responsável por manter e reparar, quando necessário, os sistemas de ar-condicionado e refrigeração em todas as áreas do navio, garantindo conforto para hóspedes e tripulantes.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 32,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "JOINER": {
   "nome": "Joiner",
   "dep": "Manutenção",
   "nivel": 2,
-  "area": "tec",
   "tags": {
    "t": 3,
    "b": 3
@@ -1040,13 +1857,29 @@
   "est": true,
   "dia": "O Joiner é responsável por toda a carpintaria, marcenaria e reparos gerais a bordo do navio de cruzeiro. Inclui a manutenção e reparo de máquinas, equipamentos e mobiliário nas áreas de hóspedes, públicas e tripulantes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e prefere trabalhar nos bastidores.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 33,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ADMIN_PURSER___GUEST_ACCOUNTS": {
   "nome": "Admin Purser - Guest Accounts",
   "dep": "Finanças",
   "nivel": 3,
-  "area": "adm",
   "tags": {
    "n": 3,
    "g": 2
@@ -1056,13 +1889,27 @@
   "est": true,
   "dia": "Como parte da equipe financeira, o Purser Administrativo conduzirá todas as responsabilidades fiscais do navio, gerindo todos os procedimentos contábeis relacionados às contas dos hóspedes a bordo, assegurando um atendimento preciso e eficiente.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 38,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ADMINISTRATION_PURSER___PAYROLL": {
   "nome": "Administration Purser - Payroll",
   "dep": "Finanças",
   "nivel": 3,
-  "area": "adm",
   "tags": {
    "n": 3,
    "b": 2
@@ -1072,13 +1919,27 @@
   "est": true,
   "dia": "O Payroll Purser atua é responsável por registrar e processar o pagamentona folha e horas extras, monitorar a conformidade com as políticas da empresa, além de gerir pagamentos de ordens de serviço, bônus, comissões e gratuities, assegurando precisão e conformidade.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 38,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "APPRENTICE_PURSER": {
   "nome": "Apprentice Purser",
   "dep": "Finanças",
   "nivel": 2,
-  "area": "adm",
   "tags": {
    "n": 3,
    "g": 2
@@ -1088,13 +1949,27 @@
   "est": true,
   "dia": "Como Aprendiz, você auxiliará a equipe sênior e o gerente de folha de pagamento com vendas de ordem de pagamento, gestão de contas da tripulação, distribuição de pagamentos e outras questões financeiras relativas à tripulação e aos hóspedes, incluindo o registro de gratuity e equilíbrio de contas.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 4,
+  "exp": 1,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 39,
+  "req": "A Royal pede inglês fluente e prefere experiência em finanças ou folha de pagamento.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  },
  "ASSISTANT_BEVERAGE_MANAGER": {
   "nome": "Assistant Beverage Manager",
   "dep": "Alimentos e bebidas",
   "nivel": 4,
-  "area": "atend",
   "tags": {
    "m": 3,
    "d": 3,
@@ -1105,13 +1980,29 @@
   "est": true,
   "dia": "O Assistant Beverage Manager é responsável pela satisfação dos hóspedes nas áreas de serviço, incluindo bares e restaurantes. Com foco na segurança e operação responsável, eles garantem a gestão eficiente das operações de bebidas.",
   "pesa": "O e-book cita: A experiência na liderança de uma grande equipe em hotel, resort ou navio de cruzeiro é requerida.",
-  "serve": "Para quem gosta de liderar equipe e gosta de bar e bebidas."
+  "serve": "Para quem gosta de liderar equipe e gosta de bar e bebidas.",
+  "areas": [
+   "res"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 41,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_MAITRED": {
   "nome": "Assistant Maitre'D",
   "dep": "Alimentos e bebidas",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "m": 2,
    "g": 3,
@@ -1122,13 +2013,27 @@
   "est": true,
   "dia": "O Assistant Maitre'd tem o papel de proporcionar uma experiência de refeições excepcional aos hóspedes, treinando a equipe, garantindo a limpeza e a excelência no serviço. Auxiliará oMaitre D' supervisionando todas as funções do dining room e outros restaurant a bordo.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 41,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_WAITER": {
   "nome": "Assistant Waiter",
   "dep": "Restaurante",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "g": 3,
    "c": 2,
@@ -1139,13 +2044,29 @@
   "est": false,
   "dia": "Trabalha com os waiters para atender os hóspedes à mesa e superar a expectativa deles.",
   "pesa": "Contato direto com o hóspede o tempo todo, o que pede paciência e comunicação.",
-  "serve": "Quem gosta de gente, de servir com cuidado e quer crescer no restaurante."
+  "serve": "Quem gosta de gente, de servir com cuidado e quer crescer no restaurante.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 42,
+  "req": "A Royal pede experiência prévia em restaurante. A Costa pede inglês fluente para garçom e assistente de garçom.",
+  "fonte": "Royal Caribbean e Costa, vagas de dez/2026",
+  "afim": [
+   "res"
+  ]
  },
  "BAR_SERVER": {
   "nome": "Bar Server",
   "dep": "Bar",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "d": 3,
    "g": 3,
@@ -1156,13 +2077,31 @@
   "est": false,
   "dia": "Oferece e serve bebidas por todo o navio, cuidando da satisfação dos hóspedes.",
   "pesa": "Ritmo alto, muita conversa e muita venda de bebida.",
-  "serve": "Quem é comunicativo, rápido e gosta de vender com simpatia."
+  "serve": "Quem é comunicativo, rápido e gosta de vender com simpatia.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": false,
+  "vol": "c",
+  "pag": 43,
+  "req": "A Royal pede experiência em função parecida.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": [
+   "res"
+  ]
  },
  "BAR_UTILITY": {
   "nome": "Bar Utility",
   "dep": "Bar",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "d": 2,
    "b": 3,
@@ -1174,13 +2113,29 @@
   "est": false,
   "dia": "Ajuda os bartenders: mantém bar, lounge e despensa limpos, repõe itens, leva suprimentos e gelo e opera a máquina de lavar copos.",
   "pesa": "É corrido e físico, com pouca conversa. A recompensa é aprender o bar por dentro.",
-  "serve": "Quem quer entrar no mundo dos bares e aguenta ritmo alto."
+  "serve": "Quem quer entrar no mundo dos bares e aguenta ritmo alto.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 43,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "res"
+  ]
  },
  "BARISTA": {
   "nome": "Barista",
   "dep": "Bar",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "d": 3,
    "g": 3
@@ -1190,13 +2145,31 @@
   "est": false,
   "dia": "Prepara café e bebidas de café com qualidade e cuida da experiência do hóspede no balcão.",
   "pesa": "A companhia pede, idealmente, pelo menos um ano de experiência em alimentos ou hospitalidade, além de domínio no preparo de café.",
-  "serve": "Quem gosta de café, de técnica e de conversar enquanto prepara."
+  "serve": "Quem gosta de café, de técnica e de conversar enquanto prepara.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 44,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "res"
+  ]
  },
  "BAR_MANAGER": {
   "nome": "Bar Manager",
   "dep": "Alimentos e bebidas",
   "nivel": 5,
-  "area": "atend",
   "tags": {
    "m": 3,
    "d": 3
@@ -1206,13 +2179,29 @@
   "est": true,
   "dia": "Um Bar Manager deve ser experiente para supervisionar todas as áreas de serviço de bebidas no navio, incluindo bares, lounges, e restaurantes.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de bar e bebidas."
+  "serve": "Para quem gosta de liderar equipe e gosta de bar e bebidas.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 42,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "CELLAR_MASTER": {
   "nome": "Cellar Master",
   "dep": "Alimentos e bebidas",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "d": 3,
    "m": 2,
@@ -1223,13 +2212,29 @@
   "est": true,
   "dia": "É responsável por supervisionar, apoiar e avaliar o desempenho dos Sommeliers, garantindo um serviço de vinhos e bebidas profissional e cortês em todos os restaurantes e bares do navio.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de bar e bebidas e gosta de liderar equipe."
+  "serve": "Para quem gosta de bar e bebidas e gosta de liderar equipe.",
+  "areas": [
+   "res"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 44,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "FLAIR_BARTENDER": {
   "nome": "Flair Bartender",
   "dep": "Alimentos e bebidas",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "d": 3,
    "a": 3,
@@ -1240,13 +2245,29 @@
   "est": false,
   "dia": "Os Flair Bartenders são responsáveis por entreter os hóspedes enquanto preparam suas bebidas favoritas com habilidade e criatividade.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de bar e bebidas e tem um lado criativo ou artístico."
+  "serve": "Para quem gosta de bar e bebidas e tem um lado criativo ou artístico.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 45,
+  "req": "A MSC pede inglês fluente, experiência comprovada e certificações em bartending e manipulação de alimentos. A Royal pede experiência em bebidas, ServSafe e conhecimento de USPH.",
+  "fonte": "MSC e Royal Caribbean, vagas de dez/2026",
+  "afim": []
  },
  "FOOD_AND_BEVERAGE_DIRECTOR": {
   "nome": "Food And Beverage Director",
   "dep": "Alimentos e bebidas",
   "nivel": 5,
-  "area": "atend",
   "tags": {
    "m": 3,
    "n": 2
@@ -1256,13 +2277,27 @@
   "est": true,
   "dia": "O F&B Diretor é responsável pela satisfação geral dos hóspedes nas áreas de serviços do navio, incluindo bares, restaurantes e cozinhas.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada."
+  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 45,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "HEAD_WAITER": {
   "nome": "Head Waiter",
   "dep": "Alimentos e bebidas",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "g": 3,
    "m": 2,
@@ -1273,13 +2308,27 @@
   "est": true,
   "dia": "O Head Waiter auxilia o Maitre D', garantindo a satisfação total dos hóspedes em relação aos padrões de qualidade, serviço e higiene.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 46,
+  "req": "A MSC pede 2 anos de gestão de restaurante e inglês excelente, com outro idioma muito desejado.",
+  "fonte": "MSC, vaga de dez/2026",
+  "afim": []
  },
  "MAITRED": {
   "nome": "Maitre'D",
   "dep": "Alimentos e bebidas",
   "nivel": 4,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 3
@@ -1289,13 +2338,27 @@
   "est": true,
   "dia": "O Maitre'd é responsável por liderar e gerenciar o restaurante, coordenando as atribuições de mesas e reservas. Ele garante o treinamento adequado dos garçons, em total sincronia com as preparações da cozinha, e possui conhecimento sólido sobre vinhos e serviços de bar.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "res"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 46,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "RESTAURANT_HOST_ESS": {
   "nome": "Restaurant Host/Ess",
   "dep": "Alimentos e bebidas",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "g": 3,
    "l": 1
@@ -1305,13 +2368,27 @@
   "est": true,
   "dia": "Os host/ess dos restaurante são responsáveis por recepcionar e acomodar os passageiros na entrada dos restaurantes, colaborando na gestão do restaurante para garantir operações eficientes e pontuais.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de organização e limpeza."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de organização e limpeza.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 47,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "RESTAURANT_MANAGER": {
   "nome": "Restaurant Manager",
   "dep": "Alimentos e bebidas",
   "nivel": 5,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 2
@@ -1321,13 +2398,27 @@
   "est": true,
   "dia": "O Restaurant Manager, que se reporta ao F&B Director, Ele é responsável por garantir um serviço de alimentos e bebidas de alta qualidade, ao mesmo tempo em que cumprem os objetivos financeiros e mantêm as operações rentáveis.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "res"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 47,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ROOM_SERVICE_ATTENDANT": {
   "nome": "Room Service Attendant",
   "dep": "Restaurante",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "g": 3,
    "f": 2,
@@ -1338,13 +2429,29 @@
   "est": false,
   "dia": "Leva alimentos e bebidas até as cabines dos hóspedes, com entrega eficiente e respeito aos padrões de segurança e privacidade.",
   "pesa": "Anda muito e atende sozinho na porta da cabine.",
-  "serve": "Quem gosta de atendimento individual e de ser rápido e discreto."
+  "serve": "Quem gosta de atendimento individual e de ser rápido e discreto.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 48,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "res"
+  ]
  },
  "SNACK_ATTENDANT": {
   "nome": "Snack Attendant",
   "dep": "Alimentos e bebidas",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "c": 3,
    "g": 2,
@@ -1355,13 +2462,29 @@
   "est": false,
   "dia": "Atende na área do buffet, abastece comida e bebida, cumpre as normas de higiene e responde dúvidas dos passageiros sobre o que está no buffet.",
   "pesa": "Muito movimento e muita gente. Em compensação, a função inclui treinamentos para quem quer progredir na carreira.",
-  "serve": "Quem gosta de movimento, observa o que falta e age antes de pedirem."
+  "serve": "Quem gosta de movimento, observa o que falta e age antes de pedirem.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 48,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "res"
+  ]
  },
  "SOMMELIER": {
   "nome": "Sommelier",
   "dep": "Alimentos e bebidas",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "d": 3,
    "g": 3
@@ -1371,13 +2494,29 @@
   "est": true,
   "dia": "O Sommelier fornece um serviço de vinho cortês e profissional em todos os restaurantes e bares a bordo do navio.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de bar e bebidas e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de bar e bebidas e gosta de lidar com hóspedes.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "bar"
+  ],
+  "certReq": true,
+  "vol": "m",
+  "pag": 49,
+  "req": "A MSC pede 1 ano como sommelier, WSET 3 ou similar e inglês fluente. Português conta como idioma diferencial.",
+  "fonte": "MSC, vaga de dez/2026",
+  "afim": []
  },
  "WAITER": {
   "nome": "Waiter",
   "dep": "Alimentos e bebidas",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "g": 3,
    "c": 2
@@ -1387,13 +2526,27 @@
   "est": false,
   "dia": "O waiter é responsável por configurar mesas, explicar os menus, receber pedidos, servir alimentos e bebidas, e limpar as mesas nas áreas designadas. Com seu conhecimento, é capaz de promover os itens servidos e responder às perguntas dos hóspedes, assegurando sua total satisfação.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de cozinha."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de cozinha.",
+  "areas": [
+   "res"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 49,
+  "req": "A MSC pede inglês fluente e experiência como garçom. A Royal pede experiência em hotel, resort ou navio de alto padrão e certificados de treinamento em A&B.",
+  "fonte": "MSC e Royal Caribbean, vagas de dez/2026",
+  "afim": []
  },
  "ASST_SHOREX_MANAGER": {
   "nome": "Asst. Shorex Manager",
   "dep": "Atividades e excursões",
   "nivel": 3,
-  "area": "ven",
   "tags": {
    "m": 3,
    "v": 3,
@@ -1404,13 +2557,28 @@
   "est": true,
   "dia": "O Assistente de Gerente de Excursões é responsável por potencializar a experiência dos hóspedes em diversos destinos, promovendo, explicando e vendendo passeios e pacotes turísticos.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de vender."
+  "serve": "Para quem gosta de liderar equipe e gosta de vender.",
+  "areas": [
+   "ven",
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 51,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PORT_LECTURER": {
   "nome": "Port Lecturer",
   "dep": "Atividades e excursões",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "g": 3,
    "a": 2
@@ -1420,13 +2588,27 @@
   "est": true,
   "dia": "O Port Lecturer tem a responsabilidade de oferecer uma série de apresentações originais, elucidando a cultura, história, geografia, antropologia, vida selvagem e política das regiões, países e portos visitados durante o itinerário do cruzeiro.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e tem um lado criativo ou artístico."
+  "serve": "Para quem gosta de lidar com hóspedes e tem um lado criativo ou artístico.",
+  "areas": [
+   "art"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 52,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "SENIOR_DESTINATIONS_MANAGER": {
   "nome": "Senior Destinations Manager",
   "dep": "Atividades e excursões",
   "nivel": 4,
-  "area": "ven",
   "tags": {
    "m": 3,
    "v": 3
@@ -1436,13 +2618,28 @@
   "est": true,
   "dia": "O Senior Destinations Manager é o representante principal do departamento de excursões, educando e inspirando os hóspedes sobre os destinos e incentivando a participação nas excursões.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de vender."
+  "serve": "Para quem gosta de liderar equipe e gosta de vender.",
+  "areas": [
+   "ven",
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 52,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "SHORE_EXCURSIONS_MANAGER": {
   "nome": "Shore Excursions Manager",
   "dep": "Atividades e excursões",
   "nivel": 4,
-  "area": "ven",
   "tags": {
    "m": 3,
    "v": 3,
@@ -1453,13 +2650,28 @@
   "est": true,
   "dia": "Como Gerente, você administrará o programa de excursões do navio, incluindo vendas, operações portuárias, serviços aos hóspedes e funções administrativas. O papel envolve a constante monitoração e inspeção de excursões para garantir a qualidade, além do treinamento e desenvolvimento da equipe.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de vender."
+  "serve": "Para quem gosta de liderar equipe e gosta de vender.",
+  "areas": [
+   "ven",
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 53,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "SHORE_EXCURSIONS_STAFF": {
   "nome": "Shore Excursions Staff",
   "dep": "Atividades e excursões",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "v": 3,
    "g": 3,
@@ -1470,13 +2682,28 @@
   "est": false,
   "dia": "Como Shore Excursions Staff, você será responsável por promover, explicar e vender pacotes de excursões aos passageiros. Sua função envolve interagir com os hóspedes, responder perguntas sobre tours e fornecer informações gerais do navio, tanto a bordo quanto em terra.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de vender e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de vender e gosta de lidar com hóspedes.",
+  "areas": [
+   "ven",
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 2,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 53,
+  "req": "A Royal pede inglês e mais dois idiomas, e 2 anos a bordo em guest relations. A MSC pede inglês fluente, dois idiomas europeus e 1 ano em turismo ou atendimento.",
+  "fonte": "Royal Caribbean e MSC, vagas de dez/2026",
+  "afim": []
  },
  "ILOUNGE_ASSOCIATE": {
   "nome": "iLounge Associate",
   "dep": "Atividades e excursões",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "v": 3,
    "g": 2,
@@ -1487,13 +2714,29 @@
   "est": true,
   "dia": "Você vai trabalhar na loja de computadores, auxiliando os guests com a conectarem na internet, assim como vendendo pacotes de internet, durante algumas temporadas, pode haver venda de produtos eletrônicos tambem. Simpatia e paciencia são grandes requisitos.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de vender e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de vender e gosta de lidar com hóspedes.",
+  "areas": [
+   "ven",
+   "tec",
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 1,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 51,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e menos de 6 meses na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ADMINISTRATION_PURSER___DOCUMENTATION": {
   "nome": "Administration Purser - Documentation",
   "dep": "Atendimento ao hóspede",
   "nivel": 3,
-  "area": "adm",
   "tags": {
    "n": 3,
    "b": 2
@@ -1503,13 +2746,27 @@
   "est": true,
   "dia": "Este cargo é responsável pela correta gestão e cumprimento de todas as regulamentações de imigração e aduaneira dos hóspedes, garantindo que todos os documentos exigidos por diferentes autoridades portuárias estejam corretamente organizados.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 55,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_FRONT_DESK_MANAGER": {
   "nome": "Assistant Front Desk Manager",
   "dep": "Atendimento ao hóspede",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 3,
@@ -1520,13 +2777,27 @@
   "est": true,
   "dia": "Este profissional auxilia na gestão do atendimento ao cliente, supervisionando e motivando a equipe da Recepção. Equilibra necessidades operacionais entre as divisões financeira e de serviços ao guest, planeja uma grade de trabalho equilibrada e garante a máxima conformidade com todos os requisitos internos e externos.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 2,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 55,
+  "req": "A MSC pede 2 anos como Front Desk Supervisor, inglês fluente e mais dois idiomas europeus. A Royal pede experiência como supervisor de recepção.",
+  "fonte": "MSC e Royal Caribbean, vagas de dez/2026",
+  "afim": []
  },
  "BUTLER": {
   "nome": "Butler",
   "dep": "Atendimento ao hóspede",
   "nivel": 4,
-  "area": "atend",
   "tags": {
    "g": 3
   },
@@ -1535,13 +2806,29 @@
   "est": true,
   "dia": "O Mordomo fornece assistência personalizada aos hóspedes da classe premium, abordando suas necessidades e preocupações.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de lidar com hóspedes.",
+  "areas": [
+   "res",
+   "lim",
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 56,
+  "req": "A Royal pede 2 anos em A&B ou governança. A MSC pede inglês fluente e formação de mordomo ou hotelaria.",
+  "fonte": "Royal Caribbean e MSC, vagas de dez/2026",
+  "afim": []
  },
  "CONCIERGE": {
   "nome": "Concierge",
   "dep": "Atendimento ao hóspede",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "g": 3,
    "v": 1
@@ -1551,13 +2838,27 @@
   "est": true,
   "dia": "O Concierge oferece uma variedade de serviços personalizados e informações aos VIPs no Concierge Lounge, concentrando-se fortemente na satisfação dos guests.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de vender."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de vender.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 56,
+  "req": "A Royal pede inglês e experiência em atendimento, e valoriza muito outros idiomas.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  },
  "DESKTOP_PUBLISHER": {
   "nome": "Desktop Publisher",
   "dep": "Atendimento ao hóspede",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "a": 3,
    "t": 2,
@@ -1568,13 +2869,27 @@
   "est": true,
   "dia": "Este profissional será o responsável pela comunicação impressa a bordo, incluindo a criação do jornal diário com a programação enviada aos passageiros. A vaga exige habilidade com programas de computador, experiência em design e um alto nível de criatividade e atenção aos detalhes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem um lado criativo ou artístico e prefere trabalhar nos bastidores."
+  "serve": "Para quem tem um lado criativo ou artístico e prefere trabalhar nos bastidores.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 57,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "EVENT_COORDINATOR": {
   "nome": "Event Coordinator",
   "dep": "Atendimento ao hóspede",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "g": 2,
    "m": 2,
@@ -1585,13 +2900,27 @@
   "est": true,
   "dia": "O Event Coordinator é encarregado da organização de eventos do navio ou a pedido dos hóspedes. Este profissional deve ser capaz de resolver problemas que possam surgir, assegurando que todos os eventos sob sua responsabilidade ocorram sem contratempos.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 1,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 57,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "FRONT_DESK_MANAGER": {
   "nome": "Front Desk Manager",
   "dep": "Atendimento ao hóspede",
   "nivel": 4,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 3,
@@ -1602,13 +2931,27 @@
   "est": true,
   "dia": "Responsável pela liderança e treinamento da equipe de Recepção. Garante a satisfação total do guest, gerencia queixas e pedidos de maneira eficaz, e lida com questões sensíveis dos guests para preservar a imagem da empresa.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 58,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "GROUP_COORDINATOR": {
   "nome": "Group Coordinator",
   "dep": "Atendimento ao hóspede",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "g": 2,
    "n": 2,
@@ -1619,13 +2962,27 @@
   "est": true,
   "dia": "O Group Coordinator é responsável por organizar e gerenciar atividades e arranjos para reuniões de grupo, conferências e eventos privados. Suas funções essenciais incluem o planejamento meticuloso e a execução de eventos para garantir um desempenho eficiente e eficaz.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 1,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 58,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "GUEST_RELATIONS_DIRECTOR": {
   "nome": "Guest Relations Director",
   "dep": "Atendimento ao hóspede",
   "nivel": 5,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 3
@@ -1635,13 +2992,27 @@
   "est": true,
   "dia": "Como Guest Relations Director, você liderará as equipes de recepção, butlers, concierge e documentação, garantindo um atendimento ao cliente excepcional em todos os pontos de contato.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 59,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "GUEST_SERVICES_OFFICER": {
   "nome": "Guest Services Officer",
   "dep": "Atendimento ao hóspede",
   "nivel": 2,
-  "area": "atend",
   "tags": {
    "g": 3,
    "n": 2
@@ -1651,13 +3022,27 @@
   "est": false,
   "dia": "Este cargo requer um profissional com habilidades em comunicação, organização, atendimento ao cliente e tomada de decisão.",
   "pesa": "O e-book cita: Este cargo requer um profissional com habilidades em comunicação, organização, atendimento ao cliente e tomada de decisão.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 59,
+  "req": "A Royal pede inglês excelente, escrito e falado, experiência em atendimento e valoriza outros idiomas, incluindo o português. A MSC pede inglês fluente, dois idiomas europeus e 2 anos em função parecida.",
+  "fonte": "Royal Caribbean e MSC, vagas de dez/2026",
+  "afim": []
  },
  "JUNIOR_GUEST_SERVICES_OFFICER": {
   "nome": "Junior Guest Services Officer",
   "dep": "Atendimento ao hóspede",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "g": 3,
    "n": 2,
@@ -1668,13 +3053,29 @@
   "est": true,
   "dia": "Este papel envolve auxiliar os guests prestando informações e suporte por telefone. Atuando nos bastidores, o Junior Guest Relations Officer fornece assistência essencial para garantir uma experiência excepcional aos hóspedes, complementando a função do Guest Relations Officer.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de números e papelada.",
+  "areas": [
+   "rec",
+   "res",
+   "ven"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 60,
+  "req": "Royal e MSC pedem inglês bom para atender no balcão e no telefone. A MSC pede ainda dois idiomas europeus e 2 anos de experiência para o cargo equivalente. Na Royal, o português conta como idioma extra.",
+  "fonte": "Royal Caribbean e MSC, vagas de dez/2026",
+  "afim": []
  },
  "PRINTER": {
   "nome": "Printer",
   "dep": "Atendimento ao hóspede",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "a": 2,
    "t": 2,
@@ -1685,13 +3086,27 @@
   "est": true,
   "dia": "Atuando na produção de materiais gráficos a bordo, você utilizará sua experiência em design para melhorar a experiência dos guests. Responsável pela impressão de uma variedade de materiais, incluindo o programa diário do cruzeiro e materiais promocionais.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem prefere trabalhar nos bastidores e tem um lado criativo ou artístico."
+  "serve": "Para quem prefere trabalhar nos bastidores e tem um lado criativo ou artístico.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 61,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "RETREAT_CONCIERGE": {
   "nome": "Retreat Concierge",
   "dep": "Atendimento ao hóspede",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "g": 3
   },
@@ -1700,13 +3115,27 @@
   "est": true,
   "dia": "Como um dos primeiros e últimos pontos de contato dos guests premium, o Retreat Concierge antecipa as necessidades dos guests em todas as oportunidades.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de lidar com hóspedes.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 61,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "RETREAT_MANAGER": {
   "nome": "Retreat Manager",
   "dep": "Atendimento ao hóspede",
   "nivel": 4,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 3
@@ -1716,13 +3145,27 @@
   "est": true,
   "dia": "Além de desempenhar funções semelhantes às do Retreat Concierge, também supervisionará a operação da equipe, atuará como recurso para solucionar problemas complexos e garantirá a satisfação completa dos nossos guests premium. Seu objetivo é garantir uma experiência excepcional a todos os hóspedes.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 62,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "HOTEL_DIRECTOR": {
   "nome": "Hotel Director",
   "dep": "Atendimento ao hóspede",
   "nivel": 5,
-  "area": "atend",
   "tags": {
    "m": 3,
    "g": 3
@@ -1732,13 +3175,27 @@
   "est": true,
   "dia": "Liderando a operação geral do hotel a bordo, você irá criar a melhor experiência de férias para os guests. Com habilidades de gestão, garantirá a perfeita coordenação das equipes de alimentação, serviços ao cliente e limpeza, assegurando o mais alto nível de atendimento.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "rec"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 1,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 60,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ASSISTANT_HOUSEKEEPING_MANAGER": {
   "nome": "Assistant Housekeeping Manager",
   "dep": "Housekeeping",
   "nivel": 4,
-  "area": "atend",
   "tags": {
    "m": 3,
    "l": 3
@@ -1748,13 +3205,28 @@
   "est": true,
   "dia": "Sob a orientação do Housekeeping Manager, você coordenará e supervisionará as atividades de limpeza nas cabines e áreas comuns, gerenciando atribuição de tarefas para a equipe.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza."
+  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza.",
+  "areas": [
+   "lim",
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 64,
+  "req": "A Disney pede 2 anos liderando governança em navio ou hotel 5 estrelas. A MSC pede inglês fluente.",
+  "fonte": "Disney e MSC, vagas de dez/2026",
+  "afim": []
  },
  "CLEANER": {
   "nome": "Cleaner",
   "dep": "Housekeeping",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "l": 3,
    "b": 2,
@@ -1765,13 +3237,29 @@
   "est": false,
   "dia": "Como Cleaner, você será responsável pela manutenção de várias áreas do navio, garantindo que estejam limpas e organizadas.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de organização e limpeza e aguenta trabalho físico."
+  "serve": "Para quem gosta de organização e limpeza e aguenta trabalho físico.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 64,
+  "req": "A Royal pede experiência em função parecida.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": [
+   "lim"
+  ]
  },
  "HOUSEKEEPING_ADMIN": {
   "nome": "Housekeeping Admin",
   "dep": "Housekeeping",
   "nivel": 2,
-  "area": "adm",
   "tags": {
    "n": 3,
    "l": 1,
@@ -1782,13 +3270,27 @@
   "est": true,
   "dia": "O Housekeeping Admin é responsável por administrar todas as funções administrativas do departamento do Housekeeping. Seus deveres incluem gerenciamento de relatórios, supervisão do programa de gratificações (gorjetas), e atualização de informações relevantes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 65,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "HOUSEKEEPING_DIRECTOR": {
   "nome": "Housekeeping Director",
   "dep": "Housekeeping",
   "nivel": 5,
-  "area": "atend",
   "tags": {
    "m": 3,
    "l": 3
@@ -1798,13 +3300,28 @@
   "est": true,
   "dia": "Responsável por supervisionar o departamento de limpeza a bordo do navio, garante aos nossos hóspedes desfrutar dos mais altos padrões de limpeza e serviço ao cliente.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza."
+  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza.",
+  "areas": [
+   "lim",
+   "rec"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 65,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "HOUSEKEEPING_SUPERVISOR": {
   "nome": "Housekeeping Supervisor",
   "dep": "Housekeeping",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "m": 3,
    "l": 3
@@ -1814,13 +3331,28 @@
   "est": true,
   "dia": "O Housekeeping Supervisor é responsável por coordenar e supervisionar todas as atividades de limpeza, guiando e avaliando a performance da equipe em colaboração com a Chief Housekeeper. Suas funções incluem conduzir inspeções, designar tarefas e gerir a manutenção de registros, relatórios e recursos de limpeza.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza."
+  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza.",
+  "areas": [
+   "lim",
+   "rec"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 66,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "LAUNDRY_ATTENDANT": {
   "nome": "Laundry Attendant",
   "dep": "Housekeeping",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "l": 3,
    "b": 3,
@@ -1831,13 +3363,29 @@
   "est": false,
   "dia": "Classifica, lava, passa e organiza as roupas e a rouparia do navio.",
   "pesa": "Tarefa repetitiva e fisicamente pesada, longe do público.",
-  "serve": "Quem prefere rotina previsível e não precisa de contato com hóspedes."
+  "serve": "Quem prefere rotina previsível e não precisa de contato com hóspedes.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 66,
+  "req": "A Royal pede experiência em função parecida.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": [
+   "lim"
+  ]
  },
  "LAUNDRY_MASTER": {
   "nome": "Laundry Master",
   "dep": "Housekeeping",
   "nivel": 3,
-  "area": "atend",
   "tags": {
    "m": 3,
    "l": 3
@@ -1847,13 +3395,28 @@
   "est": true,
   "dia": "Como Laundry Master, você liderará a equipe de lavanderia, garantindo a excelência na operação e serviços prestados aos hóspedes e equipe. Será responsável pela correta cobrança dos serviços no sistema de vendas e pela aderência às normas de Saúde Pública Internacional, Segurança e Regulamentos.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza."
+  "serve": "Para quem gosta de liderar equipe e gosta de organização e limpeza.",
+  "areas": [
+   "lim",
+   "rec"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 67,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "LINENKEEPER": {
   "nome": "Linenkeeper",
   "dep": "Housekeeping",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "l": 3,
    "b": 3,
@@ -1864,13 +3427,29 @@
   "est": true,
   "dia": "Como Linenkeeper, você será responsável por atender as necessidades de rouparia do navio todo, incluindo a entrega de linho limpo e sujo, lençóis, toalhas e uniformes. Reporta ao Laundry Master.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de organização e limpeza e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de organização e limpeza e prefere trabalhar nos bastidores.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 67,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "lim"
+  ]
  },
  "POOL_MONITOR": {
   "nome": "Pool Monitor",
   "dep": "Housekeeping",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "o": 3,
    "g": 2
@@ -1880,13 +3459,29 @@
   "est": false,
   "dia": "Supervisiona as atividades da piscina durante o dia e nos eventos noturnos, garantindo a segurança e o bem-estar dos participantes.",
   "pesa": "Exige atenção constante à segurança e ao bem-estar de quem está na piscina, de dia e em eventos noturnos. Reporta ao Housekeeping Supervisor.",
-  "serve": "Quem gosta de ficar ao ar livre e de ficar atento ao entorno."
+  "serve": "Quem gosta de ficar ao ar livre e de ficar atento ao entorno.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 68,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "lim"
+  ]
  },
  "PUBLIC_AREA_ATTENDANT": {
   "nome": "Public Area Attendant",
   "dep": "Housekeeping",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "l": 3,
    "f": 2,
@@ -1897,13 +3492,29 @@
   "est": false,
   "dia": "Mantém limpas e organizadas as áreas públicas do navio, por onde os hóspedes circulam.",
   "pesa": "Rotina física e metódica. O trabalho bem feito quase não é percebido.",
-  "serve": "Quem gosta de ordem, de rotina e de ver o resultado do próprio trabalho."
+  "serve": "Quem gosta de ordem, de rotina e de ver o resultado do próprio trabalho.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 68,
+  "req": "A Royal pede experiência em função parecida. É uma das portas de entrada mais comuns da hotelaria.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": [
+   "lim"
+  ]
  },
  "TAILOR": {
   "nome": "Tailor",
   "dep": "Housekeeping",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "a": 2,
    "b": 3,
@@ -1914,13 +3525,27 @@
   "est": true,
   "dia": "Nesta função, você será responsável por confecção, ajuste e reparos em lençóis, colchas, cortinas, coberturas de almofadas e vestuário de passageiros e tripulantes.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem prefere trabalhar nos bastidores e tem um lado criativo ou artístico."
+  "serve": "Para quem prefere trabalhar nos bastidores e tem um lado criativo ou artístico.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 69,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "CREW_ADMINISTRATOR": {
   "nome": "Crew Administrator",
   "dep": "RH",
   "nivel": 3,
-  "area": "adm",
   "tags": {
    "n": 3,
    "m": 1,
@@ -1931,13 +3556,27 @@
   "est": true,
   "dia": "Nossos membros da equipe de recursos humanos ajudam a capacitar nossa tripulação, também apoiando e incentivando- os de várias maneiras.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 71,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "HUMAN_RESOURCES_MANAGER": {
   "nome": "Human Resources Manager",
   "dep": "RH",
   "nivel": 4,
-  "area": "adm",
   "tags": {
    "m": 3,
    "n": 2,
@@ -1948,13 +3587,27 @@
   "est": true,
   "dia": "Nossos membros da equipe de recursos humanos ajudam a capacitar nossa tripulação, também apoiando e incentivando-os de várias maneiras.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada."
+  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 71,
+  "req": "A Disney pede 2 anos em RH e 1 ano em liderança.",
+  "fonte": "Disney Cruise Line, vaga de dez/2026",
+  "afim": []
  },
  "LEARNING_E_DEVELOPMENT_CONSULTANT": {
   "nome": "Learning & Development Consultant",
   "dep": "RH",
   "nivel": 3,
-  "area": "adm",
   "tags": {
    "g": 3,
    "m": 2,
@@ -1965,13 +3618,27 @@
   "est": true,
   "dia": "O consultor de aprendizagem e desenvolvimento (L & D) é um parceiro estratégico que influencia o desenvolvimento de funcionários do mar através da aplicação de iniciativas de aprendizagem profissional e desenvolvimento.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 72,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "BAR_STOREKEEPER": {
   "nome": "Bar Storekeeper",
   "dep": "Estoque",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "n": 2,
    "b": 3,
@@ -1984,13 +3651,29 @@
   "est": true,
   "dia": "Ajude a manter as bebidas fluindo nos bares e lounges do navio, auxiliando na estocagem e manutenção de todas as bebidas.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem prefere trabalhar nos bastidores e gosta de números e papelada."
+  "serve": "Para quem prefere trabalhar nos bastidores e gosta de números e papelada.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 74,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "adm"
+  ]
  },
  "FEB_PROVISION_MASTER": {
   "nome": "F&B Provision Master",
   "dep": "Estoque",
   "nivel": 3,
-  "area": "adm",
   "tags": {
    "m": 3,
    "n": 3,
@@ -2001,13 +3684,27 @@
   "est": true,
   "dia": "Com milhares de itens em bens de alimentos, móveis, lençóis e muito mais, a equipe do inventário desempenha um papel fundamental a bordo dos nossos navios.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada."
+  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 74,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "FOOD_STOREKEEPER": {
   "nome": "Food Storekeeper",
   "dep": "Estoque",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "n": 2,
    "b": 3,
@@ -2019,13 +3716,29 @@
   "est": true,
   "dia": "Trabalham em estreita colaboração com o mestre de provisão de alimentos e bebidas, auxiliando o último a manter a qualidade e controle de quantidade de todo o inventário relacionado a alimentos, bem como no pedido, recebimento, carga, armazenamento e emissão de todos os produtos alimentícios.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem prefere trabalhar nos bastidores e gosta de números e papelada."
+  "serve": "Para quem prefere trabalhar nos bastidores e gosta de números e papelada.",
+  "areas": [
+   "open"
+  ],
+  "ing": 2,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 75,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "adm"
+  ]
  },
  "HOTEL_STOREKEEPER": {
   "nome": "Hotel Storekeeper",
   "dep": "Estoque",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "n": 3,
    "b": 3,
@@ -2036,13 +3749,29 @@
   "est": true,
   "dia": "Como Hotel Storekeeper, você manterá o estoque do hotel, realizando inventários semanais de consumíveis, produtos químicos, equipamentos e uniformes, fazendo solicitações de suprimentos e recebendo entregas.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de números e papelada e prefere trabalhar nos bastidores.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 75,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de A2. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": [
+   "adm"
+  ]
  },
  "INVENTORY_MANAGER": {
   "nome": "Inventory Manager",
   "dep": "Estoque",
   "nivel": 4,
-  "area": "adm",
   "tags": {
    "m": 3,
    "n": 3
@@ -2052,13 +3781,27 @@
   "est": true,
   "dia": "Com milhares de itens em bens de alimentos, móveis, lençóis e muito mais, a equipe do inventário desempenha um papel fundamental a bordo dos nossos navios.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada."
+  "serve": "Para quem gosta de liderar equipe e gosta de números e papelada.",
+  "areas": [
+   "adm"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 76,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PROVISION_UTILITY": {
   "nome": "Provision Utility",
   "dep": "Estoque",
   "nivel": 1,
-  "area": "open",
   "tags": {
    "l": 3,
    "b": 3,
@@ -2070,13 +3813,29 @@
   "est": true,
   "dia": "Como um Provision Utility, você manterá a limpeza da área de provisão e ajudará na função de inventário. Você receberá, armazenará e emitirá itens relacionados com alimentos e bebidas; organizá-los de acordo com o estoque; e gire-os para garantir a qualidade mais fresca.",
   "pesa": "O e-book não cita pré-requisito específico. Confirme na vaga da companhia.",
-  "serve": "Para quem gosta de organização e limpeza e prefere trabalhar nos bastidores."
+  "serve": "Para quem gosta de organização e limpeza e prefere trabalhar nos bastidores.",
+  "areas": [
+   "open"
+  ],
+  "ing": 1,
+  "exp": 0,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 76,
+  "req": "A Royal pede experiência prévia em estoque ou logística e conhecimento de controle de estoque.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": [
+   "adm"
+  ]
  },
  "IT_OFFICER": {
   "nome": "IT Officer",
   "dep": "TI",
   "nivel": 3,
-  "area": "tec",
   "tags": {
    "t": 3,
    "n": 1
@@ -2086,13 +3845,29 @@
   "est": true,
   "dia": "Essa equipe de profissionais de tecnologia da informação supervisiona e mantém todos os aspectos do hardware e software a bordo de nossos sistemas de computador.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de números e papelada."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de números e papelada.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 78,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "IT_SUPPORT_SPECIALIST": {
   "nome": "IT Support Specialist",
   "dep": "TI",
   "nivel": 3,
-  "area": "tec",
   "tags": {
    "t": 3,
    "g": 1
@@ -2102,13 +3877,29 @@
   "est": true,
   "dia": "Especialistas em infraestrutura de TI fornecem assistência técnica e configuram e mantêm operações de hardware, software e networking. Outras responsabilidades incluem diagnosticar e solucionar problemas comuns.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de lidar com hóspedes."
+  "serve": "Para quem tem jeito com equipamentos e manutenção e gosta de lidar com hóspedes.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 78,
+  "req": "A Royal valoriza 6 meses em suporte técnico.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  },
  "LIFEGUARD_MANAGER": {
   "nome": "Lifeguard Manager",
   "dep": "Segurança e salva-vidas",
   "nivel": 3,
-  "area": "seg",
   "tags": {
    "m": 3,
    "g": 2,
@@ -2120,13 +3911,29 @@
   "est": true,
   "dia": "Os gerentes de salva-vidas garantem a segurança dos convidados e dos membros da tripulação que usam as piscinas, lâminas de água e simuladores de surf a bordo.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de liderar equipe e gosta de lidar com hóspedes.",
+  "areas": [
+   "seg"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "sal"
+  ],
+  "certReq": false,
+  "vol": "m",
+  "pag": 80,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "LIFEGUARD_STAFF": {
   "nome": "Lifeguard Staff",
   "dep": "Segurança e salva-vidas",
   "nivel": 2,
-  "area": "seg",
   "tags": {
    "f": 3,
    "o": 3,
@@ -2137,13 +3944,29 @@
   "est": true,
   "dia": "A equipe de salva-vidas ajuda a garantir a segurança dos de água e simuladores de surf. Ele/ela está envolvido no Programa Lifeguard, e auxilia o supervisor da salva-vidas nas de água recreativas.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem aguenta trabalho físico e gosta de trabalhar ao ar livre."
+  "serve": "Para quem aguenta trabalho físico e gosta de trabalhar ao ar livre.",
+  "areas": [
+   "seg"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "sal"
+  ],
+  "certReq": true,
+  "vol": "m",
+  "pag": 80,
+  "req": "A Royal pede de 2 a 4 anos como salva-vidas e prefere certificado de salva-vidas, BLS e administração de oxigênio.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  },
  "SECURITY_OFFICER": {
   "nome": "Security Officer",
   "dep": "Segurança e salva-vidas",
   "nivel": 2,
-  "area": "seg",
   "tags": {
    "g": 2,
    "f": 2
@@ -2153,13 +3976,27 @@
   "est": true,
   "dia": "Esta função envolve a implementação e aplicação de políticas de segurança nas áreas do navio, a fim de garantir a segurança dos membros da tripulação e dos hóspedes.",
   "pesa": "O e-book cita: Os candidatos devem ter experiência prévia em áreas como militares, aviação, segurança hoteleira ou policial, bem como as habilidades e treinamento necessários para a sua função.",
-  "serve": "Para quem gosta de lidar com hóspedes e aguenta trabalho físico."
+  "serve": "Para quem gosta de lidar com hóspedes e aguenta trabalho físico.",
+  "areas": [
+   "seg"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 81,
+  "req": "A Disney pede 2 anos ou mais em polícia ou forças armadas e inglês fluente. A Royal pede inglês e experiência de liderança em segurança.",
+  "fonte": "Disney e Royal Caribbean, vagas de dez/2026",
+  "afim": []
  },
  "DOCTOR": {
   "nome": "Doctor",
   "dep": "Médico",
   "nivel": 5,
-  "area": "seg",
   "tags": {
    "g": 2,
    "m": 1
@@ -2169,13 +4006,27 @@
   "est": true,
   "dia": "Como o médico a bordo, você fornecerá serviços médicos para tripulantes e passageiros. Você também irá dar assistencia ao capitão e o médico sênior em todos os assuntos relacionados à saúde no mar, incluindo reportagem e prevenção de surtos.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe."
+  "serve": "Para quem gosta de lidar com hóspedes e gosta de liderar equipe.",
+  "areas": [
+   "sau"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 83,
+  "req": "MSC e Royal pedem pelo menos 3 anos em emergência ou cuidados agudos e inglês avançado (C1 na MSC).",
+  "fonte": "MSC e Royal Caribbean, vagas de dez/2026",
+  "afim": []
  },
  "MEDICAL_SECRETARY": {
   "nome": "Medical Secretary",
   "dep": "Médico",
   "nivel": 2,
-  "area": "adm",
   "tags": {
    "n": 3,
    "g": 2,
@@ -2186,13 +4037,30 @@
   "est": true,
   "dia": "Uma secretária de medicina apoia os médicos e outros e clerical. Como médicoSecretário, suas tarefas do dia-a-dia incluem agendamento de compromissos, arquivamento e médicos de viagem, logs de acutegastroenterite ou outros registros necessários.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de números e papelada e gosta de lidar com hóspedes.",
+  "areas": [
+   "adm",
+   "sau"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "sal"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 83,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "NURSE": {
   "nome": "Nurse",
   "dep": "Médico",
   "nivel": 4,
-  "area": "seg",
   "tags": {
    "g": 3
   },
@@ -2201,13 +4069,27 @@
   "est": true,
   "dia": "A enfermeira a bordo fornece serviços de enfermagem para todos os funcionários do mar e passageiros, e apoia o pessoal médico abordo em todos os assuntos relacionados à saúde no mar, incluindo reportagem de doenças e prevenção de surtos.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de lidar com hóspedes."
+  "serve": "Para quem gosta de lidar com hóspedes.",
+  "areas": [
+   "sau"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 84,
+  "req": "As quatro companhias pedem de 2 a 3 anos em emergência, UTI ou trauma e registro ativo. A MSC pede inglês fluente.",
+  "fonte": "MSC, Costa, Royal Caribbean e Disney, vagas de dez/2026",
+  "afim": []
  },
  "ASSISTANT_PHOTO_MANAGER": {
   "nome": "Assistant Photo Manager",
   "dep": "Marketing a bordo",
   "nivel": 3,
-  "area": "art",
   "tags": {
    "m": 3,
    "a": 3,
@@ -2218,13 +4100,27 @@
   "est": true,
   "dia": "Apoie o Photo Manager nas operações diárias do departamento de fotos de bordo! Suas responsabilidades incluem o gerenciamento da galeria de fotos, preparando materiais de vendas e marketing, realizando seminários para os hóspedes e ajudando a treinar os membros da equipe.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e tem um lado criativo ou artístico."
+  "serve": "Para quem gosta de liderar equipe e tem um lado criativo ou artístico.",
+  "areas": [
+   "art"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 86,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "CRUISE_SALES_MANAGER": {
   "nome": "Cruise Sales Manager",
   "dep": "Marketing a bordo",
   "nivel": 4,
-  "area": "ven",
   "tags": {
    "m": 3,
    "v": 3
@@ -2234,13 +4130,27 @@
   "est": true,
   "dia": "futuras cruzeiros para os hóspedes, atualmente, cruzando nossos navios! Você ajudará os convidados a planejar suas próximas férias, promovendo os próximos cruzeiros e o programa de recompensas da nossa marca, cuidando das necessidades dos nossos leais.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de vender."
+  "serve": "Para quem gosta de liderar equipe e gosta de vender.",
+  "areas": [
+   "ven"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 86,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ILOUNGE_MANAGER": {
   "nome": "iLounge Manager",
   "dep": "Marketing a bordo",
   "nivel": 3,
-  "area": "ven",
   "tags": {
    "m": 3,
    "v": 2,
@@ -2251,13 +4161,27 @@
   "est": true,
   "dia": "Nossa equipe de marketing e receita a bordo impulsiona uma operação multi-milhão de dólares que inclui várias áreas que oferecem aos nossos hóspedes uma ampla gama de produtos e serviços (como o spa, galeria de arte, loja de fotografia, lojas de presentes - e muito mais).",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de vender."
+  "serve": "Para quem gosta de liderar equipe e gosta de vender.",
+  "areas": [
+   "ven"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 87,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "MARKETING_AND_REVENUE_MANAGER": {
   "nome": "Marketing And Revenue Manager",
   "dep": "Marketing a bordo",
   "nivel": 5,
-  "area": "ven",
   "tags": {
    "m": 3,
    "v": 3,
@@ -2268,13 +4192,27 @@
   "est": true,
   "dia": "Você é responsável pelas operações gerais de receita e iniciativas de sua embarcação designada. Você analisará dados financeiros, desenvolverá planos para abordar os déficits de receita e implementar estratégias de marketing e vendas.",
   "pesa": "É cargo de liderança e costuma pedir anos de experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e gosta de vender."
+  "serve": "Para quem gosta de liderar equipe e gosta de vender.",
+  "areas": [
+   "ven"
+  ],
+  "ing": 4,
+  "exp": 3,
+  "lid": 3,
+  "meta": true,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "r",
+  "pag": 87,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de C1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "ONBOARD_DIGITAL_MANAGER": {
   "nome": "Onboard Digital Manager",
   "dep": "Marketing a bordo",
   "nivel": 3,
-  "area": "tec",
   "tags": {
    "m": 3,
    "t": 2,
@@ -2285,13 +4223,29 @@
   "est": true,
   "dia": "Como Onboard Digital Manager você supervisionará todos os trazer consciência de existencia desses produtos, garantindo a todos os esforços de lançamentos, implementação e gerenciamento de mudanças.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e tem jeito com equipamentos e manutenção."
+  "serve": "Para quem gosta de liderar equipe e tem jeito com equipamentos e manutenção.",
+  "areas": [
+   "tec"
+  ],
+  "ing": 2,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [
+   "tec"
+  ],
+  "certReq": false,
+  "vol": "r",
+  "pag": 88,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B1 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PHOTO_MANAGER": {
   "nome": "Photo Manager",
   "dep": "Marketing a bordo",
   "nivel": 3,
-  "area": "art",
   "tags": {
    "m": 3,
    "a": 3,
@@ -2302,13 +4256,27 @@
   "est": true,
   "dia": "Crie férias memoráveis ​ para os nossos hóspedes, gerenciando nossa equipe de fotógrafos talentosos! Você será responsável por fornecer serviços superiores e maximizar as vendas.",
   "pesa": "Fica um degrau acima da entrada e costuma pedir experiência na área. Confirme os requisitos na vaga.",
-  "serve": "Para quem gosta de liderar equipe e tem um lado criativo ou artístico."
+  "serve": "Para quem gosta de liderar equipe e tem um lado criativo ou artístico.",
+  "areas": [
+   "art"
+  ],
+  "ing": 3,
+  "exp": 3,
+  "lid": 2,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 88,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 2 a 5 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "PHOTOGRAPHER": {
   "nome": "Photographer",
   "dep": "Marketing a bordo",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "a": 3,
    "g": 3,
@@ -2320,13 +4288,27 @@
   "est": false,
   "dia": "Fotografa eventos a bordo e em terra, ajuda nos estúdios e conduz as vendas da galeria de fotos.",
   "pesa": "Alguns eventos podem exigir que você use fantasia, e parte do trabalho é vender fotos.",
-  "serve": "Quem gosta de fotografia, de abordar pessoas e de variedade na rotina."
+  "serve": "Quem gosta de fotografia, de abordar pessoas e de variedade na rotina.",
+  "areas": [
+   "art"
+  ],
+  "ing": 2,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 89,
+  "req": "A Royal pede 6 meses como fotógrafo. A Costa pede inglês B1+ e fluência em italiano, alemão, francês ou espanhol.",
+  "fonte": "Royal Caribbean e Costa, vagas de dez/2026",
+  "afim": []
  },
  "PORTRAIT_STUDIO_ARTIST": {
   "nome": "Portrait Studio Artist",
   "dep": "Marketing a bordo",
   "nivel": 2,
-  "area": "art",
   "tags": {
    "a": 3,
    "g": 2
@@ -2336,13 +4318,27 @@
   "est": true,
   "dia": "Preserve as maravilhosas experiências de cruzeiro dos nossos navio, e em destinos de costa exótica. Você irá interagir com os convidados para reservar e realizar brotos, processar imagens e disponibilizar essas imagens para pedidos.",
   "pesa": "Costuma pedir prática ou formação na área. Confirme os requisitos na vaga da companhia.",
-  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes."
+  "serve": "Para quem tem um lado criativo ou artístico e gosta de lidar com hóspedes.",
+  "areas": [
+   "art"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 89,
+  "req": "Referência da De Casa Pro Mundo: Inglês a partir de B2 e de 6 meses a 2 anos na área. Confirme na vaga da companhia.",
+  "fonte": "Estimativa DCPM",
+  "afim": []
  },
  "SALES_ASSOCIATE": {
   "nome": "Sales Associate",
   "dep": "Marketing a bordo",
   "nivel": 2,
-  "area": "open",
   "tags": {
    "v": 3,
    "g": 3
@@ -2352,27 +4348,93 @@
   "est": false,
   "dia": "Apoia o Gerente de Vendas de Cruzeiro: promove, explica, vende e reserva cruzeiros confirmados e futuros a bordo.",
   "pesa": "É uma posição de venda, com metas de receita mensais.",
-  "serve": "Quem gosta de vender, conversar e convencer com naturalidade."
+  "serve": "Quem gosta de vender, conversar e convencer com naturalidade.",
+  "areas": [
+   "ven"
+  ],
+  "ing": 3,
+  "exp": 2,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "m",
+  "pag": 90,
+  "req": "A Costa pede inglês B1+ e 1 ano em varejo para vendas nas lojas. A MSC pede inglês fluente e experiência comprovada em varejo.",
+  "fonte": "Costa e MSC, vagas de dez/2026",
+  "afim": []
+ },
+ "STATEROOM_ATTENDANT": {
+  "nome": "Stateroom Attendant",
+  "dep": "Housekeeping",
+  "nivel": 3,
+  "tags": {
+   "l": 3,
+   "g": 2,
+   "f": 2
+  },
+  "faixa": null,
+  "extra": "",
+  "est": true,
+  "dia": "Arruma e limpa as cabines dos passageiros, cuida de carpetes, estofados e superfícies, reporta defeitos e atende os hóspedes da sua seção.",
+  "pesa": "Trabalho físico, com muitas cabines por turno e contato diário com os mesmos hóspedes.",
+  "serve": "Para quem gosta de organização e limpeza e gosta de lidar com hóspedes.",
+  "areas": [
+   "lim",
+   "rec"
+  ],
+  "ing": 2,
+  "exp": 1,
+  "lid": 0,
+  "meta": false,
+  "idi": 0,
+  "cert": [],
+  "certReq": false,
+  "vol": "c",
+  "pag": 69,
+  "req": "A Royal pede experiência em função parecida, conhecimento de técnicas de limpeza e de produtos químicos e boa comunicação com o hóspede.",
+  "fonte": "Royal Caribbean, vaga de dez/2026",
+  "afim": []
  }
 }; /*POS-END*/
   var KEYS = Object.keys(POS);
 
   /* ============ PERGUNTAS ============
-     As duas primeiras filtram por experiência (quem pode ser indicado para o quê).
-     As outras somam pontos pelo perfil: cada opção aponta atributos (g, b, c...), e cada posição tem os seus. */
+     1 a 6 são requisitos: área, tempo, liderança, inglês, idiomas e certificados. Filtram e separam as faixas.
+     7 a 11 são perfil: cada opção aponta atributos (g, b, c...), e cada posição tem os seus. */
   var Q = [
-    { t: "Qual é a sua experiência profissional hoje?", tipo: "area", o: [
-      ["Ainda não trabalhei nessas áreas. Quero entrar do zero", "open"],
-      ["Atendimento, restaurante, bar ou hotel", "atend"],
+    { t: "Em quais áreas você já trabalhou? Escolha até duas.", tipo: "area", multi: 2, o: [
+      ["Recepção, hotel ou turismo", "rec"],
+      ["Restaurante, bar ou café", "res"],
       ["Cozinha, padaria ou confeitaria", "coz"],
+      ["Limpeza, camareira ou lavanderia", "lim"],
       ["Manutenção, mecânica, som, luz, vídeo ou TI", "tec"],
       ["Administrativo, financeiro, RH ou estoque", "adm"],
-      ["Vendas, varejo, turismo ou excursões", "ven"],
+      ["Vendas ou varejo", "ven"],
       ["Música, dança, design, fotografia ou arte", "art"],
-      ["Saúde, segurança, esporte ou salva-vidas", "seg"],
-      ["Cassino ou jogos", "cas"] ]},
-    { t: "Você já liderou uma equipe?", tipo: "lider", o: [
-      ["Nunca", 0], ["Já liderei uma equipe pequena", 1], ["Já fui gerente ou supervisor", 2] ]},
+      ["Segurança, esporte ou salva-vidas", "seg"],
+      ["Saúde: enfermagem ou medicina", "sau"],
+      ["Cassino ou jogos", "cas"],
+      ["Ainda não trabalhei nessas áreas", "open", true] ]},
+    { t: "Há quanto tempo você trabalha nessa área?", tipo: "exp", o: [
+      ["Ainda não trabalhei", 0], ["Menos de 6 meses", 1], ["De 6 meses a 2 anos", 2], ["De 2 a 5 anos", 3], ["Mais de 5 anos", 4] ]},
+    { t: "Você já liderou pessoas?", tipo: "lider", o: [
+      ["Nunca", 0], ["Já substituí o líder ou treinei colegas", 1], ["Fui supervisor ou gerente por até 2 anos", 2], ["Fui supervisor ou gerente por mais de 2 anos", 3] ]},
+    { t: "Como está o seu inglês hoje?", tipo: "ing", o: [
+      ["Entendo pouco e ainda não converso", 1],
+      ["Respondo perguntas simples, mas travo em conversa longa", 2],
+      ["Converso com hóspede e resolvo um problema simples, até por telefone", 3],
+      ["Falo com fluência, escrevo e-mail e lido com reclamação", 4] ]},
+    { t: "Você fala outro idioma além do português? Pode marcar mais de um.", tipo: "idi", multi: 3, o: [
+      ["Espanhol", "es"], ["Italiano", "it"], ["Alemão ou francês", "de"], ["Não, só português", "", true] ]},
+    { t: "Você tem algum destes cursos ou certificados? Pode marcar mais de um.", tipo: "cert", multi: 5, o: [
+      ["Manipulação de alimentos ou HACCP", "ali"],
+      ["Bartender, barista ou sommelier", "bar"],
+      ["Salva-vidas ou primeiros socorros", "sal"],
+      ["Curso técnico: elétrica, refrigeração, solda ou hidráulica", "tec"],
+      ["Massagem ou estética", "mas"],
+      ["Ainda não tenho", "", true] ]},
     { t: "Onde você se imagina trabalhando no dia a dia?", o: [
       ["No salão, perto dos hóspedes", { g: 3 }],
       ["Nos bastidores, longe do público", { b: 3 }],
@@ -2381,20 +4443,6 @@
       ["Ao ar livre ou em atividades com o público", { o: 3, k: 1, a: 1 }],
       ["No escritório, com papéis e números", { n: 3, b: 1 }],
       ["Com equipamentos, manutenção ou palco", { t: 3, b: 1 }] ]},
-    { t: "Quanto contato com gente nova você quer ter?", o: [
-      ["Muito. Eu gosto de puxar conversa", { g: 3 }],
-      ["Um contato normal, sem exagero", { g: 1 }],
-      ["Pouco. Prefiro focar na tarefa", { b: 3 }],
-      ["Depende do dia", { g: 1, b: 1 }] ]},
-    { t: "Como está o seu inglês hoje?", o: [
-      ["Básico, ainda estou aprendendo", { b: 2, l: 1, c: 1, f: 1, t: 1, n: 1 }],
-      ["Me viro em situações do dia a dia", { g: 1, d: 1 }],
-      ["Converso bem e me sinto à vontade", { g: 2, v: 1, m: 1, a: 1 }] ]},
-    { t: "Qual ritmo de trabalho rende mais para você?", o: [
-      ["Corrido, com picos de movimento", { d: 2, c: 1, f: 2, g: 1 }],
-      ["Constante e metódico", { l: 2, n: 2, b: 1 }],
-      ["Variado, sem dia igual ao outro", { a: 2, o: 2, k: 1, v: 1 }],
-      ["Cuidadoso, um atendimento de cada vez", { g: 2, c: 1 }] ]},
     { t: "Com o que você mais gosta de lidar?", o: [
       ["Bebidas e café", { d: 3 }],
       ["Comida", { c: 3 }],
@@ -2404,31 +4452,37 @@
       ["Números e papelada", { n: 3 }],
       ["Equipamentos e consertos", { t: 3 }],
       ["Crianças e jovens", { k: 3 }] ]},
-    { t: "Sobre esforço físico, o que você aguenta bem?", o: [
-      ["Muito tempo em pé, carregando peso", { f: 3, b: 1, l: 1 }],
-      ["Em pé, mas com tarefas leves", { g: 1, c: 1, d: 1 }],
-      ["Andar bastante pelo navio", { o: 1, g: 1, f: 1 }],
-      ["Prefiro um posto mais fixo", { n: 2, t: 1, v: 1 }] ]},
+    { t: "Que rotina você aguenta bem?", o: [
+      ["Corrida e em pé, carregando peso", { f: 3, d: 1, c: 1, b: 1, l: 1 }],
+      ["Corrida, mas com tarefas leves", { g: 1, c: 1, d: 2 }],
+      ["Variada, andando pelo navio", { o: 2, a: 1, k: 1, v: 1, g: 1 }],
+      ["Mais fixa e metódica", { n: 2, t: 1, l: 1, b: 1 }] ]},
     { t: "E vender, como você se sente?", o: [
       ["Gosto de vender e de convencer", { v: 3, g: 1 }],
       ["Vender é ok quando é natural", { v: 1, g: 1 }],
       ["Prefiro não vender nada", { b: 1, l: 1, c: 1, t: 1, n: 1 }] ]},
-    { t: "Como você rende mais em equipe?", o: [
-      ["Sozinho, concentrado na minha tarefa", { b: 2, l: 1, n: 1, t: 1 }],
-      ["Numa equipe pequena e próxima", { b: 1, c: 1, t: 1 }],
-      ["Num time grande, circulando e trocando", { g: 1, k: 1, o: 1 }],
-      ["Liderando e organizando o time", { m: 3 }] ]},
-    { t: "O que você mais quer do primeiro contrato?", o: [
-      ["Entrar, aprender o ritmo do navio e provar o meu trabalho", { b: 1, l: 1, f: 1 }],
-      ["Crescer dentro do mesmo departamento", { m: 2 }],
-      ["Ganhar currículo em atendimento e comunicação", { g: 1, v: 1, a: 1 }] ]}
+    { t: "Como você prefere trabalhar com gente?", o: [
+      ["Muito contato com hóspede", { g: 3, v: 1 }],
+      ["Contato normal, numa equipe grande", { g: 1, k: 1, o: 1, c: 1 }],
+      ["Pouco contato, focado na minha tarefa", { b: 3, t: 1, n: 1, l: 1 }],
+      ["Organizando e liderando o time", { m: 3 }] ]}
   ];
   function dot(A, T) { var s = 0; for (var k in A) if (T[k]) s += A[k] * T[k]; return s; }
-  // Pontuação máxima possível de cada posição (com suavização: posições com poucos atributos não "ganham fácil")
+  // Pontuação máxima de perfil de cada posição (com suavização: posições com poucos atributos não "ganham fácil")
   var SUAVIZA = 5, MAXPOS = {};
   KEYS.forEach(function (k) { MAXPOS[k] = SUAVIZA + Q.reduce(function (s, q) {
     if (q.tipo) return s;
     return s + Math.max.apply(null, q.o.map(function (o) { return dot(o[1], POS[k].tags); })); }, 0); });
+
+  var ING = { 1: "A2, básico", 2: "B1, conversa simples", 3: "B2, conversa com hóspede", 4: "C1, fluente" };
+  var EXPT = { 0: "sem experiência na área", 1: "menos de 6 meses na área", 2: "de 6 meses a 2 anos na área", 3: "de 2 a 5 anos na área", 4: "mais de 5 anos na área" };
+  var LIDT = { 0: "nenhuma", 1: "já ter substituído o líder ou treinado colegas", 2: "experiência como supervisor", 3: "mais de 2 anos como supervisor ou gerente" };
+  var CERTT = { ali: "certificado de manipulação de alimentos (HACCP)", bar: "curso de bartender, barista ou sommelier", sal: "certificado de salva-vidas ou primeiros socorros", tec: "curso técnico na área", mas: "formação em massagem ou estética" };
+  var CAP = { "Cassino": "Casino", "Cozinha": "Culinary", "Entretenimento": "Entertainment", "Manutenção": "Facilities", "Finanças": "Finance",
+    "Alimentos e bebidas": "Food & Beverage", "Restaurante": "Food & Beverage", "Bar": "Food & Beverage", "Atividades e excursões": "Guest Activities",
+    "Atendimento ao hóspede": "Guest Relations", "Housekeeping": "Housekeeping", "RH": "Human Resources", "Estoque": "Inventory", "TI": "IT",
+    "Segurança e salva-vidas": "Lifeguard", "Médico": "Medical", "Marketing a bordo": "Onboard Marketing" };
+  var VOL = { c: 10, m: 6, r: 0 };
 
   /* ============ ESTADO ============ */
   var $ = function (id) { return document.getElementById(id); };
@@ -2454,98 +4508,160 @@
     $("prog").firstElementChild.style.width = ((idx) / Q.length * 100) + "%";
     $("b-voltar").style.visibility = idx === 0 ? "hidden" : "visible";
     var ul = $("ops"); ul.innerHTML = "";
+    var sel = resp[idx];
     q.o.forEach(function (op, i) {
       var li = document.createElement("li"), b = document.createElement("button");
       b.type = "button"; b.className = "qz-op"; b.textContent = op[0];
-      b.setAttribute("aria-pressed", resp[idx] === i ? "true" : "false");
+      var on = q.multi ? (sel || []).indexOf(i) >= 0 : sel === i;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
       b.addEventListener("click", function () { escolher(i); });
       li.appendChild(b); ul.appendChild(li);
     });
+    $("b-seguir").hidden = !q.multi;
+    $("b-seguir").disabled = !(q.multi && sel && sel.length);
     mostrar("t-perg", "perg");
   }
-  function escolher(i) {
-    resp[idx] = i;
+  function avancar() {
     ev("quiz_resposta", { pergunta: idx + 1 });
     if (idx < Q.length - 1) { idx++; pergunta(); }
     else { $("prog").firstElementChild.style.width = "100%"; ev("quiz_completo"); mostrar("t-lead", "f-nome"); }
   }
+  function escolher(i) {
+    var q = Q[idx];
+    if (!q.multi) { resp[idx] = i; avancar(); return; }
+    var s = (resp[idx] || []).slice(), j = s.indexOf(i), excl = !!q.o[i][2];
+    if (j >= 0) s.splice(j, 1);
+    else if (excl) s = [i];
+    else { s = s.filter(function (x) { return !q.o[x][2]; }); if (s.length >= q.multi) s.shift(); s.push(i); }
+    resp[idx] = s; pergunta();
+  }
 
   /* ============ CÁLCULO ============ */
   function perfil() {
-    var area = "open", lider = 0, prefs = [], areaTxt = "";
+    var pf = { areas: ["open"], exp: 0, lider: 0, ing: 1, idi: [], cert: [], prefs: [], areaTxt: [] };
     resp.forEach(function (r, qi) {
-      var q = Q[qi], v = q.o[r][1];
-      if (q.tipo === "area") { area = v; areaTxt = q.o[r][0]; }
-      else if (q.tipo === "lider") lider = v;
-      else prefs.push({ A: v, txt: q.o[r][0] });
+      var q = Q[qi];
+      if (q.multi) {
+        var v = r.map(function (i) { return q.o[i][1]; }).filter(function (x) { return x; });
+        if (q.tipo === "area") { pf.areas = v.length ? v : ["open"]; pf.areaTxt = r.map(function (i) { return q.o[i][0]; }); }
+        else if (q.tipo === "idi") pf.idi = v;
+        else if (q.tipo === "cert") pf.cert = v;
+        return;
+      }
+      var val = q.o[r][1];
+      if (q.tipo === "exp") pf.exp = val;
+      else if (q.tipo === "lider") pf.lider = val;
+      else if (q.tipo === "ing") pf.ing = val;
+      else pf.prefs.push({ A: val, txt: q.o[r][0] });
     });
-    return { area: area, lider: lider, prefs: prefs, areaTxt: areaTxt };
+    if (pf.areas.indexOf("open") >= 0) pf.exp = 0;
+    return pf;
   }
-  // Quem pode ser indicado: entrada para todos; posições que pedem experiência só para quem tem a área; liderança só para quem liderou.
-  function elegivel(p, pf) {
-    if (p.area === "open") return true;
-    if (p.area !== pf.area) return false;
-    if (p.nivel >= 4) return pf.lider === 2;
-    if (p.nivel === 3) return pf.lider >= 1;
-    return true;
+  function temArea(p, pf) { return p.areas.some(function (a) { return a !== "open" && pf.areas.indexOf(a) >= 0; }); }
+  // O que falta para a pessoa aplicar a esta posição (só requisitos que dá para medir no quiz)
+  function faltas(p, pf) {
+    var f = [];
+    if (pf.ing < p.ing) f.push({ t: "ing", d: p.ing - pf.ing });
+    if (p.areas[0] !== "open" && pf.exp < p.exp) f.push({ t: "exp", d: p.exp - pf.exp });
+    if (pf.lider < p.lid) f.push({ t: "lid", d: p.lid - pf.lider });
+    if (p.idi === 2 && !pf.idi.length) f.push({ t: "idi", d: 1 });
+    if (p.certReq && p.cert.length && pf.cert.indexOf(p.cert[0]) < 0) f.push({ t: "cert", d: 1 });
+    return f;
   }
   function calcular() {
-    var pf = perfil(), lista = [];
+    var pf = perfil(), agora = [], passo = [], meta = [];
     KEYS.forEach(function (k) {
-      var p = POS[k]; if (!elegivel(p, pf)) return;
+      var p = POS[k], aberta = p.areas[0] === "open", area = temArea(p, pf);
+      if (!aberta && !area) return;
       var sc = pf.prefs.reduce(function (s, x) { return s + dot(x.A, p.tags); }, 0);
-      var pct = Math.round(100 * sc / MAXPOS[k]);
-      if (p.area !== "open" && p.area === pf.area) pct += 15;       // experiência na área pesa a favor
-      lista.push({ k: k, s: sc, pct: Math.min(100, pct) });
+      // Pesos: perfil 50, área 20, cursos e idiomas 15, volume de vagas 10, nível 5. O inglês não soma: ele filtra.
+      var req = (p.cert.length ? (p.cert.some(function (c) { return pf.cert.indexOf(c) >= 0; }) ? 8 : 0) : 5) +
+        (p.idi ? (pf.idi.length ? 7 : 0) : 4);
+      var afim = !area && p.afim.some(function (a) { return pf.areas.indexOf(a) >= 0; });
+      var ar = area ? 20 : afim ? 16 : (pf.areas[0] === "open" ? 14 : 4);
+      var niv = (area || afim) ? (p.nivel - 1) * 1.25 : 0;
+      var pct = Math.min(100, Math.round(50 * sc / MAXPOS[k] + ar + req + VOL[p.vol] + niv));
+      var f = faltas(p, pf), item = { k: k, s: sc, pct: pct, f: f };
+      if (p.meta) meta.push(item);
+      else if (!f.length) agora.push(item);
+      else if (f.length === 1 && f[0].d === 1) passo.push(item);
     });
-    lista.sort(function (a, b) { return b.pct - a.pct || b.s - a.s || POS[a.k].nivel - POS[b.k].nivel; });
-    return { lista: lista, pf: pf };
+    function ord(a, b) { return b.pct - a.pct || b.s - a.s || POS[a.k].nivel - POS[b.k].nivel; }
+    agora.sort(ord); passo.sort(ord);
+    meta.sort(function (a, b) { return POS[a.k].nivel - POS[b.k].nivel || ord(a, b); }); // meta mais próxima primeiro
+    return { agora: agora, passo: passo, meta: meta, L: agora.concat(passo), pf: pf };
+  }
+  function txtFalta(x, p, pf) {
+    if (x.t === "ing") return "Inglês: a vaga pede " + ING[p.ing] + ". Você marcou " + ING[pf.ing] + ".";
+    if (x.t === "exp") return "Experiência: a vaga pede " + EXPT[p.exp] + ". Você marcou " + EXPT[pf.exp] + ".";
+    if (x.t === "lid") return "Liderança: a vaga pede " + LIDT[p.lid] + ".";
+    if (x.t === "idi") return "Idioma: a vaga pede mais um idioma além do inglês, como espanhol ou italiano.";
+    return "Certificado: a vaga pede " + CERTT[p.cert[0]] + ".";
+  }
+  function curtoFalta(x, p) {
+    return { ing: "inglês " + ING[p.ing].split(",")[0], exp: EXPT[p.exp].replace(" na área", "") + " de experiência",
+      lid: "experiência liderando", idi: "um segundo idioma", cert: CERTT[p.cert[0]] }[x.t];
   }
   function motivos(k, c) {
     var p = POS[k], out = [];
-    if (p.area !== "open" && p.area === c.pf.area) out.push("Sua experiência: " + c.pf.areaTxt);
+    if (temArea(p, c.pf)) out.push("Sua experiência: " + c.pf.areaTxt.join(" e "));
     c.pf.prefs.map(function (x) { return { t: x.txt, v: dot(x.A, p.tags) }; })
       .filter(function (x) { return x.v >= 3; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3)
       .forEach(function (x) { out.push("Você respondeu: " + x.t); });
     return out;
   }
+  function ebook(p) { return (CAP[p.dep] || p.dep) + ", página " + p.pag; }
 
   /* ============ RESULTADO ============ */
   var LEG = { 1: 'menor nível de salário do guia', 2: 'salário baixo a médio' };
   function moedas(n) { var h = '<span class="qz-moedas" aria-label="Nível ' + n + ' de 5">';
     for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= n ? "on" : "") + '">$</i>'; return h + "</span>"; }
   function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function linha(x, sub) { var q = POS[x.k];
+    return '<div class="qz-alt-i"><div><strong>' + esc(q.nome) + '</strong><small>' + esc(sub) + '</small></div><b>' + x.pct + '%</b></div>'; }
 
   function resultado() {
-    var c = calcular(), L = c.lista, t = L[0], p = POS[t.k];
-    var empate = (L[0].pct - L[1].pct) <= 3;
-    var forca = empate ? "Empate técnico com " + POS[L[1].k].nome + ". Leia as duas e compare."
+    var c = calcular(), pf = c.pf, ja = c.agora.length > 0;
+    var t = ja ? c.agora[0] : (c.passo[0] || c.meta[0]), p = POS[t.k];
+    var viz = ja ? c.agora : c.passo, empate = viz.length > 1 && (viz[0].pct - viz[1].pct) <= 3;
+    var forca = empate ? "Empate técnico com " + POS[viz[1].k].nome + ". Leia as duas e compare."
       : t.pct >= 75 ? "Combinação forte." : t.pct >= 60 ? "Boa combinação." : "Combinação moderada. Vale olhar as alternativas.";
-    var mot = motivos(t.k, c);
-    var nome = lead.nome ? lead.nome.split(" ")[0] : "";
-    var msg = "Oi Augusto, fiz o quiz de posições e deu " + p.nome + (empate ? " (empatado com " + POS[L[1].k].nome + ")" : "") +
-      ". Quero entender como entrar nessa posição.";
+    var mot = motivos(t.k, c), nome = lead.nome ? lead.nome.split(" ")[0] : "";
+    var prox = ja ? c.passo[0] : c.passo[1];
+    var msg = "Oi Augusto, fiz o quiz de posições. " + (ja ? "Posso aplicar para " + p.nome : "A posição mais próxima para mim é " + p.nome + ", mas falta " + curtoFalta(t.f[0], p)) +
+      (ja && prox ? " e o meu próximo passo é " + POS[prox.k].nome + " (falta " + curtoFalta(prox.f[0], POS[prox.k]) + ")" : "") + ". Quero entender como entrar.";
     var h = "";
-    h += '<h2 style="margin:8px 0 0">' + (nome ? esc(nome) + ", sua posição é " : "Sua posição é ") + '<em>' + esc(p.nome) + '</em></h2>';
+    h += '<h2 style="margin:8px 0 0">' + (nome ? esc(nome) + ", " : "") + (ja ? "você já pode aplicar para " : "a posição mais próxima de você é ") + '<em>' + esc(p.nome) + '</em></h2>';
     h += '<div class="qz-aff"><b>' + t.pct + '%</b><span>de afinidade com o seu perfil<br>' + esc(forca) + '</span></div>';
     h += '<div class="qz-card qz-top">';
     h += '<p class="qz-sel">' + esc(p.dep) + '</p>';
     h += '<h3>O que a pessoa faz no dia a dia</h3><p>' + esc(p.dia) + '</p>';
+    h += '<h3 style="margin-top:18px">O que as companhias pedem</h3><p>' + esc(p.req) + '</p><p class="qz-nota" style="margin-top:6px">Fonte: ' + esc(p.fonte) + '.</p>';
+    h += '<h3 style="margin-top:18px">O que falta para você</h3>';
+    if (t.f.length) h += '<ul>' + t.f.map(function (x) { return "<li>" + esc(txtFalta(x, p, pf)) + "</li>"; }).join("") + '</ul>';
+    else h += '<p>Pelo que você respondeu, você já tem o básico que essa vaga pede. O próximo passo é o currículo em inglês e a entrevista.</p>';
+    if (p.cert.length && !p.certReq && !p.cert.some(function (x) { return pf.cert.indexOf(x) >= 0; }))
+      h += '<p class="qz-nota">Conta a seu favor: ' + esc(CERTT[p.cert[0]]) + '.</p>';
     if (mot.length) h += '<h3 style="margin-top:18px">Por que combinou com você</h3><ul>' + mot.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>";
-    h += '<h3 style="margin-top:18px">Para quem serve</h3><p>' + esc(p.serve) + '</p>';
     h += '<h3 style="margin-top:18px">O que pesa</h3><p>' + esc(p.pesa) + '</p>';
     h += '<h3 style="margin-top:18px">Nível de salário de referência</h3>';
     h += '<div class="qz-meta">' + moedas(p.nivel) + '<span>Nível ' + p.nivel + ' de 5' + (LEG[p.nivel] ? ', ' + LEG[p.nivel] : '') + '</span></div>';
     if (p.faixa) h += '<p style="margin-top:10px"><strong>' + (p.est ? 'Estimativa de referência: ' : 'Média de mercado: ') + esc(String(p.faixa).replace('estimativa de ', '')) + '</strong>' + (p.extra ? '<br><span class="qz-nota" style="margin:0">' + esc(p.extra) + '</span>' : '') + '</p>';
     h += '<p class="qz-nota">É uma média de referência, não uma promessa nem um valor fixo. O salário real depende da companhia, do contrato, do tempo de bordo e do navio.</p>';
+    h += '<h3 style="margin-top:18px">No e-book</h3><p>' + esc(ebook(p)) + '.</p>';
     h += "</div>";
 
-    h += '<h3 style="margin-top:34px">Outras posições que combinam</h3><div class="qz-alt">';
-    L.slice(1, 5).forEach(function (x) { var q = POS[x.k];
-      h += '<div class="qz-alt-i"><div><strong>' + esc(q.nome) + '</strong><small>' + esc(q.dep) + ' · nível ' + q.nivel + ' de 5</small></div><b>' + x.pct + '%</b></div>'; });
-    h += "</div>";
+    var mais = ja ? c.agora.slice(1, 4) : [];
+    if (mais.length) { h += '<h3 style="margin-top:34px">Também para aplicar agora</h3><div class="qz-alt">';
+      mais.forEach(function (x) { h += linha(x, POS[x.k].dep + " · e-book página " + POS[x.k].pag); }); h += "</div>"; }
+    var passos = c.passo.filter(function (x) { return x.k !== t.k; }).slice(0, 3);
+    if (passos.length) { h += '<h3 style="margin-top:34px">Com um passo a mais</h3><div class="qz-alt">';
+      passos.forEach(function (x) { h += linha(x, "Falta " + curtoFalta(x.f[0], POS[x.k])); }); h += "</div>"; }
+    var metas = c.meta.slice(0, 2);
+    if (metas.length) { h += '<h3 style="margin-top:34px">Meta de carreira</h3><p class="qz-nota" style="margin-top:4px">Cargos que as companhias costumam preencher com quem já tem anos de liderança, muitas vezes a bordo.</p><div class="qz-alt">';
+      metas.forEach(function (x) { h += linha(x, POS[x.k].dep + " · e-book página " + POS[x.k].pag); }); h += "</div>"; }
 
-    h += '<div class="qz-card"><h3>Seu e-book está a caminho</h3><p>O Trabalho a Bordo: De A à Z chega no e-mail que você informou. São 134 vagas em 15 departamentos, cada uma com o nível de salário.</p></div>';
+    h += '<div class="qz-card"><h3>Seu e-book está a caminho</h3><p>O Trabalho a Bordo: De A à Z chega no e-mail que você informou. São 134 vagas em 15 departamentos, cada uma com o nível de salário. Comece pela página ' + p.pag + '.</p></div>';
     h += '<div class="qz-acoes"><a class="qz-btn" data-wa href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Falar com o Augusto sobre ' + esc(p.nome) + '</a>' +
          '<a class="qz-btn qz-ghost" href="ingles-de-entrevista.html">Ver o Inglês de entrevista</a></div>';
     h += '<p style="text-align:center;margin-top:18px"><button class="qz-link" id="b-refazer" type="button">Refazer o quiz</button></p>';
@@ -2553,17 +4669,21 @@
     var wa = $("res").querySelector("[data-wa]"); if (wa) wa.addEventListener("click", function () { ev("quiz_whatsapp", { posicao: t.k }); });
     $("b-refazer").addEventListener("click", reiniciar);
     mostrar("t-res");
-    ev("quiz_resultado", { posicao: t.k, afinidade: t.pct, empate: empate });
-    return { top: t, L: L, empate: empate };
+    ev("quiz_resultado", { posicao: t.k, afinidade: t.pct, empate: empate, faixa: ja ? "agora" : "passo" });
+    return { top: t, L: viz.length > 2 ? viz : c.L, empate: empate, faixa: ja ? "agora" : "passo", pf: pf, c: c };
   }
 
   /* ============ CAPTURA ============ */
   function foneOk(v) { var d = v.replace(/\D/g, ""); if (d.indexOf("55") === 0 && d.length > 11) d = d.slice(2); return d.length === 10 || d.length === 11; }
   function enviar(r) {
+    var p = POS[r.top.k], seg = r.L.filter(function (x) { return x.k !== r.top.k; });
     var payload = { tipo: "quiz_posicoes", id_resposta: idResposta, nome: lead.nome, whatsapp: lead.wa, email: lead.email,
-      posicao: POS[r.top.k].nome, afinidade: r.top.pct, empate: r.empate ? "sim" : "nao",
-      segunda: POS[r.L[1].k].nome, terceira: POS[r.L[2].k].nome,
-      respostas: resp.map(function (x, i) { return (i + 1) + ":" + (x + 1); }).join(","),
+      posicao: p.nome, afinidade: r.top.pct, empate: r.empate ? "sim" : "nao",
+      segunda: seg[0] ? POS[seg[0].k].nome : "", terceira: seg[1] ? POS[seg[1].k].nome : "",
+      respostas: resp.map(function (x, i) { return (i + 1) + ":" + (Array.isArray(x) ? x.map(function (y) { return y + 1; }).join("+") : x + 1); }).join(","),
+      faixa: r.faixa, falta: r.top.f.map(function (x) { return curtoFalta(x, p); }).join("; "),
+      ingles: ING[r.pf.ing], experiencia: EXPT[r.pf.exp], areas: r.pf.areas.join("+"), idiomas: r.pf.idi.join("+"), certificados: r.pf.cert.join("+"),
+      versao_quiz: "quiz-2027-01",
       consentimento: "sim", consentimento_versao: "quiz-2026-11", site: $("f-site").value,
       utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign, utm_content: utm.utm_content };
     if (!QUIZ_ENDPOINT) { if (window.console) console.info("[prévia] lead do quiz:", payload); return; }
@@ -2588,7 +4708,8 @@
     $("chips").innerHTML = Object.keys(n).sort().map(function (d) { return "<li>" + esc(d) + " (" + n[d] + ")</li>"; }).join(""); })();
   $("b-comecar").addEventListener("click", function () { ev("quiz_inicio"); idx = 0; pergunta(); });
   $("b-voltar").addEventListener("click", function () { if (idx > 0) { idx--; pergunta(); } });
-  window.__quiz = { calcular: calcular, Q: Q, POS: POS, MAXPOS: MAXPOS, setResp: function (r) { resp = r; } }; // para teste
+  window.__quiz = { calcular: calcular, Q: Q, POS: POS, MAXPOS: MAXPOS, setResp: function (r) { resp = r; } };
+  $("b-seguir").addEventListener("click", function () { if (resp[idx] && resp[idx].length) avancar(); }); // para teste
 })();
 </script>
 </body>
