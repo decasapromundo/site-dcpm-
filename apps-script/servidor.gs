@@ -16,7 +16,7 @@ var TEMPO_MINIMO_S = 8;          // o site já barra abaixo de 15 s; aqui é a s
 var TEMPO_MINIMO_PARCIAL_S = 4;  // o site já barra abaixo de 6 s
 
 function doGet() {
-  return ContentService.createTextOutput("Formulário DCPM v2 no ar. Versão 4 (página /radar).");
+  return ContentService.createTextOutput("Formulário DCPM v2 no ar. Versão 5 (página /radar e inscrição do webinário).");
 }
 
 function doPost(e) {
@@ -24,6 +24,7 @@ function doPost(e) {
   try {
     lock.waitLock(20000);
     var corpo = JSON.parse(e.postData.contents);
+    if (corpo.pagina === "webinario") return tratarWebinario_(corpo);
     var parcial = corpo.tipo === "parcial";
     var r = limpar_(corpo, parcial);
     if (r.erro) return resposta_({ ok: false, erro: r.erro });
@@ -163,6 +164,56 @@ function aba_() {
     aba.getRange(1, 1, 1, COLUNAS.length).setFontWeight("bold");
   }
   return aba;
+}
+
+// ---------- Webinário (inscrição só com nome e WhatsApp) ----------
+var ABA_WEBINARIO = "Webinario";
+var COLUNAS_WEBINARIO = ["data_hora", "evento", "nome", "whatsapp", "utm_source", "utm_medium", "utm_campaign", "utm_content", "consentimento", "crm_status"];
+
+function tratarWebinario_(c) {
+  if (c.site) return resposta_({ ok: false, erro: "isca" });
+  if (Number(c.tempo_s) < 2) return resposta_({ ok: false, erro: "rapido" });
+  if (c.consentimento !== "sim") return resposta_({ ok: false, erro: "sem_consentimento" });
+  var nome = txt_(c.nome, 80);
+  if (nome.length < 2 || /https?:|www\.|@/i.test(nome)) return resposta_({ ok: false, erro: "nome" });
+  var whats = String(c.whatsapp || "").replace(/\D/g, "");
+  if (/^[1-9][1-9]9\d{8}$/.test(whats)) whats = "55" + whats;
+  if (!/^55[1-9][1-9]9\d{8}$/.test(whats)) return resposta_({ ok: false, erro: "whatsapp" });
+  var evento = /^\d{4}-\d{2}-\d{2}/.test(String(c.evento || "")) ? String(c.evento).slice(0, 10) : "";
+  if (!evento) return resposta_({ ok: false, erro: "evento" });
+
+  var cache = CacheService.getScriptCache(), chave = "web:" + evento + ":" + whats;
+  if (cache.get(chave)) return resposta_({ ok: true, repetido: true });
+  cache.put(chave, "1", 3600);
+
+  var d = { nome: nome, whatsapp: whats, evento: evento, consentimento: "sim" };
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { d[k] = txt_(c[k], 120); });
+
+  var planilha = SpreadsheetApp.getActiveSpreadsheet() ||
+    SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("PLANILHA_ID"));
+  var aba = planilha.getSheetByName(ABA_WEBINARIO) || planilha.insertSheet(ABA_WEBINARIO);
+  if (aba.getLastRow() === 0) { aba.appendRow(COLUNAS_WEBINARIO); aba.setFrozenRows(1); }
+  d.data_hora = Utilities.formatDate(new Date(), "America/Sao_Paulo", "yyyy-MM-dd HH:mm:ss");
+  aba.appendRow(COLUNAS_WEBINARIO.map(function (k) { return k === "data_hora" ? d[k] : seguro_(d[k]); }));
+  var numero = aba.getLastRow();
+
+  var url = PropertiesService.getScriptProperties().getProperty("CRM_URL");
+  var st = "sem CRM_URL";
+  if (url) {
+    var payload = {
+      evento: "lead", nome: d.nome, email: "", telefone: d.whatsapp,
+      produto: "Webinário " + evento, id: "web-" + evento + "-" + whats,
+      etiquetas: ["webinario", "webinario-" + evento],
+      utm_source: d.utm_source, utm_medium: d.utm_medium, utm_campaign: d.utm_campaign, utm_content: d.utm_content
+    };
+    try {
+      var resp = UrlFetchApp.fetch(url, { method: "post", contentType: "application/json", payload: JSON.stringify(payload), muteHttpExceptions: true });
+      var codigo = resp.getResponseCode();
+      st = codigo >= 200 && codigo < 300 ? "ok" : "erro " + codigo + ": " + resp.getContentText().slice(0, 150);
+    } catch (err) { st = "erro: " + String(err).slice(0, 150); }
+  }
+  aba.getRange(numero, COLUNAS_WEBINARIO.length).setValue(st);
+  return resposta_({ ok: true, webinario: evento });
 }
 
 // ---------- CRM ----------
