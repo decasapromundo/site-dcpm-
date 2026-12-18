@@ -35,6 +35,11 @@ h1 span{color:var(--ouro)}
 .pos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .pos button{font:inherit;font-weight:700;border:2px solid var(--azul2);background:#fff;color:var(--azul2);border-radius:99px;padding:8px 14px;cursor:pointer}
 .pos button.on{background:var(--azul2);color:#fff}
+.pos button.outra{border-style:dashed}
+#outraBox{display:none;margin:4px 0 8px}
+#outraBox.on{display:block}
+#outraBox label{display:block;font-weight:700;margin-bottom:6px}
+#outraNome{font:inherit;width:100%;border:2px solid var(--azul2);border-radius:10px;padding:10px 12px}
 .btn{display:inline-block;background:var(--ouro);color:var(--azul);font-weight:800;border-radius:99px;padding:12px 20px;text-decoration:none;margin:6px 0}
 .btn.az{background:var(--azul2);color:#fff}
 .fr{background:var(--claro);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:8px 0;font-family:Georgia,serif;font-style:italic;font-size:15px;display:flex;gap:10px;align-items:flex-start}
@@ -71,6 +76,11 @@ a{color:var(--azul2);font-weight:700}
 <div class="t">10 minutos</div>
 <p>Na maioria das vezes você envia o currículo e a agência define a posição. Na MSC, você aplica direto para uma. Nos dois casos, o currículo precisa <b>combinar com a posição</b>. No navio, quase todo mundo começa por uma posição de entrada e sobe a bordo. Toque na posição que combina com o que você já fez:</p>
 <div class="pos" id="pos"></div>
+<div id="outraBox">
+<label for="outraNome">Qual posição você quer? Se souber, escreva em inglês, do jeito que aparece na vaga.</label>
+<input id="outraNome" type="text" maxlength="60" placeholder="Ex.: Nurse, Photographer, Spa Therapist">
+<div class="dica"><b>Posição fora da lista:</b> as 7 acima são as portas de entrada mais comuns. Posições como enfermagem, médico, máquinas, entretenimento, spa ou fotografia pedem formação, registro ou certificados e experiência comprovada na área, e muitas vezes têm processo próprio no site de carreiras da companhia. Confira os requisitos na vaga antes de aplicar. Se você ainda não tem o que a vaga pede, escolha também uma posição de entrada.</div>
+</div>
 <div class="dica"><b>Bartender não é porta de entrada:</b> quem quer bar começa como Bar Boy. <b>Waiter é do restaurante</b>, não do bar: não misture as duas áreas.</div>
 <label class="it"><input type="checkbox" data-k="p1"><span>Escolhi a posição (ou as posições) que vou indicar.</span></label>
 </div>
@@ -137,7 +147,7 @@ a{color:var(--azul2);font-weight:700}
 <label class="it"><input type="checkbox" data-k="z4"><span>Cada experiência tem no máximo 3 frases.</span></label>
 <label class="it"><input type="checkbox" data-k="z5"><span>Tudo o que está escrito é verdade.</span></label>
 <label class="it"><input type="checkbox" data-k="z6"><span>O WhatsApp está com +55 e o e-mail está certo.</span></label>
-<label class="it"><input type="checkbox" data-k="z7"><span>As posições indicadas são posições de entrada.</span></label>
+<label class="it"><input type="checkbox" data-k="z7"><span>As posições indicadas são de entrada, ou eu tenho a formação e a experiência que a posição pede.</span></label>
 <label class="it"><input type="checkbox" data-k="z8"><span>O arquivo está em PDF, com o meu nome.</span></label>
 <label class="it"><input type="checkbox" data-k="z9"><span><b>Enviei para pelo menos uma empresa ou agência.</b></span></label>
 </div>
@@ -160,6 +170,8 @@ var POS = {
  "Housekeeping Cleaner": {de:"limpeza", url:"https://canva.link/fz0xr5sa9t12fh1", f:["Cleaned public areas such as corridors, restrooms and lobbies, following company standards.","Used cleaning products and equipment safely and reported maintenance issues.","Worked in a team of [number] people to keep the building clean during opening hours."]},
  "Laundry Attendant": {de:"lavanderia, hotel ou hospital", url:"https://canva.link/jn1d4bm5a0phsps", f:["Washed, dried and folded [number] kg of linen and uniforms per day.","Operated washing machines, dryers and pressing equipment safely.","Sorted and delivered clean items on time to each department."]}
 };
+var OUTRA = "Outra posição";
+var BASE = {de:"modelo genérico: adapte com as tarefas reais da sua área", url:"https://canva.link/fz0xr5sa9t12fh1", f:["Provided [service] to [number] [guests / patients / customers] per [day / shift].","Followed [safety / hygiene / company] standards and procedures in [area].","Worked in a team of [number] people, supporting [department] during busy periods."]};
 var KEY = "dcpm-kit-primeira-aplicacao-v1", S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -175,23 +187,44 @@ boxes.forEach(function (b) {
   b.checked = !!S[b.dataset.k];
   b.addEventListener("change", function () { S[b.dataset.k] = b.checked; salvar(); progresso(); });
 });
+var ABOUT = document.getElementById("about").textContent;
+function nomeOutra() { return (S.outra || "").trim(); }
 function escolher(nome) {
   S.pos = nome; salvar();
   [].forEach.call(document.querySelectorAll("#pos button"), function (b) { b.classList.toggle("on", b.dataset.n === nome); });
-  var p = POS[nome], a = document.getElementById("modelo");
-  a.href = p.url; a.style.display = "inline-block"; a.textContent = "Abrir o modelo de " + nome + " no Canva";
-  document.getElementById("modeloAviso").style.display = "none";
-  document.getElementById("frases").innerHTML = "<p>Frases para <b>" + esc(nome) + "</b> (" + esc(p.de) + "):</p>" + p.f.map(function (t, i) {
+  var outra = nome === OUTRA, p = outra ? BASE : POS[nome];
+  if (!p) return;
+  document.getElementById("outraBox").classList.toggle("on", outra);
+  var cargo = outra ? (nomeOutra() || "[position]") : nome;
+  var rotulo = outra ? (nomeOutra() || "a sua posição") : nome;
+  var a = document.getElementById("modelo"), aviso = document.getElementById("modeloAviso");
+  a.href = p.url; a.style.display = "inline-block";
+  if (outra) {
+    a.textContent = "Abrir o modelo base no Canva";
+    aviso.innerHTML = "Ainda não tem modelo pronto para <b>" + esc(rotulo) + "</b>. Use o modelo base e troque tudo: o cargo embaixo do seu nome, o About me, as Skills e as Positions of Interest.";
+    aviso.style.display = "block";
+  } else {
+    a.textContent = "Abrir o modelo de " + nome + " no Canva";
+    aviso.style.display = "none";
+  }
+  document.getElementById("frases").innerHTML = "<p>Frases para <b>" + esc(rotulo) + "</b> (" + esc(p.de) + "):</p>" + p.f.map(function (t, i) {
     return '<div class="fr"><span id="f' + i + '">' + esc(t) + '</span><button data-copy="f' + i + '">Copiar</button></div>';
   }).join("");
-  var ab = document.getElementById("about");
-  ab.textContent = ab.textContent.replace("[position]", nome);
+  var txt = ABOUT.replace("[position]", cargo);
+  if (outra) txt = txt.replace("[kitchen / restaurant / bar / cleaning / laundry]", "[your area]");
+  document.getElementById("about").textContent = txt;
 }
 var pos = document.getElementById("pos");
 Object.keys(POS).forEach(function (n) {
   var b = document.createElement("button"); b.type = "button"; b.dataset.n = n; b.textContent = n;
   b.onclick = function () { escolher(n); }; pos.appendChild(b);
 });
+var bo = document.createElement("button"); bo.type = "button"; bo.dataset.n = OUTRA; bo.className = "outra"; bo.textContent = "Outra posição";
+bo.onclick = function () { escolher(OUTRA); document.getElementById("outraNome").focus(); }; pos.appendChild(bo);
+var campo = document.getElementById("outraNome");
+campo.value = S.outra || "";
+campo.addEventListener("input", function () { S.outra = campo.value; salvar(); if (S.pos === OUTRA) escolher(OUTRA); });
+if (S.pos && (POS[S.pos] || S.pos === OUTRA)) escolher(S.pos);
 document.addEventListener("click", function (e) {
   var c = e.target.dataset && e.target.dataset.copy; if (!c) return;
   var t = document.getElementById(c).textContent;
