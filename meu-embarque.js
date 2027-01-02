@@ -1033,7 +1033,8 @@
     if (!tourVisto()) return; // no primeiro acesso vem o tour; o carimbo aparece na próxima vez
     var chave = CHAVE + "-carimbos-vistos", vistos = null;
     try { vistos = JSON.parse(localStorage.getItem(chave) || "null"); } catch (e) {}
-    vistos = Array.isArray(vistos) ? vistos : [];
+    // Primeira vez nesta versão: os carimbos que a pessoa já tinha não contam como novos.
+    if (!Array.isArray(vistos)) { try { localStorage.setItem(chave, JSON.stringify(carimbos.slice())); } catch (e) {} return; }
     var novos = carimbos.filter(function (n) { return vistos.indexOf(n) < 0; });
     try { localStorage.setItem(chave, JSON.stringify(carimbos.slice())); } catch (e) {}
     if (novos.length) mostrarCarimbo(Math.max.apply(null, novos));
