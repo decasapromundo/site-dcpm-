@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="aplicacao.css">
-  <link rel="stylesheet" href="meu-embarque.css?v=carimbo4">
+  <link rel="stylesheet" href="meu-embarque.css?v=visual5">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/share/icone-512.png">
   <!-- Para abrir como aplicativo pela tela de início do celular -->
@@ -27,6 +27,7 @@
 <body class="app-body me-body">
   <header class="app-topo me-topo">
     <a class="marca" href="index.html" aria-label="De Casa Pro Mundo"><img src="assets/logo.png" alt="De Casa Pro Mundo"></a>
+    <button class="me-topo-links" type="button" id="me-abrir-links" aria-label="Links úteis" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
   </header>
 
   <main class="app-main me-main" id="me-app">
@@ -68,67 +69,69 @@
     </section>
 
     <div id="me-painel" hidden>
+      <!-- Topo: foto do navio e o número que importa agora (prazo, entrevista ou meta) -->
       <section class="me-saudacao">
-        <div class="me-cartao">
-          <div class="me-cartao-topo"><span>Cartão de embarque</span><span id="me-plano"></span></div>
-          <div class="me-cartao-corpo">
-            <p class="me-cartao-rot">Tripulante</p>
-            <h1 id="me-ola" tabindex="-1"></h1>
-            <div class="me-rota">
-              <div><b>DE CASA</b><small>hoje</small></div>
-              <div class="me-rota-linha" aria-hidden="true"><svg viewBox="0 0 48 24" width="36" height="18"><path d="M4 15h40l-5 7H9z" fill="currentColor"/><path d="M12 14V9h24v5zM18 8V4h12v4z" fill="currentColor" opacity=".75"/></svg></div>
-              <div class="me-rota-dir"><b>PRO MUNDO</b><small id="me-meta-txt"></small></div>
-            </div>
-            <div class="me-cartao-dados">
-              <div><small>Cargo</small><b id="me-cargo-txt"></b></div>
-              <div class="me-rota-dir"><small id="me-faltam-rot">Faltam</small><b class="me-faltam" id="me-faltam"></b></div>
-            </div>
-          </div>
-          <div class="me-cartao-pe">
-            <button class="me-passaporte-abre" type="button" id="me-abrir-passaporte">
-              <img src="assets/carimbos/carimbo-1.png" alt="" width="44" height="44">
-              <span><small>Carimbos do passaporte</small><b id="me-carimbos-conta"></b><i id="me-carimbo-info"></i></span>
-              <em>Abrir ›</em>
-            </button>
+        <div class="me-hero">
+          <img class="me-hero-foto" src="assets/meu-embarque/fundo-navio.jpg?v=1" alt="" width="900" height="1125" decoding="async">
+          <div class="me-hero-txt">
+            <span class="me-vidro" id="me-plano"></span>
+            <p class="me-olho" id="me-h-olho"></p>
+            <h1 class="me-grande" id="me-ola" tabindex="-1"></h1>
+            <p class="me-hero-sub" id="me-h-sub"></p>
+            <p class="me-hero-cap" id="me-h-cap"></p>
           </div>
         </div>
-        <button class="me-mudar" type="button" id="me-editar-meta">Mudar minha meta ou meu cargo</button>
-        <form class="me-form" id="me-form-meta" hidden novalidate>
-          <p class="campo-rotulo" id="me-rot-meta2">Quando você quer embarcar?</p>
-          <div class="me-meta-linha" role="group" aria-labelledby="me-rot-meta2">
-            <select class="campo me-sel" id="me-meta-mes2" aria-label="Mês"></select>
-            <select class="campo me-sel" id="me-meta-ano2" aria-label="Ano"></select>
-          </div>
-          <label class="campo-rotulo" for="me-cargo2">Qual cargo você quer?</label>
-          <input class="campo" id="me-cargo2" type="text" maxlength="40" placeholder="Exemplo: Assistant Waiter">
-          <p class="erro" id="me-erro-meta" role="alert"></p>
-          <div class="pergunta-acoes">
-            <button class="btn btn-secundario" type="button" id="me-meta-cancelar">Cancelar</button>
-            <button class="btn" type="submit">Salvar</button>
-          </div>
-        </form>
-        <div class="me-prazo" id="me-prazo" hidden></div>
-        <div class="me-barra" role="progressbar" aria-label="Progresso da trilha" aria-valuemin="0" aria-valuemax="100" id="me-barra"><span></span></div>
-        <p class="me-barra-texto" id="me-barra-texto"></p>
-        <div id="me-contrato"></div>
+        <div class="me-termos-aviso" id="me-termos-aviso" hidden>
+          <p>Ao usar o painel, você concorda com os <a href="termos-meu-embarque.html" target="_blank" rel="noopener">termos de uso</a>.</p>
+          <button class="btn" type="button" id="me-termos-ok">Entendi</button>
+        </div>
       </section>
 
       <div id="me-avisos" class="me-flutuante" aria-live="polite"></div>
 
       <section class="me-secao" data-aba="trilha" id="me-aba-trilha">
         <div class="me-proximo" id="me-proximo"></div>
+        <div id="me-contrato"></div>
+        <h2 class="me-tit">Sua etapa agora</h2>
         <div id="me-trilha"></div>
+        <div class="me-bloco" id="me-passaporte-bloco">
+          <h2 class="me-tit">Seu passaporte</h2>
+          <ol class="me-selos" id="me-selos" aria-hidden="true"></ol>
+          <p class="me-selos-txt"><b id="me-carimbos-conta"></b><small id="me-carimbo-info"></small></p>
+          <button class="btn btn-secundario me-largo" type="button" id="me-abrir-passaporte">Ver meu passaporte</button>
+        </div>
+        <div class="me-bloco">
+          <h2 class="me-tit">Seus dados</h2>
+          <ul class="me-dados">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18l-2 4H5z"/><path d="M6 17v-5h12v5M9 12V8h6v4M12 8V4"/></svg><span><small>Meta de embarque</small><b id="me-meta-txt"></b></span><em id="me-faltam"></em></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span><small>Cargo</small><b id="me-cargo-txt"></b></span><em></em></li>
+            <li id="me-prazo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><small>Consultoria</small><b id="me-prazo-txt"></b></span><em id="me-prazo-faltam"></em></li>
+          </ul>
+          <button class="me-mudar" type="button" id="me-editar-meta">Mudar minha meta ou meu cargo</button>
+          <form class="me-form" id="me-form-meta" hidden novalidate>
+            <p class="campo-rotulo" id="me-rot-meta2">Quando você quer embarcar?</p>
+            <div class="me-meta-linha" role="group" aria-labelledby="me-rot-meta2">
+              <select class="campo me-sel" id="me-meta-mes2" aria-label="Mês"></select>
+              <select class="campo me-sel" id="me-meta-ano2" aria-label="Ano"></select>
+            </div>
+            <label class="campo-rotulo" for="me-cargo2">Qual cargo você quer?</label>
+            <input class="campo" id="me-cargo2" type="text" maxlength="40" placeholder="Exemplo: Assistant Waiter">
+            <p class="erro" id="me-erro-meta" role="alert"></p>
+            <div class="pergunta-acoes">
+              <button class="btn btn-secundario" type="button" id="me-meta-cancelar">Cancelar</button>
+              <button class="btn" type="submit">Salvar</button>
+            </div>
+          </form>
+        </div>
       </section>
 
       <section class="me-secao" data-aba="pratica" id="me-aba-pratica" hidden>
-        <h2>Prática de entrevista</h2>
-        <p class="me-dica">Um treino curto por dia, no seu nível de inglês, e um lugar para guardar as suas respostas.</p>
+        <div class="me-cab"><p class="me-olho">Sua sequência de prática</p><p class="me-grande" id="me-seq-num"></p><p class="me-cab-sub" id="me-seq-sub"></p></div>
         <div id="me-pratica"></div>
       </section>
 
       <section class="me-secao" data-aba="candidaturas" id="me-aba-candidaturas" hidden>
-        <h2>Minhas candidaturas</h2>
-        <p class="me-dica">Anote cada candidatura assim que enviar. Em cada uma, use as anotações para guardar as perguntas que podem cair e o que você quer lembrar. Eu acompanho por aqui qual agência responde primeiro.</p>
+        <div class="me-cab"><p class="me-olho">Candidaturas enviadas</p><p class="me-grande" id="me-cand-num"></p><p class="me-cab-sub" id="me-cand-sub"></p></div>
         <div id="me-cands"></div>
         <button class="btn" type="button" id="me-nova-cand">+ Nova candidatura</button>
         <form class="me-form" id="me-form-cand" hidden novalidate>
@@ -148,13 +151,13 @@
       </section>
 
       <section class="me-secao" data-aba="documentos" id="me-aba-documentos" hidden>
-        <h2>Meus documentos</h2>
-        <p class="me-dica">Se ainda não tem algum, tudo bem. Marque como está hoje e atualize quando mudar.</p>
+        <div class="me-cab"><p class="me-olho">Documentos prontos</p><p class="me-grande" id="me-docs-num"></p><p class="me-cab-sub">Se ainda não tem algum, tudo bem. Marque como está hoje e atualize quando mudar.</p></div>
         <div id="me-docs"></div>
       </section>
 
       <section class="me-secao" data-aba="links" id="me-aba-links" hidden>
-        <h2>Links úteis</h2>
+        <button class="me-doc-voltar" type="button" id="me-links-voltar">‹ Voltar ao painel</button>
+        <h2 class="me-tit">Links úteis</h2>
         <div id="me-links"></div>
         <div class="me-chave me-instalar">
           <h3>Coloque o painel na tela do celular</h3>
@@ -194,17 +197,29 @@
   </main>
 
   <nav class="me-nav" id="me-nav" aria-label="Seções do painel" hidden>
-    <button type="button" data-ir="trilha" aria-current="page"><span aria-hidden="true">◎</span>Trilha</button>
-    <button type="button" data-ir="pratica"><span aria-hidden="true">✎</span>Prática</button>
-    <button type="button" data-ir="candidaturas"><span aria-hidden="true">✉</span>Candidaturas</button>
-    <button type="button" data-ir="documentos"><span aria-hidden="true">▤</span>Documentos</button>
-    <button type="button" data-ir="links"><span aria-hidden="true">↗</span>Links</button>
+    <button type="button" data-ir="trilha" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Trilha</button>
+    <button type="button" data-ir="pratica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Prática</button>
+    <button type="button" data-ir="candidaturas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Candidaturas</button>
+    <button type="button" data-ir="documentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Documentos</button>
   </nav>
+
+  <!-- Carimbo novo: aparece uma vez quando o Augusto carimba -->
+  <div class="me-carimbo-novo" id="me-carimbo-novo" role="dialog" aria-modal="true" aria-labelledby="me-cn-tit" hidden>
+    <div class="me-cn-caixa">
+      <img id="me-cn-img" src="" alt="" width="180" height="180">
+      <p class="me-olho">Novo carimbo no seu passaporte</p>
+      <h2 class="me-grande" id="me-cn-tit" tabindex="-1"></h2>
+      <p class="me-cab-sub" id="me-cn-txt"></p>
+      <button class="btn me-largo" type="button" id="me-cn-story">Criar imagem para o story</button>
+      <button class="btn btn-secundario me-largo" type="button" id="me-cn-fechar">Voltar ao painel</button>
+      <p class="me-salvo" id="me-cn-aviso" aria-live="polite"></p>
+    </div>
+  </div>
 
   <!-- Mesmo Apps Script do Plano de Embarque (aba "Painel" da planilha). Não é segredo. -->
   <script>window.ME_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdjWdexKYhCSiq7eivIK9FgkxuCiGJ4MKf0NoWOgyjF9bdlaI0yhseax-PWIpZhpTO/exec";</script>
   <!-- Avisos no celular (OneSignal). O código do aplicativo é público. -->
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script src="meu-embarque.js?v=carimbo4"></script>
+  <script src="meu-embarque.js?v=visual5"></script>
 </body>
 </html>

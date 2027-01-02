@@ -306,7 +306,7 @@
     b.nome = String(d.nome || "").slice(0, 60); b.meta = /^\d{4}-\d{2}$/.test(d.meta || "") ? d.meta : ""; b.cargo = String(d.cargo || "").slice(0, 40);
     b.email = String(d.email || "").slice(0, 80); b.whatsapp = String(d.whatsapp || "").slice(0, 20); b.inicio = /^\d{4}-\d{2}-\d{2}$/.test(d.inicio || "") ? d.inicio : ""; b.plano = PLANOS.indexOf(d.plano) > -1 ? d.plano : "";
     b.feitos = d.feitos && typeof d.feitos === "object" ? d.feitos : {};
-    b.candidaturas = (Array.isArray(d.candidaturas) ? d.candidaturas.slice(0, 40) : []).map(function (c) { c = c || {}; if (c.status === "Em análise" || STATUS_CAND.indexOf(c.status) < 0) c.status = "Enviada"; c.aprovado = /^\d{4}-\d{2}-\d{2}$/.test(c.aprovado || "") ? c.aprovado : ""; c.nota = String(c.nota || "").slice(0, 600); c.motivo = String(c.motivo || "").slice(0, 300); c.lista = c.lista && typeof c.lista === "object" ? c.lista : {}; return c; });
+    b.candidaturas = (Array.isArray(d.candidaturas) ? d.candidaturas.slice(0, 40) : []).map(function (c) { c = c || {}; if (c.status === "Em análise" || STATUS_CAND.indexOf(c.status) < 0) c.status = "Enviada"; c.aprovado = /^\d{4}-\d{2}-\d{2}$/.test(c.aprovado || "") ? c.aprovado : ""; c.nota = String(c.nota || "").slice(0, 600); c.motivo = String(c.motivo || "").slice(0, 300); c.lista = c.lista && typeof c.lista === "object" ? c.lista : {}; c.entrevista = /^\d{4}-\d{2}-\d{2}$/.test(c.entrevista || "") ? c.entrevista : ""; c.hora = /^\d{2}:\d{2}$/.test(c.hora || "") ? c.hora : ""; return c; });
     b.docs = d.docs && typeof d.docs === "object" ? d.docs : {};
     b.ingles = (Array.isArray(d.ingles) ? d.ingles : []).filter(function (x) { return /^\d{4}-\d{2}-\d{2}$/.test(x); }).slice(-120);
     b.nivel = ["basico", "intermediario", "avancado"].indexOf(d.nivel) > -1 ? d.nivel : ""; b.notas = String(d.notas || "").slice(0, 3000);
@@ -502,18 +502,84 @@
     } else baixar();
   }
 
+  /* ---------- o número grande do topo ---------- */
+  var DIAS_SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  function diaSemanaBR(iso) { var p = iso.split("-"); return DIAS_SEMANA[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + ", " + p[2] + "/" + p[1]; }
+  function somarDias(iso, n) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
+  function diasEntre(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  function emDias(n) { return n === 1 ? "1 dia" : n + " dias"; }
+  function inicioDe() { return prazo.inicio || estado.dados.inicio || ""; }
+  /* A entrevista marcada mais próxima (com data no futuro primeiro; sem data também conta). */
+  function entrevistaMarcada() {
+    var hoje = hojeISO(), melhor = null;
+    estado.dados.candidaturas.forEach(function (c) {
+      if (c.status !== "Entrevista marcada") return;
+      var futura = c.entrevista && c.entrevista >= hoje, mFutura = melhor && melhor.entrevista && melhor.entrevista >= hoje;
+      if (!melhor || (futura && (!mFutura || c.entrevista < melhor.entrevista))) melhor = c;
+    });
+    return melhor;
+  }
+  /* Prazos do CS Playbook: Plano de Embarque até o dia 10; primeira candidatura até o dia 14 (Sprint) ou 21 (Premium e VIP). */
+  function prazosDoPlano() {
+    var d = estado.dados, ini = inicioDe(); if (!ini) return [];
+    return [
+      { feito: !!d.feitos.plano || !!planoLink, limite: somarDias(ini, 9), olho: "Prazo do Plano de Embarque", oque: "para preencher o seu Plano de Embarque",
+        atraso: "de atraso no Plano de Embarque", hoje: "é o último dia para preencher o seu Plano de Embarque" },
+      { feito: d.candidaturas.length > 0, limite: somarDias(ini, /Sprint/.test(d.plano) ? 13 : 20), olho: "Prazo da primeira candidatura", oque: "para enviar a sua primeira candidatura",
+        atraso: "de atraso na primeira candidatura", hoje: "é o último dia para enviar a sua primeira candidatura" }
+    ];
+  }
+  /* O que vai no número grande: entrevista marcada, depois o prazo do plano que estiver aberto, depois a meta. */
+  function destaque() {
+    var d = estado.dados, hoje = hojeISO();
+    if (carimbos.indexOf(6) > -1) return { olho: "Situação", grande: "A bordo", sub: "Bom embarque. Manda uma foto no grupo.", cap: "" };
+    var e = entrevistaMarcada();
+    if (e) {
+      if (e.entrevista && e.entrevista >= hoje) {
+        var n = diasEntre(hoje, e.entrevista);
+        return { entrevista: e, olho: "Sua entrevista", grande: n === 0 ? "Hoje" : emDias(n), sub: (n === 0 ? "é o dia da sua entrevista com " : "para a sua entrevista com ") + e.onde,
+          cap: diaSemanaBR(e.entrevista) + (e.hora ? ", às " + e.hora + " de Brasília" : "") };
+      }
+      return { entrevista: e, olho: "Sua entrevista", grande: "Marcada", sub: "com " + e.onde, cap: "Coloque o dia na aba Candidaturas para ver a contagem." };
+    }
+    var pz = prazosDoPlano().filter(function (x) { return !x.feito; })[0];
+    if (pz) {
+      var f = diasEntre(hoje, pz.limite);
+      if (f > 0) return { olho: pz.olho, grande: emDias(f), sub: pz.oque, cap: "Vai até " + diaSemanaBR(pz.limite) };
+      if (f === 0) return { olho: pz.olho, grande: "Hoje", sub: pz.hoje, cap: "" };
+      if (f >= -30) return { olho: pz.olho, grande: emDias(-f), atraso: true, sub: pz.atraso, cap: "Era até " + diaSemanaBR(pz.limite) + ". Dá para resolver hoje." };
+    }
+    var dias = diasAte(d.meta);
+    if (dias == null) return { olho: "Sua meta de embarque", grande: "A definir", sub: "Escolha quando você quer embarcar", cap: "Em Seus dados, mais abaixo." };
+    if (dias > 0) return { olho: "Sua meta de embarque", grande: emDias(dias), sub: "para " + metaTexto(d.meta), cap: d.cargo ? "Cargo: " + d.cargo : "" };
+    return { olho: "Sua meta de embarque", grande: "É agora", sub: metaTexto(d.meta), cap: d.cargo ? "Cargo: " + d.cargo : "" };
+  }
+
   function desenharTopo() {
-    var d = estado.dados;
-    $("me-plano").textContent = d.plano.replace("Consultoria ", "");
-    $("me-ola").textContent = d.nome;
-    $("me-meta-txt").textContent = metaTexto(d.meta) || "defina a sua meta";
+    var d = estado.dados, dz = destaque(), hoje = hojeISO();
+    var ini = inicioDe(), fim = prazo.fim || fimDe(d.inicio, d.plano), chip = d.plano.replace("Consultoria ", "");
+    if (ini && fim) { var tot = diasEntre(ini, fim), dia = diasEntre(ini, hoje) + 1; if (dia >= 1 && dia <= tot) chip += " · dia " + dia + " de " + tot; }
+    $("me-plano").textContent = chip;
+    $("me-h-olho").textContent = dz.olho;
+    $("me-ola").textContent = dz.grande; $("me-ola").classList.toggle("me-atraso", !!dz.atraso);
+    $("me-h-sub").textContent = dz.sub; $("me-h-cap").textContent = dz.cap; $("me-h-cap").hidden = !dz.cap;
+    $("me-termos-aviso").hidden = !!d.termos;
+
+    $("me-meta-txt").textContent = metaTexto(d.meta) || "Defina a sua meta";
+    var dias = diasAte(d.meta); $("me-faltam").textContent = dias > 0 ? emDias(dias) : "";
     $("me-cargo-txt").textContent = d.cargo || "A definir";
-    var dias = diasAte(d.meta), abordo = carimbos.indexOf(6) > -1;
-    $("me-faltam-rot").textContent = abordo ? "Situação" : dias > 0 ? "Faltam" : "Meta";
-    $("me-faltam").textContent = abordo ? "A bordo" : dias == null ? "A definir" : dias > 0 ? dias + (dias === 1 ? " dia" : " dias") : "É agora";
+    $("me-prazo").hidden = !fim;
+    if (fim) {
+      var resta = diasEntre(hoje, fim);
+      $("me-prazo-txt").textContent = (resta >= 0 ? "até " : "terminou em ") + dataBR(fim);
+      $("me-prazo-faltam").textContent = resta > 0 ? emDias(resta) : resta === 0 ? "último dia" : "";
+    }
+
     var prox = -1; NOMES_CARIMBO.some(function (n, i) { if (carimbos.indexOf(i + 1) < 0) { prox = i; return true; } return false; });
-    $("me-carimbos-conta").textContent = carimbos.length + " de 6";
-    $("me-carimbo-info").textContent = prox < 0 ? "Você tem os seis carimbos. Bom embarque!" : "Próximo: " + NOMES_CARIMBO[prox];
+    var selos = $("me-selos"); selos.innerHTML = "";
+    NOMES_CARIMBO.forEach(function (n, i) { selos.appendChild(el("li", { class: carimbos.indexOf(i + 1) > -1 ? "tem" : i === prox ? "prox" : "" })); });
+    $("me-carimbos-conta").textContent = carimbos.length + " de 6 carimbos";
+    $("me-carimbo-info").textContent = prox < 0 ? "Você tem os seis carimbos. Bom embarque!" : "Próximo: " + NOMES_CARIMBO[prox] + ". Quem carimba é o Augusto.";
     var p = $("me-passaporte"); p.innerHTML = "";
     NOMES_CARIMBO.forEach(function (nome, i) {
       var tem = carimbos.indexOf(i + 1) > -1, estadoTxt = tem ? "Conquistado" : i === prox ? "Próximo carimbo" : "Etapa " + (i + 1);
@@ -526,42 +592,53 @@
         ])
       ]));
     });
-    var fim = prazo.fim || fimDe(d.inicio, d.plano), pz = $("me-prazo"); pz.innerHTML = ""; pz.hidden = !fim;
-    if (fim) {
-      var resta = Math.round((Date.parse(fim) - Date.parse(hojeISO())) / 864e5);
-      pz.appendChild(el("span", { text: resta >= 0 ? "Sua consultoria vai até " + dataBR(fim) : "Sua consultoria terminou em " + dataBR(fim) }));
-      if (resta >= 0) pz.appendChild(el("b", { text: resta === 0 ? "Último dia" : resta === 1 ? "Falta 1 dia" : "Faltam " + resta + " dias" }));
-    }
     var cx = $("me-contrato"); cx.innerHTML = "";
-    if (contrato || planoLink || entrevistaLink) cx.appendChild(el("h3", { class: "me-docs-titulo", text: "Seus documentos" }));
+    if (contrato || planoLink || entrevistaLink) cx.appendChild(el("h2", { class: "me-tit", text: "Seus documentos da consultoria" }));
     if (contrato) cx.appendChild(externo(el("a", { class: "me-contrato", href: contrato }, [el("span", null, [el("b", { text: "Seu contrato" }, [seloNovo(contrato)]), el("small", { text: "Toque para abrir e assinar." })])])));
     if (planoLink) cx.appendChild(cartaoDoc("plano", planoLink, "Seu Plano de Embarque", "O plano da sua consultoria."));
     if (entrevistaLink) cx.appendChild(cartaoDoc("entrevista", entrevistaLink, "Sua Entrevista", "As perguntas e respostas para treinar."));
-    var total = 0, ok = 0;
-    ETAPAS.forEach(function (e) { e.itens.forEach(function (it) { total++; if (feito(it)) ok++; }); });
-    var pct = Math.round(ok / total * 100);
-    $("me-barra").setAttribute("aria-valuenow", pct);
-    $("me-barra").firstElementChild.style.width = pct + "%";
-    $("me-barra-texto").textContent = ok + " de " + total + " passos feitos.";
   }
 
   function desenharProximo() {
-    var box = $("me-proximo"), px = proximo(); box.innerHTML = "";
+    var box = $("me-proximo"), px = proximo(), dz = destaque(); box.innerHTML = "";
+    var acoes = el("div", { class: "me-acoes" });
+    if (dz.entrevista) { // modo entrevista: o card vira o checklist do dia
+      var c = dz.entrevista; c.lista = c.lista || {};
+      var prontos = CHECK_ENTREVISTA.filter(function (it) { return c.lista[it[0]]; }).length;
+      box.appendChild(el("p", { class: "me-rotulo", text: "Prepare o dia da entrevista" }));
+      box.appendChild(el("h2", { text: prontos + " de " + CHECK_ENTREVISTA.length + " prontos" }));
+      var ul = el("ul", { class: "me-itens" });
+      CHECK_ENTREVISTA.forEach(function (it) {
+        var idc = "me-px-" + it[0];
+        var cb = el("input", { type: "checkbox", id: idc, checked: c.lista[it[0]] ? true : null, onchange: function (ev) {
+          if (ev.target.checked) c.lista[it[0]] = 1; else delete c.lista[it[0]];
+          mudou(); desenharProximo(); desenharCands();
+        } });
+        ul.appendChild(el("li", { class: "me-item" + (c.lista[it[0]] ? " feito" : "") }, [cb, el("label", { for: idc, text: it[1] })]));
+      });
+      box.appendChild(ul);
+      if (/Premium|VIP/.test(estado.dados.plano || "")) {
+        acoes.appendChild(externo(el("a", { class: "btn", href: "https://wa.me/5513996540972?text=" + encodeURIComponent(
+          "Oi Augusto! Aqui é " + String(estado.dados.nome || "").split(" ")[0] + ". Minha entrevista com " + c.onde + " está marcada" + (c.entrevista ? " para " + dataBR(c.entrevista) : "") + ". Quero agendar a simulação ao vivo.") }, ["Agendar simulação ao vivo"])));
+      }
+      acoes.appendChild(externo(el("a", { class: "btn btn-secundario", href: ALPA + "9SPS9g" }, ["Ver as perguntas que mais caem"])));
+      box.appendChild(acoes);
+      return;
+    }
     if (!px) {
       box.appendChild(el("p", { class: "me-rotulo", text: "Trilha completa" }));
       box.appendChild(el("h2", { text: "Você fez todos os passos." }));
       box.appendChild(el("p", { text: "Me conta no grupo como está o seu contrato. Eu te vejo a bordo." }));
       return;
     }
-    box.appendChild(el("p", { class: "me-rotulo", text: "Seu próximo passo · Etapa " + (px.n + 1) }));
+    box.appendChild(el("p", { class: "me-rotulo", text: "Seu próximo passo" }));
     box.appendChild(el("h2", { text: px.item[1] }));
     box.appendChild(el("p", { text: px.item[2] || "Está na etapa \"" + px.etapa.titulo + "\"." }));
-    var acoes = el("div", { class: "me-acoes" });
     if (px.item[4]) {
       acoes.appendChild(el("button", { class: "btn", type: "button", onclick: function () { irPara("candidaturas"); } }, ["Registrar candidatura"]));
     } else {
       acoes.appendChild(externo(el("a", { class: "btn", href: linkDe(px.etapa, px.item) }, [px.item[3] ? "Abrir" : "Abrir a aula"])));
-      acoes.appendChild(el("button", { class: "btn me-feito", type: "button", onclick: function () { marcar(px.item[0], true); } }, ["Já fiz"]));
+      acoes.appendChild(el("button", { class: "btn btn-secundario me-feito", type: "button", onclick: function () { marcar(px.item[0], true); } }, ["Já fiz"]));
     }
     box.appendChild(acoes);
   }
@@ -582,6 +659,9 @@
   }
   function desenharPratica() {
     var box = $("me-pratica"), d = estado.dados; box.innerHTML = "";
+    var seq0 = sequencia(d.ingles), hoje0 = d.ingles.indexOf(hojeISO()) > -1;
+    $("me-seq-num").textContent = emDias(seq0);
+    $("me-seq-sub").textContent = hoje0 ? "Você já praticou hoje." : seq0 ? "Pratique hoje para chegar a " + (seq0 + 1) + "." : "Um treino curto por dia, no seu nível. Comece hoje.";
     var g = el("div", { class: "opcoes", role: "radiogroup", "aria-label": "Seu nível de inglês hoje" });
     NIVEIS.forEach(function (n) {
       g.appendChild(el("button", { type: "button", class: "opcao me-nivel", role: "radio", "aria-checked": d.nivel === n[0] ? "true" : "false",
@@ -679,37 +759,52 @@
     mudou(); desenharTudo();
   }
 
-  function desenharTrilha() {
-    var abertos = {}; document.querySelectorAll(".me-etapa[open]").forEach(function (d) { abertos[d.dataset.n] = 1; });
-    var primeira = !document.querySelector(".me-etapa");
-    var px = proximo(), box = $("me-trilha"); box.innerHTML = "";
-    ETAPAS.forEach(function (e, i) {
-      var ok = e.itens.filter(feito).length, completa = ok === e.itens.length;
-      var lista = el("ul", { class: "me-itens" });
-      e.itens.forEach(function (it) {
-        var idc = "me-i-" + it[0], f = feito(it);
-        var cb = el("input", { type: "checkbox", id: idc, checked: f ? true : null, disabled: it[4] ? true : null,
-          onchange: function (ev) { marcar(it[0], ev.target.checked); } });
-        lista.appendChild(el("li", { class: "me-item" + (f ? " feito" : "") }, [cb,
-          el("label", { for: idc }, [it[1], it[2] ? el("small", { text: it[2] }) : null])]));
-      });
-      var det = el("details", { class: "me-etapa" + (completa ? " completa" : ""), "data-n": i,
-        open: (primeira ? (px && px.n === i) : abertos[i]) ? true : null }, [
-        el("summary", null, [
-          el("span", { class: "me-num", "aria-hidden": "true", text: completa ? "✓" : String(i + 1) }),
-          el("span", { class: "me-etapa-titulo", text: e.titulo }),
-          el("span", { class: "me-etapa-conta", text: ok + "/" + e.itens.length })
-        ]),
-        lista,
-        externo(el("a", { class: "btn btn-secundario me-etapa-abrir", href: ALPA + e.curso }, ["Abrir as aulas desta etapa"]))
-      ]);
-      box.appendChild(det);
+  var trilhaAberta = false;
+  function etapaDet(e, i, px, fixa, aberta) {
+    var ok = e.itens.filter(feito).length, completa = ok === e.itens.length;
+    var lista = el("ul", { class: "me-itens" });
+    e.itens.forEach(function (it) {
+      var idc = "me-i-" + it[0], f = feito(it), agora = fixa && px && px.item === it;
+      var cb = el("input", { type: "checkbox", id: idc, checked: f ? true : null, disabled: it[4] ? true : null,
+        onchange: function (ev) { marcar(it[0], ev.target.checked); } });
+      lista.appendChild(el("li", { class: "me-item" + (f ? " feito" : "") + (agora ? " agora" : "") }, [cb,
+        el("label", { for: idc }, [it[1], agora ? el("i", { class: "me-agora", text: "agora" }) : null, it[2] && !f ? el("small", { text: it[2] }) : null])]));
     });
+    var resumo = el("summary", null, [
+      el("span", { class: "me-num", "aria-hidden": "true", text: completa ? "✓" : String(i + 1) }),
+      el("span", { class: "me-etapa-titulo", text: e.titulo }),
+      el("span", { class: "me-etapa-conta", text: ok + " de " + e.itens.length })
+    ]);
+    if (fixa) resumo.addEventListener("click", function (ev) { ev.preventDefault(); }); // a etapa atual fica sempre aberta
+    return el("details", { class: "me-etapa" + (completa ? " completa" : "") + (fixa ? " me-etapa-atual" : ""), "data-n": i, open: fixa || aberta ? true : null }, [
+      resumo, lista, externo(el("a", { class: "btn btn-secundario me-etapa-abrir", href: ALPA + e.curso }, ["Abrir as aulas desta etapa"]))
+    ]);
+  }
+  function desenharTrilha() {
+    var box = $("me-trilha"), abertos = {};
+    box.querySelectorAll(".me-todas .me-etapa[open]").forEach(function (d) { abertos[d.dataset.n] = 1; });
+    var px = proximo(), atual = px ? px.n : ETAPAS.length - 1, total = 0, ok = 0;
+    ETAPAS.forEach(function (e) { e.itens.forEach(function (it) { total++; if (feito(it)) ok++; }); });
+    box.innerHTML = "";
+    box.appendChild(etapaDet(ETAPAS[atual], atual, px, true, true));
+    box.appendChild(el("button", { type: "button", class: "btn btn-secundario me-largo me-ver-trilha", "aria-expanded": trilhaAberta ? "true" : "false",
+      onclick: function () { trilhaAberta = !trilhaAberta; desenharTrilha(); } },
+      [trilhaAberta ? "Esconder a trilha inteira" : "Ver a trilha inteira · " + ok + " de " + total + " passos"]));
+    if (trilhaAberta) {
+      var todas = el("div", { class: "me-todas" });
+      ETAPAS.forEach(function (e, i) { if (i !== atual) todas.appendChild(etapaDet(e, i, px, false, !!abertos[i])); });
+      box.appendChild(todas);
+    }
   }
 
   /* ---------- candidaturas ---------- */
   function desenharCands() {
     var box = $("me-cands"), L = estado.dados.candidaturas; box.innerHTML = "";
+    $("me-cand-num").textContent = String(L.length);
+    var marcadas = L.filter(function (c) { return c.status === "Entrevista marcada"; }).length, pc = prazosDoPlano()[1];
+    $("me-cand-sub").textContent = marcadas ? (marcadas === 1 ? "Uma já tem entrevista marcada." : marcadas + " já têm entrevista marcada.")
+      : !L.length && pc ? (diasEntre(hojeISO(), pc.limite) >= 0 ? "A primeira vai até " + diaSemanaBR(pc.limite) + "." : "A primeira era até " + diaSemanaBR(pc.limite) + ". Dá para enviar hoje.")
+      : "Anote cada uma assim que enviar. Eu acompanho por aqui qual agência responde primeiro.";
     if (!L.length) box.appendChild(el("p", { class: "me-vazio", text: "Nenhuma candidatura registrada ainda. Quando enviar a primeira, anote aqui." }));
     L.forEach(function (c, i) {
       var sel = el("select", { class: "campo me-sel", "aria-label": "Situação da candidatura em " + c.onde },
@@ -720,6 +815,23 @@
         extra.innerHTML = "";
         if (c.status === "Entrevista marcada") {
           c.lista = c.lista || {};
+          var idd = "me-ent-dia-" + i, idh = "me-ent-hora-" + i, erroE = el("p", { class: "erro", role: "alert" });
+          var dtE = el("input", { class: "campo", id: idd, type: "text", inputmode: "numeric", maxlength: "10", placeholder: "dd/mm/aaaa", autocomplete: "off" });
+          var hrE = el("input", { class: "campo", id: idh, type: "text", inputmode: "numeric", maxlength: "5", placeholder: "10:00", autocomplete: "off" });
+          mascaraData(dtE); dtE.value = dataBR(c.entrevista); hrE.value = c.hora || "";
+          dtE.addEventListener("change", function () {
+            var iso = isoDe(dtE.value);
+            if (dtE.value && !iso) { erroE.textContent = "Escreva o dia com dia, mês e ano. Exemplo: 07/01/2027."; return; }
+            erroE.textContent = ""; c.entrevista = iso || ""; mudou(); desenharTopo(); desenharProximo();
+          });
+          hrE.addEventListener("change", function () {
+            var m = /^(\d{1,2})(?:[:h](\d{2}))?$/.exec(hrE.value.trim());
+            if (hrE.value.trim() && (!m || +m[1] > 23)) { erroE.textContent = "Escreva a hora assim: 10:00."; return; }
+            erroE.textContent = ""; c.hora = m ? ("0" + m[1]).slice(-2) + ":" + (m[2] || "00") : ""; hrE.value = c.hora; mudou(); desenharTopo();
+          });
+          extra.appendChild(el("div", { class: "me-cand-ent" }, [
+            el("div", null, [el("label", { class: "me-cand-rot", for: idd, text: "Dia da entrevista" }), dtE]),
+            el("div", null, [el("label", { class: "me-cand-rot", for: idh, text: "Hora (Brasília)" }), hrE]), erroE]));
           var feitos = CHECK_ENTREVISTA.filter(function (it) { return c.lista[it[0]]; }).length;
           var conta = el("span", { class: "me-cand-conta", text: feitos + " de " + CHECK_ENTREVISTA.length });
           var ul = el("ul", { class: "me-itens" });
@@ -755,7 +867,7 @@
         }
         notaBox.hidden = c.status === "Aprovado"; // quem foi aprovado não precisa de anotações
       }
-      sel.addEventListener("change", function () { c.status = sel.value; desenharExtra(); mudou(); });
+      sel.addEventListener("change", function () { c.status = sel.value; desenharExtra(); mudou(); desenharTopo(); desenharProximo(); $("me-cand-num").textContent = String(L.length); });
       desenharExtra();
       var idn = "me-cand-nota-" + i;
       var nota = el("textarea", { class: "campo me-cand-nota", id: idn, rows: "3", maxlength: "600", placeholder: "Perguntas que podem cair, o que lembrar, nome de quem falou com você..." });
@@ -799,7 +911,12 @@
   }
 
   /* ---------- documentos ---------- */
+  function contarDocs() {
+    var prontos = DOCS.filter(function (k) { var x = estado.dados.docs[k[0]]; return x && (x.status === "Tenho e está válido" || x.status === "Não preciso"); }).length;
+    $("me-docs-num").textContent = prontos + " de " + DOCS.length;
+  }
   function desenharDocs() {
+    contarDocs();
     var box = $("me-docs"); if (box.children.length) return; // campos mantêm o foco; só monta uma vez
     DOCS.forEach(function (doc) {
       var d = estado.dados.docs[doc[0]] || (estado.dados.docs[doc[0]] = { status: STATUS_DOC[0], validade: "" });
@@ -811,7 +928,7 @@
       mascaraData(val);
       sel.value = d.status; val.value = dataBR(d.validade);
       function ver() { caixa.hidden = sel.value !== "Tenho e está válido"; }
-      sel.addEventListener("change", function () { d.status = sel.value; if (sel.value !== "Tenho e está válido") { d.validade = ""; val.value = ""; erro.textContent = ""; } ver(); mudou(); });
+      sel.addEventListener("change", function () { d.status = sel.value; if (sel.value !== "Tenho e está válido") { d.validade = ""; val.value = ""; erro.textContent = ""; } ver(); mudou(); contarDocs(); });
       val.addEventListener("change", function () {
         var iso = isoDe(val.value);
         if (val.value && !iso) { erro.textContent = "Escreva a data até quando vale. Exemplo: 10/05/2030."; return; }
@@ -840,6 +957,7 @@
   function irPara(aba) {
     document.querySelectorAll(".me-secao").forEach(function (s) { s.hidden = s.dataset.aba !== aba; });
     var topo = document.querySelector(".me-saudacao"); if (topo) topo.hidden = aba !== "trilha";
+    document.body.classList.toggle("me-com-foto", aba === "trilha");
     var flut = $("me-avisos"); if (flut) flut.hidden = aba !== "trilha"; // o cartão de embarque só aparece na página principal
     document.querySelectorAll("#me-nav button").forEach(function (b) { if (b.dataset.ir === aba) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
@@ -848,13 +966,15 @@
 
   /* Tour de primeiro acesso: aparece uma vez por aparelho, logo depois que o painel abre. Dá para rever na aba Links. */
   var PASSOS_TOUR = [
-    [".me-cartao", "Seu cartão de embarque", "Aqui ficam a sua meta, o cargo que você quer e quanto tempo falta. Embaixo, o seu passaporte: a cada etapa que você vence, ganha um carimbo."],
+    [".me-hero-txt", "O que importa agora", "Aqui aparece o prazo do seu próximo passo, a sua entrevista quando ela for marcada, ou quanto falta para a sua meta de embarque."],
+    ["#me-proximo", "Seu próximo passo", "Um passo por vez. Fez? Marque como feito e o próximo aparece."],
     ["#me-contrato", "Seus documentos da consultoria", "O contrato e o seu Plano de Embarque aparecem aqui assim que ficam prontos. O plano abre dentro do painel e dá para baixar em PDF.", function (n) { return n.children.length > 0; }],
-    ["#me-proximo", "Seu próximo passo", "Um passo por vez. Fez? Marque como feito e o próximo aparece. Logo abaixo está a trilha inteira, etapa por etapa."],
+    ["#me-trilha", "Sua etapa agora", "Os passos da etapa em que você está. A trilha inteira abre no botão logo abaixo."],
+    ["#me-passaporte-bloco", "Seu passaporte", "A cada etapa que você vence, eu dou um carimbo. Ele aparece aqui."],
     ['#me-nav [data-ir="pratica"]', "Prática", "Um treino curto por dia, no seu nível de inglês, e as simulações de entrevista."],
     ['#me-nav [data-ir="candidaturas"]', "Candidaturas", "Anote cada candidatura assim que enviar. É por aqui que eu acompanho quem responde."],
     ['#me-nav [data-ir="documentos"]', "Documentos", "Marque como está cada documento seu hoje e atualize quando mudar."],
-    ['#me-nav [data-ir="links"]', "Links", "Os links úteis e o passo a passo para colocar o painel na tela do celular, como um aplicativo."]
+    ["#me-abrir-links", "Links", "Os links úteis e o passo a passo para colocar o painel na tela do celular, como um aplicativo."]
   ];
   function tourVisto() { try { return localStorage.getItem(CHAVE + "-tour") === "1"; } catch (e) { return true; } }
   function iniciarTour() {
@@ -888,7 +1008,7 @@
       titulo.textContent = p[1]; texto.textContent = p[2];
       voltar.hidden = i === 0;
       seguir.textContent = i === passos.length - 1 ? "Começar" : "Próximo";
-      if (alvo.closest("#me-nav")) posicionar();
+      if (alvo.closest("#me-nav, .me-topo")) posicionar();
       else { alvo.scrollIntoView({ block: "center" }); setTimeout(posicionar, 60); }
       posicionar(); seguir.focus();
     }
@@ -907,8 +1027,77 @@
     mostrar(0);
   }
 
+  /* ---------- carimbo novo: tela cheia uma vez e imagem para o story ---------- */
+  var carimboAberto = 0;
+  function verCarimboNovo() {
+    if (!tourVisto()) return; // no primeiro acesso vem o tour; o carimbo aparece na próxima vez
+    var chave = CHAVE + "-carimbos-vistos", vistos = null;
+    try { vistos = JSON.parse(localStorage.getItem(chave) || "null"); } catch (e) {}
+    // Primeira vez nesta versão: os carimbos que a pessoa já tinha não contam como novos.
+    if (!Array.isArray(vistos)) { try { localStorage.setItem(chave, JSON.stringify(carimbos.slice())); } catch (e) {} return; }
+    var novos = carimbos.filter(function (n) { return vistos.indexOf(n) < 0; });
+    try { localStorage.setItem(chave, JSON.stringify(carimbos.slice())); } catch (e) {}
+    if (novos.length) mostrarCarimbo(Math.max.apply(null, novos));
+  }
+  function mostrarCarimbo(n) {
+    carimboAberto = n;
+    $("me-cn-img").src = "assets/carimbos/carimbo-" + n + ".png"; $("me-cn-img").alt = "Carimbo " + NOMES_CARIMBO[n - 1];
+    $("me-cn-tit").textContent = NOMES_CARIMBO[n - 1];
+    $("me-cn-txt").textContent = "Carimbo " + n + " de 6." + (n < 6 ? " O próximo é: " + NOMES_CARIMBO[n] + "." : " Bom embarque!");
+    var bt = $("me-cn-story"); bt._arq = null; bt.disabled = false; bt.textContent = "Criar imagem para o story"; $("me-cn-aviso").textContent = "";
+    $("me-carimbo-novo").hidden = false; document.body.classList.add("me-travado");
+    $("me-cn-tit").focus();
+  }
+  function fecharCarimbo() { $("me-carimbo-novo").hidden = true; document.body.classList.remove("me-travado"); }
+  function carregarImg(src) { return new Promise(function (ok, erro) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = erro; i.src = src; }); }
+  function quebrar(x, texto, cx, y, larg, alt) {
+    var palavras = String(texto).split(" "), linha = "", linhas = [];
+    palavras.forEach(function (p) { var t = linha ? linha + " " + p : p; if (x.measureText(t).width > larg && linha) { linhas.push(linha); linha = p; } else linha = t; });
+    if (linha) linhas.push(linha);
+    linhas.forEach(function (l, i) { x.fillText(l, cx, y + i * alt); });
+    return linhas.length;
+  }
+  function storyCarimbo(botao, aviso) {
+    if (botao._arq) { entregarImg(botao._arq, aviso); return; }
+    var n = carimboAberto; botao.disabled = true; botao.textContent = "Preparando a imagem..."; aviso.textContent = "";
+    Promise.all([carregarImg("assets/meu-embarque/fundo-navio.jpg?v=1"), carregarImg("assets/carimbos/carimbo-" + n + ".png"), document.fonts ? document.fonts.ready : null]).then(function (r) {
+      var c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+      var x = c.getContext("2d"), foto = r[0], esc = Math.max(1080 / foto.width, 1920 / foto.height);
+      x.drawImage(foto, (1080 - foto.width * esc) / 2, (1920 - foto.height * esc) / 2, foto.width * esc, foto.height * esc);
+      var g = x.createLinearGradient(0, 1000, 0, 1920);
+      g.addColorStop(0, "rgba(19,35,59,0)"); g.addColorStop(0.35, "rgba(19,35,59,0.82)"); g.addColorStop(1, "#13233b");
+      x.fillStyle = g; x.fillRect(0, 1000, 1080, 920);
+      x.save(); x.translate(540, 1290); x.rotate(-8 * Math.PI / 180); x.shadowColor = "rgba(0,0,0,0.45)"; x.shadowBlur = 40; x.drawImage(r[1], -230, -230, 460, 460); x.restore();
+      x.textAlign = "center"; x.fillStyle = "#ffffff"; x.font = "800 84px Raleway, sans-serif";
+      var nl = quebrar(x, NOMES_CARIMBO[n - 1], 540, 1620, 940, 92);
+      x.font = "600 42px Raleway, sans-serif"; x.fillStyle = "rgba(255,255,255,0.85)";
+      x.fillText("Carimbo " + n + " de 6 no meu passaporte", 540, 1620 + nl * 92 + 10);
+      x.font = "700 34px Raleway, sans-serif"; x.fillText("De Casa Pro Mundo", 540, 1860);
+      c.toBlob(function (b) {
+        if (!b) { throw new Error("img"); }
+        var arq; try { arq = new File([b], "carimbo-" + n + ".png", { type: "image/png" }); } catch (e) { arq = b; arq.name = "carimbo-" + n + ".png"; }
+        botao._arq = arq; botao.disabled = false;
+        // No celular, compartilhar exige um toque logo antes: o botão muda e a pessoa toca de novo.
+        if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [arq] })) { botao.textContent = "Imagem pronta: toque para postar"; aviso.textContent = "Toque de novo para abrir o Instagram ou salvar a imagem."; }
+        else { botao.textContent = "Baixar a imagem"; entregarImg(arq, aviso); }
+      }, "image/png");
+    }).catch(function () { botao.disabled = false; botao.textContent = "Criar imagem para o story"; aviso.textContent = "Não consegui criar a imagem agora. Tente de novo em instantes."; });
+  }
+  function entregarImg(arq, aviso) {
+    function baixar() {
+      var a = document.createElement("a"), u = URL.createObjectURL(arq);
+      a.href = u; a.download = arq.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      aviso.textContent = "Imagem salva: " + arq.name;
+    }
+    if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [arq] })) {
+      navigator.share({ files: [arq] }).then(function () { aviso.textContent = ""; }).catch(function (e) { if (!e || e.name !== "AbortError") baixar(); });
+    } else baixar();
+  }
+
   function abrirPainel() {
-    $("me-entrada").hidden = true; $("me-painel").hidden = false; $("me-nav").hidden = false;
+    $("me-entrada").hidden = true; $("me-painel").hidden = false; $("me-nav").hidden = false; $("me-abrir-links").hidden = false;
+    document.body.classList.add("me-com-foto");
     var u = new URL(location.href); if (u.searchParams.get("a") !== estado.id) { u.searchParams.set("a", estado.id); history.replaceState(null, "", u); }
     instalavel();
     desenharTudo();
@@ -944,7 +1133,7 @@
     if (ehIOS() && !naTelaDeInicio()) {
       box.appendChild(el("div", { class: "me-chave me-avisar" }, [
         el("h3", { text: "Quer receber avisos no celular?" }),
-        el("p", { text: "No iPhone, primeiro coloque o painel na tela de início e abra por lá. O passo a passo está na aba Links." }),
+        el("p", { text: "No iPhone, primeiro coloque o painel na tela de início e abra por lá. O passo a passo está no botão de links, no topo." }),
         el("div", { class: "me-acoes" }, [el("button", { class: "btn", type: "button", onclick: function () { irPara("links"); } }, ["Ver como"]), agoraNao])
       ]));
       return;
@@ -1020,6 +1209,11 @@
     document.querySelectorAll("#me-nav button").forEach(function (b) { b.addEventListener("click", function () { irPara(b.dataset.ir); }); });
     $("me-rever-tour").addEventListener("click", iniciarTour);
     $("me-abrir-passaporte").addEventListener("click", function () { irPara("passaporte"); });
+    $("me-abrir-links").addEventListener("click", function () { irPara("links"); });
+    $("me-links-voltar").addEventListener("click", function () { irPara("trilha"); });
+    $("me-termos-ok").addEventListener("click", function () { estado.dados.termos = hojeISO(); mudou(); $("me-termos-aviso").hidden = true; });
+    $("me-cn-fechar").addEventListener("click", fecharCarimbo);
+    $("me-cn-story").addEventListener("click", function () { storyCarimbo($("me-cn-story"), $("me-cn-aviso")); });
     $("me-passaporte-voltar").addEventListener("click", function () { irPara("trilha"); });
     $("me-copiar").addEventListener("click", function () {
       var link = location.origin + location.pathname + "?a=" + estado.id;
@@ -1053,6 +1247,7 @@
         if (!estado || remoto.t > estado.dados.t) { estado = { id: id, dados: remoto }; guardarLocal(); }
         else if (estado.dados.t > remoto.t) enviar();
         abrirPainel();
+        verCarimboNovo();
       } else if (estado && estado.dados.nome) {
         if (r && r.ok && !r.existe) enviar();
       } else {

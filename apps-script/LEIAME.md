@@ -48,3 +48,16 @@ e mostra dentro do Meu Embarque, com botão de PDF. Nada muda na planilha: o lin
 Para publicar: colar o `.gs` no editor, rodar `testarDoc` uma vez (o Google pede a permissão de ler documentos),
 Implantar > Gerenciar implantações > Nova versão, e só então subir `meu-embarque.html/.js/.css`.
 O Doc não precisa mais estar compartilhado com o aluno. Prévia local: `node apps-script/teste-painel-local.js` (usa `exemplo-doc.json`).
+
+## Painel novo e criar painel pelo menu (02/01/2027)
+- Menu da planilha **Meu Embarque > Criar painel de aluno** (`onOpen`, `abrirCriarPainel`, `criarPainelAluno`): cria a linha na aba Painel
+  com nome, e-mail, WhatsApp, plano, início, meta e cargo, e devolve o link pessoal. Um painel por e-mail: se já existe, devolve o mesmo link.
+  A caixa "Mandar agora o e-mail de boas-vindas" vem marcada; desmarcada, nenhum e-mail de boas-vindas sai (você manda o link).
+  O aluno abre o link e cai direto no painel, com um aviso dos termos de uso e o botão "Entendi".
+- `rotinaPainel` avisa (e-mail e celular) na metade do prazo e quando faltam 2 dias ou menos: Plano de Embarque até o dia 10,
+  primeira candidatura até o dia 14 (Sprint) ou 21 (Premium e VIP). Nada depois do prazo e no máximo um aviso por dia.
+  Ficam anotados na coluna `avisos` como `pem`, `pe2`, `c1m`, `c12`.
+- `detalhe_candidaturas` mostra o dia e a hora da entrevista marcada.
+Para publicar: colar o `.gs` no editor, salvar, recarregar a planilha e abrir o menu uma vez (o Google pede a permissão de mostrar a janela),
+Implantar > Gerenciar implantações > editar > Nova versão, e só então fazer o merge do site.
+Prévia local: `node apps-script/teste-painel-local.js`.
