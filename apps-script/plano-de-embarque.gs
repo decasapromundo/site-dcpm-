@@ -431,7 +431,9 @@ function testarDoc() {
   console.log("Nenhuma linha com link de Google Doc na coluna plano_embarque.");
 }
 
-function painelSalvar_(c) {
+/* op só vem do menu da planilha (criarPainelAluno), nunca do site: { inicio: "aaaa-mm-dd", semEmail: true } */
+function painelSalvar_(c, op) {
+  op = op || {};
   if (!idPainelValido_(c.id)) return resposta_({ ok: false, erro: "id" });
   var d = c.dados || {};
   var json = JSON.stringify(d);
@@ -444,17 +446,18 @@ function painelSalvar_(c) {
   if (col("situacao") === "expirado") return resposta_({ ok: false, erro: "expirado" });
   var meta = String(d.meta || "").split("-");
   var docs = d.docs || {};
-  var inicio = iso_(col("inicio")) || iso_(col("criado")) || hoje_();
+  var inicio = op.inicio || iso_(col("inicio")) || iso_(col("criado")) || hoje_();
   var fim = fim_(inicio, String(d.plano || ""));
   var av = avisos_(col("avisos"));
   var email = String(d.email || "").trim();
+  if (!av.bv && op.semEmail) av.bv = "sem e-mail"; // o Augusto manda o link por conta própria
   if (!av.bv && emailValido_(email) && d.nome) {
     try { emailBoasVindas_(email, d.nome, LINK_PAINEL + c.id, fim); av.bv = hoje_(); } catch (x) { console.error(x); }
   }
   var v = {
     id: c.id, criado: antiga ? col("criado") : agora_(), atualizado: agora_(),
     nome: d.nome, plano: d.plano, email: email, whatsapp: d.whatsapp,
-    inicio: antiga && col("inicio") ? col("inicio") : inicio, fim: fim, situacao: hoje_() > fim ? "encerrada" : "ativa",
+    inicio: op.inicio ? op.inicio : antiga && col("inicio") ? col("inicio") : inicio, fim: fim, situacao: hoje_() > fim ? "encerrada" : "ativa",
     proximo_passo: c.proximo, itens_feitos: Object.keys(d.feitos || {}).length,
     ingles: Array.isArray(d.ingles) && d.ingles.length ? d.ingles.length + (d.ingles.length === 1 ? " dia" : " dias") + " de prática (último em " + dataBR_(d.ingles[d.ingles.length - 1]) + ")" : "",
     meta_embarque: meta.length === 2 ? MESES[Number(meta[1]) - 1] + " de " + meta[0] : "", cargo: d.cargo,
@@ -466,6 +469,7 @@ function painelSalvar_(c) {
       if (x.status === "Aprovado" && dataBR_(x.aprovado)) extras.push("aprovado em " + dataBR_(x.aprovado));
       if (x.status === "Não passou" && x.motivo) extras.push("motivo: " + String(x.motivo).slice(0, 300));
       if (x.status !== "Aprovado" && x.nota) extras.push("nota: " + String(x.nota).slice(0, 300));
+      if (x.status === "Entrevista marcada" && dataBR_(x.entrevista)) extras.push("entrevista " + dataBR_(x.entrevista).slice(0, 5) + (x.hora ? " às " + String(x.hora).slice(0, 5) : ""));
       if (x.status === "Entrevista marcada" && x.lista && typeof x.lista === "object") {
         var feitas = Object.keys(x.lista).filter(function (k) { return x.lista[k]; }).length;
         extras.push("checklist " + feitas + "/6");
@@ -591,7 +595,7 @@ function rotinaPainel(hojeTeste) {
           if (novos.length) {
             avisar_(l[I.id], para, "Carimbo novo no seu passaporte", nome,
               novos.map(function (x) { return "Você conquistou o carimbo " + x + ": " + CARIMBOS_PAINEL[x - 1] + "."; })
-                .concat(["Ele já aparece no seu cartão de embarque."]), "Ver meu passaporte", link);
+                .concat(["Abra o painel para ver o carimbo no seu passaporte."]), "Ver meu passaporte", link);
             av.carimbos = nums;
           }
           // Simulações de entrevista em áudio: liberadas 7, 14 e 21 dias depois da entrada. Quem já passou do prazo há mais de 5 dias só tem o registro atualizado, sem aviso.
@@ -602,12 +606,38 @@ function rotinaPainel(hojeTeste) {
                 avisar_(l[I.id], para, "Simulação de entrevista " + simLib + " liberada", nome, [
                   "A simulação " + simLib + " de 3 já está liberada na aba Prática do seu painel.",
                   "São cinco perguntas seguidas, como numa entrevista de verdade: ouça, responda em voz alta na pausa e compare com a resposta modelo."], "Abrir meu painel", link);
+                var mandouSim = true;
               }
               av.sim = simLib;
             }
           }
           if (horaBoa && situacao === "ativa" && fim) {
-            var faltam = diasEntre_(hoje, fim), mandouHoje = false;
+            var faltam = diasEntre_(hoje, fim), mandouHoje = !!mandouSim; // um aviso por dia
+            // Prazos do CS Playbook: Plano de Embarque até o dia 10; primeira candidatura até o dia 14 (Sprint) ou 21 (Premium e VIP).
+            // Um aviso na metade do prazo e outro quando faltam 2 dias ou menos. Nada depois do prazo, e no máximo um aviso por dia.
+            var dj = {}; try { dj = JSON.parse(l[I.dados_json] || "{}") || {}; } catch (x) {}
+            var diasCand = /Sprint/i.test(plano) ? 14 : 21;
+            [
+              { k: "pe", dias: 10, feito: !!(dj.feitos && dj.feitos.plano) || /^https:\/\/\S+$/.test(String(l[I.plano_embarque] || "").trim()),
+                oque: "preencher o seu Plano de Embarque", assunto: "seu Plano de Embarque",
+                extra: "É com as suas respostas que eu monto o seu plano. Se travou em alguma pergunta, me chama no grupo." },
+              { k: "c1", dias: diasCand, feito: Array.isArray(dj.candidaturas) && dj.candidaturas.length > 0,
+                oque: "enviar a sua primeira candidatura", assunto: "sua primeira candidatura",
+                extra: "Enviou? Anote na aba Candidaturas do painel. É por lá que eu acompanho." }
+            ].forEach(function (pz) {
+              if (mandouHoje || pz.feito) return;
+              var limite = somar_(inicio, pz.dias - 1), meio = somar_(inicio, Math.floor(pz.dias / 2)), resta = diasEntre_(hoje, limite);
+              if (resta < 0) return;
+              if (resta <= 2 && !av[pz.k + "2"]) {
+                avisar_(l[I.id], para, resta === 0 ? "Hoje é o último dia para " + pz.oque : (resta === 1 ? "Falta 1 dia" : "Faltam " + resta + " dias") + " para " + pz.oque, nome, [
+                  "O prazo para " + pz.oque + " vai até " + dataBR_(limite) + ".", pz.extra], "Abrir meu painel", link);
+                av[pz.k + "2"] = hoje; av[pz.k + "m"] = av[pz.k + "m"] || hoje; mandouHoje = true;
+              } else if (resta > 2 && hoje >= meio && diasEntre_(meio, hoje) <= 2 && !av[pz.k + "m"]) {
+                avisar_(l[I.id], para, "Metade do prazo para " + pz.assunto, nome, [
+                  "Já passou metade do prazo para " + pz.oque + ". Ele vai até " + dataBR_(limite) + ".", pz.extra], "Abrir meu painel", link);
+                av[pz.k + "m"] = hoje; mandouHoje = true;
+              }
+            });
             var avisoPrazo = function () {
               avisar_(l[I.id], para, faltam === 1 ? "Falta 1 dia da sua consultoria" : "Faltam " + faltam + " dias da sua consultoria", nome, [
                 "Sua consultoria vai até " + dataBR_(fim) + ".",
@@ -615,8 +645,8 @@ function rotinaPainel(hojeTeste) {
                 "Se travou em alguma coisa, me chama no grupo."], "Abrir meu painel", link);
               mandouHoje = true;
             };
-            if (faltam <= 3 && faltam >= 1 && av.p3 !== fim) { avisoPrazo(); av.p3 = fim; av.p15 = fim; }
-            else if (faltam <= 15 && faltam > 3 && av.p15 !== fim) { avisoPrazo(); av.p15 = fim; }
+            if (!mandouHoje && faltam <= 3 && faltam >= 1 && av.p3 !== fim) { avisoPrazo(); av.p3 = fim; av.p15 = fim; }
+            else if (!mandouHoje && faltam <= 15 && faltam > 3 && av.p15 !== fim) { avisoPrazo(); av.p15 = fim; }
             var atual = iso_(l[I.atualizado]);
             if (!mandouHoje && atual && diasEntre_(atual, hoje) >= 7 && av.parado !== atual && proximo && proximo !== "Trilha completa") {
               avisar_(l[I.id], para, "Seu próximo passo no painel", nome, [
@@ -636,6 +666,87 @@ function rotinaPainel(hojeTeste) {
     try { lock.releaseLock(); } catch (x) {}
   }
 }
+
+/* ---------- Menu da planilha: criar o painel do aluno ----------
+ * Aparece como "Meu Embarque > Criar painel de aluno" quando a planilha abre.
+ * Cria a linha na aba Painel com os dados e o início da consultoria, e devolve o link pessoal.
+ * O aluno abre o link e cai direto no painel, sem preencher a tela de entrada. */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("Meu Embarque").addItem("Criar painel de aluno", "abrirCriarPainel").addToUi();
+}
+function abrirCriarPainel() {
+  var html = HtmlService.createHtmlOutput(HTML_CRIAR_PAINEL).setWidth(440).setHeight(640);
+  SpreadsheetApp.getUi().showModalDialog(html, "Criar painel de aluno");
+}
+function criarPainelAluno(f) {
+  f = f || {};
+  var nome = String(f.nome || "").trim().replace(/\s+/g, " ").slice(0, 60), email = String(f.email || "").trim().toLowerCase().slice(0, 80);
+  var whats = String(f.whatsapp || "").trim().slice(0, 20), plano = String(f.plano || ""), inicio = iso_(f.inicio);
+  var meta = /^\d{4}-\d{2}$/.test(String(f.meta || "")) ? String(f.meta) : "", cargo = String(f.cargo || "").trim().slice(0, 40);
+  if (nome.split(" ").length < 2) return { ok: false, erro: "Escreva o nome e o sobrenome." };
+  if (!emailValido_(email)) return { ok: false, erro: "Confira o e-mail." };
+  if (whats.replace(/\D/g, "").length < 10) return { ok: false, erro: "Escreva o WhatsApp com DDD." };
+  if (["Consultoria RADAR Sprint", "Consultoria RADAR Premium", "Consultoria RADAR VIP"].indexOf(plano) < 0) return { ok: false, erro: "Escolha o plano." };
+  if (!inicio) return { ok: false, erro: "Escolha a data de início." };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var aba = abaPainel_(), ult = aba.getLastRow();
+    if (ult > 1) { // um painel por e-mail: se já existe, devolve o mesmo link
+      var I = {}; COL_PAINEL.forEach(function (k, i) { I[k] = i; });
+      var ls = aba.getRange(2, 1, ult - 1, COL_PAINEL.length).getValues();
+      for (var i = 0; i < ls.length; i++) {
+        if (String(ls[i][I.email] || "").trim().toLowerCase() === email && ls[i][I.situacao] !== "expirado") {
+          return { ok: true, existia: true, nome: String(ls[i][I.nome] || nome), link: LINK_PAINEL + ls[i][I.id] };
+        }
+      }
+    }
+    var id = "me-" + Utilities.getUuid().replace(/-/g, "").slice(0, 24);
+    var dados = { nome: nome, plano: plano, email: email, whatsapp: whats, inicio: inicio, meta: meta, cargo: cargo, nivel: "", notas: "", termos: "",
+      ingles: [], feitos: {}, candidaturas: [], docs: {}, t: new Date().getTime() };
+    var r = JSON.parse(painelSalvar_({ tipo: "painel", id: id, proximo: "", dados: dados }, { inicio: inicio, semEmail: !f.emailAgora }).getContent());
+    if (!r.ok) return { ok: false, erro: "Não consegui criar: " + r.erro };
+    return { ok: true, nome: nome, link: LINK_PAINEL + id, email: !!f.emailAgora };
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+}
+var HTML_CRIAR_PAINEL = '<!DOCTYPE html><html><head><base target="_top"><meta charset="utf-8"><style>' +
+  'body{font-family:Arial,Helvetica,sans-serif;color:#13233b;margin:0;padding:4px 2px;font-size:14px}' +
+  'label{display:block;font-weight:bold;margin:12px 0 4px}label small{font-weight:normal;color:#5b6676}' +
+  'input,select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #c5cbd5;border-radius:8px;font:inherit}' +
+  '.linha{display:flex;gap:8px}.linha>div{flex:1}.caixa{display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;font-weight:normal}.caixa input{width:auto;margin-top:2px}' +
+  'button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:999px;background:#13233b;color:#fff;font:inherit;font-weight:bold;cursor:pointer}' +
+  'button.sec{background:#fff;color:#13233b;border:2px solid #c5cbd5}button:disabled{opacity:.6}' +
+  '#erro{color:#b3261e;min-height:18px;margin-top:8px}#pronto{display:none}#pronto p{line-height:1.5}' +
+  '</style></head><body>' +
+  '<form id="f"><label for="nome">Nome e sobrenome</label><input id="nome" maxlength="60" required>' +
+  '<label for="email">E-mail</label><input id="email" type="email" maxlength="80" required>' +
+  '<label for="whatsapp">WhatsApp com DDD</label><input id="whatsapp" maxlength="20" placeholder="+55 13 99999-0000" required>' +
+  '<div class="linha"><div><label for="plano">Plano</label><select id="plano"><option value="">Escolha</option>' +
+  '<option>Consultoria RADAR Sprint</option><option>Consultoria RADAR Premium</option><option>Consultoria RADAR VIP</option></select></div>' +
+  '<div><label for="inicio">Início</label><input id="inicio" type="date" required></div></div>' +
+  '<div class="linha"><div><label for="meta">Meta de embarque <small>(opcional)</small></label><input id="meta" type="month"></div>' +
+  '<div><label for="cargo">Cargo <small>(opcional)</small></label><input id="cargo" maxlength="40" placeholder="Assistant Waiter"></div></div>' +
+  '<label class="caixa"><input type="checkbox" id="emailAgora" checked> Mandar agora o e-mail de boas-vindas com o link</label>' +
+  '<p id="erro" role="alert"></p><button id="criar" type="submit">Criar painel</button></form>' +
+  '<div id="pronto"><p id="msg"></p><input id="link" readonly><button id="copiar" type="button">Copiar o link</button>' +
+  '<button class="sec" type="button" onclick="google.script.host.close()">Fechar</button></div>' +
+  '<script>' +
+  'var h=new Date();document.getElementById("inicio").value=new Date(h.getTime()-h.getTimezoneOffset()*6e4).toISOString().slice(0,10);' +
+  'document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var g=function(i){return document.getElementById(i)};' +
+  'g("erro").textContent="";g("criar").disabled=true;g("criar").textContent="Criando...";' +
+  'google.script.run.withSuccessHandler(function(r){g("criar").disabled=false;g("criar").textContent="Criar painel";' +
+  'if(!r||!r.ok){g("erro").textContent=(r&&r.erro)||"Não deu certo. Tente de novo.";return}' +
+  'g("f").style.display="none";g("pronto").style.display="block";g("link").value=r.link;' +
+  'g("msg").textContent=r.existia?"Já existe um painel para este e-mail ("+r.nome+"). Este é o link dele.":' +
+  '"Painel criado para "+r.nome+"."+(r.email?" O e-mail de boas-vindas com o link já saiu.":" Nenhum e-mail saiu: mande o link você mesmo.")})' +
+  '.withFailureHandler(function(x){g("criar").disabled=false;g("criar").textContent="Criar painel";g("erro").textContent=String(x&&x.message||x)})' +
+  '.criarPainelAluno({nome:g("nome").value,email:g("email").value,whatsapp:g("whatsapp").value,plano:g("plano").value,' +
+  'inicio:g("inicio").value,meta:g("meta").value,cargo:g("cargo").value,emailAgora:g("emailAgora").checked})});' +
+  'document.getElementById("copiar").addEventListener("click",function(){var l=document.getElementById("link");l.select();' +
+  'try{navigator.clipboard.writeText(l.value)}catch(e){document.execCommand("copy")}this.textContent="Link copiado"});' +
+  '</script></body></html>';
 
 /* Rode UMA vez no editor para ligar os avisos automáticos (o Google pede autorização). */
 function ligarAvisos() {
